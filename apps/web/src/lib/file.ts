@@ -327,7 +327,7 @@ export async function withRetry<T>(
   }
 }
 
-// ponytail: parts go one at a time; upload a few in parallel if large uploads feel slow
+// Parts go one at a time; upload a few in parallel if large uploads feel slow
 export async function putParts(
   urls: string[],
   file: Blob,

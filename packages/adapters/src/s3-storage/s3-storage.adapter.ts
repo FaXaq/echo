@@ -52,7 +52,7 @@ export function makeS3Storage(config: {
       );
       if (!UploadId) throw new Error("S3 returned no multipart upload id");
 
-      // ponytail: every part URL is signed upfront for 24h; sign on demand if uploads outlast that
+      // Every part URL is signed upfront for 24h; sign on demand if uploads outlast that
       const partUrls = await Promise.all(
         partSizes.map((contentLength, index) =>
           getSignedUrl(
