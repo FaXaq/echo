@@ -7,6 +7,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useParams } from "@tanstack/react-router";
 import { translateDynamic } from "@/lib/dynamic-messages";
 import { getQuotaError } from "@/lib/quota-error";
+import { isUploadStopped } from "@/lib/upload-progress";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
@@ -103,6 +104,8 @@ function RenameFileDialog({
 function UploadError({ error, projectSlug }: { error: unknown; projectSlug: string }) {
   const { t } = useLingui();
   const quotaError = getQuotaError(error);
+
+  if (isUploadStopped(error)) return null;
 
   if (quotaError?.limitName === "maxFileSizeBytes") {
     return (
