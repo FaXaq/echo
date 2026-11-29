@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { eventFolderName, fileObjectKeys, kindForMimeType, mimeTypeForFile } from "./index.js";
+import {
+  eventFolderName,
+  fileObjectKeys,
+  kindForMimeType,
+  mimeTypeForFile,
+  MULTIPART_PART_SIZE_BYTES,
+  multipartPartSizes,
+} from "./index.js";
 
 describe("kindForMimeType", () => {
   it("maps known audio mime types to the audio kind", () => {
@@ -83,5 +90,20 @@ describe("eventFolderName", () => {
     expect(
       eventFolderName({ title: "Répétition", startDate: new Date("2026-11-20T19:00:00Z") }),
     ).toBe("2026-11-20 · Répétition");
+  });
+});
+
+describe("multipartPartSizes", () => {
+  it("splits into full parts plus the remainder, summing to the file size", () => {
+    const sizes = multipartPartSizes(2 * MULTIPART_PART_SIZE_BYTES + 5);
+    expect(sizes).toEqual([MULTIPART_PART_SIZE_BYTES, MULTIPART_PART_SIZE_BYTES, 5]);
+  });
+
+  it("adds no empty part for an exact multiple", () => {
+    expect(multipartPartSizes(3 * MULTIPART_PART_SIZE_BYTES)).toHaveLength(3);
+  });
+
+  it("stays under S3's 10,000 part limit at 10 GB", () => {
+    expect(multipartPartSizes(10_000_000_000).length).toBeLessThan(10_000);
   });
 });

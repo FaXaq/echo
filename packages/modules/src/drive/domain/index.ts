@@ -158,3 +158,12 @@ export type FolderWithSize = FolderRecord & { sizeBytes: number };
 
 export const eventFolderName = (event: { title: string; startDate: Date }) =>
   `${event.startDate.toISOString().slice(0, 10)} · ${event.title}`;
+
+/* S3 caps a single PUT at 5 GiB; bigger files go through multipart upload in parts of this size */
+export const MULTIPART_PART_SIZE_BYTES = 67_108_864;
+
+export function multipartPartSizes(sizeBytes: number) {
+  const fullParts = Math.floor(sizeBytes / MULTIPART_PART_SIZE_BYTES);
+  const rest = sizeBytes % MULTIPART_PART_SIZE_BYTES;
+  return [...Array<number>(fullParts).fill(MULTIPART_PART_SIZE_BYTES), ...(rest ? [rest] : [])];
+}

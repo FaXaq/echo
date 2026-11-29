@@ -129,6 +129,12 @@ export type {
 export { findFolderPathQueryFactory } from "./find-folder-path.query.kysely.js";
 
 export type {
+  DeleteFileByIdInput,
+  DeleteFileByIdCommandPort,
+} from "./delete-file-by-id.command.port.js";
+export { deleteFileByIdCommandFactory } from "./delete-file-by-id.command.kysely.js";
+
+export type {
   DeleteFolderCascadeInput,
   DeleteFolderCascadeResult,
   DeleteFolderCascadeCommandPort,
