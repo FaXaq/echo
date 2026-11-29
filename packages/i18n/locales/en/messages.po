@@ -54,8 +54,8 @@ msgstr "{0, plural, one {Delete # file?} other {Delete # files?}}"
 #. placeholder {0}: filesToDelete.length
 #. placeholder {0}: selectedFiles.length
 #: apps/web/src/components/features/drive/drive-explorer.tsx:238
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:173
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:185
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:176
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:188
 msgid "{0} files deleted"
 msgstr "{0} files deleted"
 
@@ -131,11 +131,11 @@ msgstr "{count} files assigned to the event"
 msgid "{doneCount} of {total} done"
 msgstr "{doneCount} of {total} done"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:218
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:225
 msgid "{doneCount} of {total} done · {totalPercent}%"
 msgstr "{doneCount} of {total} done · {totalPercent}%"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:211
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:218
 msgid "{doneCount} of {total} files uploaded"
 msgstr "{doneCount} of {total} files uploaded"
 
@@ -143,7 +143,7 @@ msgstr "{doneCount} of {total} files uploaded"
 msgid "{expenseCount, plural, one {# expense} other {# expenses}}"
 msgstr "{expenseCount, plural, one {# expense} other {# expenses}}"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:222
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:229
 msgid "{failedCount, plural, one {# file failed — retry it or close this window.} other {# files failed — retry them or close this window.}}"
 msgstr "{failedCount, plural, one {# file failed — retry it or close this window.} other {# files failed — retry them or close this window.}}"
 
@@ -168,7 +168,7 @@ msgstr "{label} history"
 msgid "{settleCount, plural, =0 {Nothing to settle} one {# repayment settles everyone} other {# repayments settle everyone}}"
 msgstr "{settleCount, plural, =0 {Nothing to settle} one {# repayment settles everyone} other {# repayments settle everyone}}"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:209
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:216
 msgid "{total, plural, one {Uploading # file} other {Uploading # files}}"
 msgstr "{total, plural, one {Uploading # file} other {Uploading # files}}"
 
@@ -296,7 +296,7 @@ msgstr "All day"
 #~ msgid "All files shared across the project"
 #~ msgstr "All files shared across the project"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:228
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:235
 msgid "All files uploaded."
 msgstr "All files uploaded."
 
@@ -489,11 +489,12 @@ msgid "Can't play {filename}"
 msgstr "Can't play {filename}"
 
 #: apps/web/src/components/features/drive/folder-name-dialog.tsx:54
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:71
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:254
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:72
 #: apps/web/src/components/features/organization/suspended-organization-settings.tsx:201
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:321
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:335
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:74
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:75
 #: apps/web/src/components/ui/confirm-dialog.tsx:60
 #: apps/web/src/components/ui/event-calendar/event-detail.tsx:247
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:389
@@ -578,7 +579,7 @@ msgstr "Clear place"
 msgid "Clear selection"
 msgstr "Clear selection"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:273
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:280
 #: apps/web/src/components/ui/audio-player-dock.tsx:252
 msgid "Close"
 msgstr "Close"
@@ -670,8 +671,8 @@ msgstr "Couldn't download the selected files"
 msgid "Couldn't link the file"
 msgstr "Couldn't link the file"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:259
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:282
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:262
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:285
 msgid "Couldn't load attachments"
 msgstr "Couldn't load attachments"
 
@@ -887,14 +888,14 @@ msgstr "Define as"
 #: apps/web/src/components/features/drive/drive-folder-row.tsx:226
 #: apps/web/src/components/features/drive/drive-selection-actions-menu.tsx:88
 #: apps/web/src/components/features/drive/drive-selection-actions-menu.tsx:95
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:231
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:234
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:169
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:186
 #: apps/web/src/components/features/organization/suspended-organization-settings.tsx:208
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:311
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:323
 #: apps/web/src/components/features/outreach/outreach-column.tsx:144
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:260
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:263
 #: apps/web/src/components/ui/attachment-list.tsx:372
 #: apps/web/src/components/ui/attachment-list.tsx:584
 #: apps/web/src/components/ui/attachment-list.tsx:626
@@ -961,8 +962,8 @@ msgid "Delete song?"
 msgstr "Delete song?"
 
 #: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:86
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:229
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:258
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:232
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:261
 msgid "Delete this file?"
 msgstr "Delete this file?"
 
@@ -1265,7 +1266,7 @@ msgstr "Failed to invite member"
 #~ msgid "Failed to load audio"
 #~ msgstr "Failed to load audio"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:158
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:161
 msgid "Failed to remove role"
 msgstr "Failed to remove role"
 
@@ -1300,7 +1301,7 @@ msgid "Failed to send verification code"
 msgstr "Failed to send verification code"
 
 #: apps/web/src/components/features/drive/use-upload-file.ts:40
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:153
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:156
 msgid "Failed to set audio version"
 msgstr "Failed to set audio version"
 
@@ -1325,8 +1326,8 @@ msgid "File assigned to the event"
 msgstr "File assigned to the event"
 
 #: apps/web/src/components/features/drive/drive-explorer.tsx:512
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:235
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:264
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:238
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:267
 msgid "File deleted"
 msgstr "File deleted"
 
@@ -1338,7 +1339,7 @@ msgstr "File linked to the song"
 msgid "Files"
 msgstr "Files"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:255
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:262
 msgid "Files still uploading are stopped, and files from this upload that already finished are deleted. This cannot be undone."
 msgstr "Files still uploading are stopped, and files from this upload that already finished are deleted. This cannot be undone."
 
@@ -1351,7 +1352,7 @@ msgstr "Fill in the details below to get started"
 msgid "Final"
 msgstr "Final"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:338
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:345
 msgid "Finishing…"
 msgstr "Finishing…"
 
@@ -1443,13 +1444,14 @@ msgstr "Green"
 #~ msgid "Heading 2"
 #~ msgstr "Heading 2"
 
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:280
 #: apps/web/src/components/ui/data-table-column-header.tsx:62
 msgid "Hide"
 msgstr "Hide"
 
 #: apps/web/src/components/features/drive/upload-progress-dialog.tsx:273
-msgid "Hide — keep uploading"
-msgstr "Hide — keep uploading"
+#~ msgid "Hide — keep uploading"
+#~ msgstr "Hide — keep uploading"
 
 #: apps/web/src/hooks/use-navigation.ts:52
 #: apps/web/src/routes/projects/$projectSlug/index.tsx:33
@@ -1510,7 +1512,7 @@ msgstr "It's your personal space."
 msgid "Keep editing"
 msgstr "Keep editing"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:263
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:270
 msgid "Keep uploading"
 msgstr "Keep uploading"
 
@@ -2067,7 +2069,7 @@ msgstr "Plan"
 msgid "Plan & usage"
 msgstr "Plan & usage"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:320
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:327
 msgid "Plan limit reached"
 msgstr "Plan limit reached"
 
@@ -2119,7 +2121,7 @@ msgstr "Please confirm your password"
 #~ msgid "Practice"
 #~ msgstr "Practice"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:336
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:343
 msgid "Preparing…"
 msgstr "Preparing…"
 
@@ -2226,8 +2228,8 @@ msgid "Rename"
 msgstr "Rename"
 
 #: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:77
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:67
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:70
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:68
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:71
 msgid "Rename file"
 msgstr "Rename file"
 
@@ -2272,7 +2274,7 @@ msgstr "Reset password"
 msgid "Resolution"
 msgstr "Resolution"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:359
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:366
 #: apps/web/src/components/ui/audio-player-dock.tsx:75
 msgid "Retry"
 msgstr "Retry"
@@ -2290,7 +2292,7 @@ msgstr "Revoke membership"
 msgid "Role"
 msgstr "Role"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:243
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:246
 msgid "Role removed"
 msgstr "Role removed"
 
@@ -2303,10 +2305,10 @@ msgid "Rows per page"
 msgstr "Rows per page"
 
 #: apps/web/src/components/features/drive/folder-name-dialog.tsx:55
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:72
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:73
 #: apps/web/src/components/features/organization/suspended-organization-currency.tsx:63
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:338
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:75
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:76
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:406
 #: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx:67
 msgid "Save"
@@ -2396,12 +2398,12 @@ msgid "Set a new password"
 msgstr "Set a new password"
 
 #: apps/web/src/components/features/drive/use-upload-file.ts:37
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:234
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:237
 msgid "Set as latest demo"
 msgstr "Set as latest demo"
 
 #: apps/web/src/components/features/drive/use-upload-file.ts:37
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:234
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:237
 msgid "Set as latest final"
 msgstr "Set as latest final"
 
@@ -2446,7 +2448,7 @@ msgstr "Size"
 msgid "Skipped {0} file(s) that couldn't be downloaded: {1}"
 msgstr "Skipped {0} file(s) that couldn't be downloaded: {1}"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:175
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:176
 msgid "Some uploaded files could not be deleted"
 msgstr "Some uploaded files could not be deleted"
 
@@ -2494,16 +2496,15 @@ msgstr "Split"
 msgid "Start"
 msgstr "Start"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:247
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:266
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:273
 msgid "Stop and delete"
 msgstr "Stop and delete"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:252
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:259
 msgid "Stop this upload?"
 msgstr "Stop this upload?"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:349
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:356
 msgid "Stop uploading {fileName}"
 msgstr "Stop uploading {fileName}"
 
@@ -2551,8 +2552,8 @@ msgstr "This event doesn't exist or has been deleted."
 msgid "This file couldn't be loaded. It may be missing from storage."
 msgstr "This file couldn't be loaded. It may be missing from storage."
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:110
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:113
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:113
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:116
 msgid "This file is too large for your plan."
 msgstr "This file is too large for your plan."
 
@@ -2608,8 +2609,8 @@ msgstr "This permanently deletes the selected files, including from any event or
 msgid "This playlist doesn't exist or has been deleted."
 msgstr "This playlist doesn't exist or has been deleted."
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:118
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:121
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:121
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:124
 msgid "This project has reached its plan limit. <0>View plan</0>"
 msgstr "This project has reached its plan limit. <0>View plan</0>"
 
@@ -2631,8 +2632,8 @@ msgstr "This will permanently delete <0>{0}</0> and all of its data. This action
 #~ msgid "This will permanently delete <0>{selectedVersion}</0> and all of its data. This action cannot be undone."
 #~ msgstr "This will permanently delete <0>{selectedVersion}</0> and all of its data. This action cannot be undone."
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:230
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:259
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:233
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:262
 msgid "This will permanently delete the file. This action cannot be undone."
 msgstr "This will permanently delete the file. This action cannot be undone."
 
@@ -2697,7 +2698,7 @@ msgstr "Today"
 msgid "Toggle columns"
 msgstr "Toggle columns"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:318
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:325
 msgid "Too large for your plan"
 msgstr "Too large for your plan"
 
@@ -2783,7 +2784,7 @@ msgstr "Upload"
 msgid "Upload a file"
 msgstr "Upload a file"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:322
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:329
 #: apps/web/src/lib/dynamic-messages.ts:47
 msgid "Upload failed"
 msgstr "Upload failed"
@@ -2802,6 +2803,10 @@ msgstr "Upload files with the button above."
 msgid "Upload media to the drive or to an event."
 msgstr "Upload media to the drive or to an event."
 
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:195
+msgid "Upload of {fileName} stopped"
+msgstr "Upload of {fileName} stopped"
+
 #: apps/web/src/components/features/home/suspended-home-sections.tsx:483
 msgid "Upload photos or videos"
 msgstr "Upload photos or videos"
@@ -2810,7 +2815,7 @@ msgstr "Upload photos or videos"
 msgid "Upload stopped and files deleted"
 msgstr "Upload stopped and files deleted"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:355
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:362
 msgid "Uploaded"
 msgstr "Uploaded"
 

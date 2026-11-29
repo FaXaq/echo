@@ -25,8 +25,14 @@ export function startUpload(file: File) {
   return controller;
 }
 
+class UploadStoppedError extends Error {}
+
 export function stopUpload(file: File) {
-  controllers.get(file)?.abort();
+  controllers.get(file)?.abort(new UploadStoppedError("Upload stopped"));
+}
+
+export function isUploadStopped(error: unknown) {
+  return error instanceof UploadStoppedError;
 }
 
 export function setUploadDuration(file: File, durationSeconds: number | null) {

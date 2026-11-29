@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getUploadDuration,
   getUploadProgress,
+  isUploadStopped,
   setUploadDuration,
   setUploadProgress,
   startUpload,
@@ -34,6 +35,8 @@ describe("upload progress", () => {
     stopUpload(file);
     expect(first.signal.aborted).toBe(false);
     expect(retry.signal.aborted).toBe(true);
+    expect(isUploadStopped(retry.signal.reason)).toBe(true);
+    expect(isUploadStopped(new Error("Upload failed"))).toBe(false);
   });
 
   it("remembers the duration read before the upload, defaulting to null", () => {

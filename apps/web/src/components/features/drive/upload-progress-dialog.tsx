@@ -189,6 +189,12 @@ export function UploadProgressDialog() {
     forget(row);
   };
 
+  const stopOne = (row: UploadRow) => {
+    const fileName = row.input.file.name;
+    stop(row);
+    toast.add({ type: "error", title: t`Upload of ${fileName} stopped` });
+  };
+
   const retry = (row: UploadRow) => {
     forget(row);
     uploadMutation.mutate(row.input);
@@ -237,15 +243,15 @@ export function UploadProgressDialog() {
               key={row.id}
               row={row}
               onRetry={() => retry(row)}
-              onStop={() => stop(row)}
+              onStop={() => stopOne(row)}
             />
           ))}
         </ul>
         <DialogFooter>
           {hasPending && (
             <AlertDialog>
-              <AlertDialogTrigger render={<Button variant="outline" />}>
-                <Trans>Stop and delete</Trans>
+              <AlertDialogTrigger render={<Button variant="destructive" />}>
+                <Trans>Cancel</Trans>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
@@ -270,8 +276,8 @@ export function UploadProgressDialog() {
               </AlertDialogContent>
             </AlertDialog>
           )}
-          <DialogClose render={<Button />}>
-            {hasPending ? <Trans>Hide — keep uploading</Trans> : <Trans>Close</Trans>}
+          <DialogClose render={<Button variant={hasPending ? "outline" : "default"} />}>
+            {hasPending ? <Trans>Hide</Trans> : <Trans>Close</Trans>}
           </DialogClose>
         </DialogFooter>
       </DialogContent>
