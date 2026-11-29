@@ -1,3 +1,9 @@
+## [0.32.0](https://github.com/FaXaq/echo/compare/v0.31.0...v0.32.0) (2026-11-29)
+
+### ✨ Features
+
+* **drive:** allow 10 GB uploads via S3 multipart upload ([#81](https://github.com/FaXaq/echo/issues/81)) ([a20242b](https://github.com/FaXaq/echo/commit/a20242b33855b74e5e4fadf95f931cc4c640f511))
+
 ## [0.31.0](https://github.com/FaXaq/echo/compare/v0.30.0...v0.31.0) (2026-11-16)
 
 ### ✨ Features
