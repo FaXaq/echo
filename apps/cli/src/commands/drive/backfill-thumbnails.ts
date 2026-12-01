@@ -7,6 +7,7 @@ import {
 } from "@echo/modules/drive/infrastructure";
 import { db } from "../../adapters/db";
 import { cliConfig } from "../../config/index";
+import { makeProgress } from "../../lib/progress";
 import { fetchBytes } from "../../lib/fetch-bytes";
 import { captureVideoFrame, putBytes, resizeImage } from "../../lib/thumbnails";
 
@@ -15,6 +16,7 @@ export const registerBackfillThumbnailsCommand = (parent: Command) => {
     .command("backfill-thumbnails")
     .description("Generate thumbnails for existing images and videos missing one")
     .action(async () => {
+      const progress = makeProgress("backfill-thumbnails");
       const result = await backfillFileThumbnails({
         db,
         findFilesMissingThumbnailQuery: findFilesMissingThumbnailQueryFactory(),
@@ -24,9 +26,9 @@ export const registerBackfillThumbnailsCommand = (parent: Command) => {
         resizeImage,
         captureVideoFrame,
         putBytes,
-        onSkip: (file, error) => {
-          console.error(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`);
-        },
+        onSkip: (file, error) =>
+          progress.log(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`),
+        onProgress: progress.update,
       });
 
       console.log(

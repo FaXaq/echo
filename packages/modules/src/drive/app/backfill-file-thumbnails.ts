@@ -22,6 +22,7 @@ type BackfillThumbnailsDeps = {
   captureVideoFrame: CaptureVideoFramePort;
   putBytes: PutBytesPort;
   onSkip?: (file: FileRecord, error: unknown) => void;
+  onProgress?: (done: number, total: number) => void;
 };
 
 async function generateThumbnail(deps: BackfillThumbnailsDeps, file: FileRecord) {
@@ -40,7 +41,8 @@ export async function backfillFileThumbnails(deps: BackfillThumbnailsDeps) {
   let updated = 0;
   let skipped = 0;
 
-  for (const file of files) {
+  deps.onProgress?.(0, files.length);
+  for (const [index, file] of files.entries()) {
     try {
       const thumbnail = await generateThumbnail(deps, file);
       const { url } = await deps.s3Storage.createUploadUrl({
@@ -55,6 +57,7 @@ export async function backfillFileThumbnails(deps: BackfillThumbnailsDeps) {
       skipped++;
       deps.onSkip?.(file, error);
     }
+    deps.onProgress?.(index + 1, files.length);
   }
 
   return { processed: files.length, updated, skipped };

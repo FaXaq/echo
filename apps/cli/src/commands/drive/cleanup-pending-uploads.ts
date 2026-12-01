@@ -7,6 +7,7 @@ import {
 } from "@echo/modules/drive/infrastructure";
 import { db } from "../../adapters/db";
 import { cliConfig } from "../../config/index";
+import { makeProgress } from "../../lib/progress";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -16,6 +17,7 @@ export const registerCleanupPendingUploadsCommand = (parent: Command) => {
     .description("Delete uploads abandoned in pending state and their S3 objects")
     .option("--older-than-hours <hours>", "Only pending uploads older than this", "24")
     .action(async (options: { olderThanHours: string }) => {
+      const progress = makeProgress("cleanup-pending-uploads");
       const hours = Number(options.olderThanHours);
       // A 10 GB upload can legitimately stay pending for hours.
       if (!Number.isFinite(hours) || hours < 1) {
@@ -28,9 +30,9 @@ export const registerCleanupPendingUploadsCommand = (parent: Command) => {
           s3Storage: makeS3Storage(cliConfig.s3),
           findStalePendingFilesQuery: findStalePendingFilesQueryFactory(),
           deleteFileByIdCommand: deleteFileByIdCommandFactory(),
-          onSkip: (file, error) => {
-            console.error(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`);
-          },
+          onSkip: (file, error) =>
+            progress.log(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`),
+          onProgress: progress.update,
         },
         { createdBefore: new Date(Date.now() - hours * HOUR_MS) },
       );

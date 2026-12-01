@@ -51,6 +51,7 @@ describe("cleanupPendingUploads", () => {
     };
     const deletedRows: string[] = [];
     const skipped: string[] = [];
+    const progress: [number, number][] = [];
 
     const result = await cleanupPendingUploads(
       {
@@ -62,12 +63,17 @@ describe("cleanupPendingUploads", () => {
           return true;
         },
         onSkip: (file) => skipped.push(file.id),
+        onProgress: (done, total) => progress.push([done, total]),
       },
       { createdBefore: new Date() },
     );
 
     expect(deletedRows).toEqual([]);
     expect(skipped).toEqual(["video-1"]);
+    expect(progress).toEqual([
+      [0, 1],
+      [1, 1],
+    ]);
     expect(result).toEqual({ processed: 1, deleted: 0, skipped: 1 });
   });
 });
