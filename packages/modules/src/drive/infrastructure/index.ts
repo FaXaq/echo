@@ -161,6 +161,8 @@ export { findFilesMissingDurationQueryFactory } from "./find-files-missing-durat
 
 export type { FindFilesMissingThumbnailQueryPort } from "./find-files-missing-thumbnail.query.port.js";
 export { findFilesMissingThumbnailQueryFactory } from "./find-files-missing-thumbnail.query.kysely.js";
+export type { FindStalePendingFilesQueryPort } from "./find-stale-pending-files.query.port.js";
+export { findStalePendingFilesQueryFactory } from "./find-stale-pending-files.query.kysely.js";
 
 export type { FindFilesMissingDimensionsQueryPort } from "./find-files-missing-dimensions.query.port.js";
 export { findFilesMissingDimensionsQueryFactory } from "./find-files-missing-dimensions.query.kysely.js";
