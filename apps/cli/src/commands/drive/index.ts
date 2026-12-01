@@ -3,6 +3,7 @@ import { registerBackfillDurationsCommand } from "./backfill-audio-duration";
 import { registerBackfillDimensionsCommand } from "./backfill-dimensions";
 import { registerBackfillThumbnailsCommand } from "./backfill-thumbnails";
 import { registerCleanupPendingUploadsCommand } from "./cleanup-pending-uploads";
+import { registerProgressDemoCommand } from "./progress-demo";
 
 export const registerDriveCommands = (program: Command) => {
   const drive = program.command("drive").description("Drive/file commands");
@@ -11,4 +12,5 @@ export const registerDriveCommands = (program: Command) => {
   registerBackfillThumbnailsCommand(drive);
   registerBackfillDimensionsCommand(drive);
   registerCleanupPendingUploadsCommand(drive);
+  registerProgressDemoCommand(drive);
 };
