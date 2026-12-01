@@ -56,6 +56,17 @@ Every image and video can also have a JPEG thumbnail at `<s3Key>.thumbnail.jpg`,
 
 For files without one, run `drive backfill-thumbnails` in the CLI. It uses sharp for images and ffmpeg for videos and HEIC, logs anything it skips, and is safe to re-run.
 
+### Interrupted uploads
+
+When an upload fails or is cancelled in the app, the browser calls `cancelUpload`, which aborts the multipart upload, deletes every key from `fileObjectKeys`, and deletes the pending row. If the tab closes or the browser crashes first, nothing runs, and two things are left behind:
+
+| Leftover | Cleaned by | When |
+|---|---|---|
+| Pending row (counts against the storage quota), preview and thumbnail JPEGs | `drive cleanup-pending-uploads [--older-than-hours <n>]` in the CLI | Rows still pending after 24h by default, each time it runs |
+| Parts of an unfinished multipart upload (hidden from listings, but billed) | S3 lifecycle rule `abort-incomplete-multipart-uploads`: `AbortIncompleteMultipartUpload` after 2 days, whole bucket | Automatically |
+
+The CLI can't abort multipart uploads because the `uploadId` isn't stored, so the bucket must keep that lifecycle rule. It also caps any upload at 2 days from its start. Check it with `aws s3api get-bucket-lifecycle-configuration --bucket <bucket> --endpoint-url <endpoint>`. When editing the bucket's rules, keep this one: `put-bucket-lifecycle-configuration` replaces all rules.
+
 ## Display (gallery grid and carousel)
 
 The grid renders `thumbnailUrl` as a lazy `<img>` for images and videos. With no thumbnail, or if it fails to load, the tile shows "No thumbnail" and still opens the carousel. Tile spans come from `file.width` and `file.height`, which the browser records at upload (from `createThumbnail` for images); without them a tile takes one cell. For older files, run `drive backfill-thumbnails` and then `drive backfill-dimensions`; the second records the thumbnail's size, which keeps the original's proportions. The diagram below is the carousel's path.
