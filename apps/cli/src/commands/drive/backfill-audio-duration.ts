@@ -7,6 +7,7 @@ import {
 } from "@echo/modules/drive/infrastructure";
 import { db } from "../../adapters/db";
 import { cliConfig } from "../../config/index";
+import { makeProgress } from "../../lib/progress";
 import { fetchBytes } from "../../lib/fetch-bytes";
 import { parseDuration } from "../../lib/audio-metadata";
 
@@ -15,6 +16,7 @@ export const registerBackfillDurationsCommand = (parent: Command) => {
     .command("backfill-durations")
     .description("Compute and store duration for existing audio/video files missing it")
     .action(async () => {
+      const progress = makeProgress("backfill-durations");
       const result = await backfillFileDurations({
         db,
         findFilesMissingDurationQuery: findFilesMissingDurationQueryFactory(),
@@ -22,9 +24,9 @@ export const registerBackfillDurationsCommand = (parent: Command) => {
         s3Storage: makeS3Storage(cliConfig.s3),
         fetchBytes,
         parseDuration,
-        onSkip: (file, error) => {
-          console.error(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`);
-        },
+        onSkip: (file, error) =>
+          progress.log(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`),
+        onProgress: progress.update,
       });
 
       console.log(

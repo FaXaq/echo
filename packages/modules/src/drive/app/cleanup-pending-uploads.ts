@@ -18,6 +18,7 @@ export async function cleanupPendingUploads(
     findStalePendingFilesQuery: FindStalePendingFilesQueryPort;
     deleteFileByIdCommand: DeleteFileByIdCommandPort;
     onSkip?: (file: FileRecord, error: unknown) => void;
+    onProgress?: (done: number, total: number) => void;
   },
   input: { createdBefore: Date },
 ) {
@@ -26,7 +27,8 @@ export async function cleanupPendingUploads(
   let deleted = 0;
   let skipped = 0;
 
-  for (const file of files) {
+  deps.onProgress?.(0, files.length);
+  for (const [index, file] of files.entries()) {
     try {
       // Objects first: if S3 fails, the row stays and the next run retries.
       await Promise.all(fileObjectKeys(file).map((key) => deps.s3Storage.deleteObject(key)));
@@ -40,6 +42,7 @@ export async function cleanupPendingUploads(
       skipped++;
       deps.onSkip?.(file, error);
     }
+    deps.onProgress?.(index + 1, files.length);
   }
 
   return { processed: files.length, deleted, skipped };

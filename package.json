@@ -34,7 +34,7 @@
     "i18n:compile:strict": "lingui compile --typescript --strict",
     "i18n:check:quiet": "pnpm -s i18n:extract >/dev/null && pnpm -s i18n:compile:strict >/dev/null && git diff --exit-code --stat -- packages/i18n/locales",
     "i18n:check": "pnpm i18n:extract && pnpm i18n:compile:strict && git diff --exit-code -- packages/i18n/locales",
-    "cli": "pnpm --filter @echo/cli execute --",
+    "cli": "pnpm --filter @echo/cli execute",
     "db:migration:create": "pnpm --filter @echo/db migration:create",
     "db:schema:generate": "pnpm --filter @echo/db schema:generate",
     "db:migrate": "pnpm cli db migrate",

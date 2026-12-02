@@ -18,13 +18,15 @@ export async function backfillFileDimensions(deps: {
   fetchBytes: FetchBytesPort;
   readImageSize: ReadImageSizePort;
   onSkip?: (file: FileRecord, error: unknown) => void;
+  onProgress?: (done: number, total: number) => void;
 }) {
   const files = await deps.findFilesMissingDimensionsQuery(deps.db);
 
   let updated = 0;
   let skipped = 0;
 
-  for (const file of files) {
+  deps.onProgress?.(0, files.length);
+  for (const [index, file] of files.entries()) {
     try {
       const { url } = await deps.s3Storage.createDownloadUrl(thumbnailKeyFor(file.s3Key));
       const size = await deps.readImageSize(await deps.fetchBytes(url));
@@ -34,6 +36,7 @@ export async function backfillFileDimensions(deps: {
       skipped++;
       deps.onSkip?.(file, error);
     }
+    deps.onProgress?.(index + 1, files.length);
   }
 
   return { processed: files.length, updated, skipped };
