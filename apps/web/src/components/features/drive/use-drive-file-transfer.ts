@@ -14,7 +14,7 @@ import {
 } from "@/lib/drive-zip";
 import {
   downloadOrganizationFile,
-  getFileDownloadUrl,
+  getFilesDownloadUrls,
   type Folder,
   type OrganizationFile,
 } from "@/services/resources/drive";
@@ -93,19 +93,19 @@ export function useDriveFileTransfer({
 
     setIsDownloading(true);
     try {
-      const presignResults = await Promise.allSettled(
-        selectedFiles.map(async (file) => {
-          const { downloadUrl } = await getFileDownloadUrl({ id: file.id, organizationId });
-          return { filename: file.filename, url: downloadUrl } satisfies DriveZipEntry;
-        }),
-      );
+      const urls = await getFilesDownloadUrls({
+        ids: selectedFiles.map((file) => file.id),
+        organizationId,
+      });
+      const urlById = new Map(urls.map((entry) => [entry.id, entry.downloadUrl]));
 
       const entries: DriveZipEntry[] = [];
       const skipped: string[] = [];
-      presignResults.forEach((result, index) => {
-        if (result.status === "fulfilled") entries.push(result.value);
-        else skipped.push(selectedFiles[index].filename);
-      });
+      for (const file of selectedFiles) {
+        const url = urlById.get(file.id);
+        if (url) entries.push({ filename: file.filename, url });
+        else skipped.push(file.filename);
+      }
 
       if (entries.length === 0) {
         toast.add({ title: t`Couldn't download the selected files`, type: "error" });
