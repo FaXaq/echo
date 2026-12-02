@@ -139,7 +139,7 @@ msgstr "{doneCount} of {total} done · {totalPercent}%"
 msgid "{doneCount} of {total} files uploaded"
 msgstr "{doneCount} of {total} files uploaded"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:57
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:44
 msgid "{expenseCount, plural, one {# expense} other {# expenses}}"
 msgstr "{expenseCount, plural, one {# expense} other {# expenses}}"
 
@@ -164,7 +164,7 @@ msgstr "{fileName} uploaded"
 msgid "{label} history"
 msgstr "{label} history"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:80
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:61
 msgid "{settleCount, plural, =0 {Nothing to settle} one {# repayment settles everyone} other {# repayments settle everyone}}"
 msgstr "{settleCount, plural, =0 {Nothing to settle} one {# repayment settles everyone} other {# repayments settle everyone}}"
 
@@ -181,7 +181,7 @@ msgstr "/"
 msgid "+ {amount}"
 msgstr "+ {amount}"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:199
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:203
 msgid "+{others} files"
 msgstr "+{others} files"
 
@@ -300,11 +300,11 @@ msgstr "All day"
 msgid "All files uploaded."
 msgstr "All files uploaded."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:617
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:623
 msgid "All playlists"
 msgstr "All playlists"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:568
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:574
 msgid "All songs"
 msgstr "All songs"
 
@@ -402,7 +402,7 @@ msgstr "At least one uppercase letter"
 msgid "Audio ({0})"
 msgstr "Audio ({0})"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:317
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:323
 msgid "Audio and documents you upload to the drive show up here."
 msgstr "Audio and documents you upload to the drive show up here."
 
@@ -460,7 +460,7 @@ msgstr "BPM must be a whole number"
 msgid "Build a setlist for your next gig or rehearsal."
 msgstr "Build a setlist for your next gig or rehearsal."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:586
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:592
 msgid "Build a setlist from the playlists page."
 msgstr "Build a setlist from the playlists page."
 
@@ -474,7 +474,7 @@ msgid "By exact amounts"
 msgstr "By exact amounts"
 
 #: apps/web/src/components/features/event-calendar/event-upload-context.tsx:30
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:172
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:176
 #: apps/web/src/hooks/use-navigation.ts:62
 #: apps/web/src/lib/dynamic-messages.ts:49
 msgid "Calendar"
@@ -804,7 +804,7 @@ msgstr "Create account"
 msgid "Create an account"
 msgstr "Create an account"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:223
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:227
 msgid "Create an event"
 msgstr "Create an event"
 
@@ -832,7 +832,7 @@ msgstr "Create repayment"
 msgid "Create song"
 msgstr "Create song"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:129
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:133
 msgid "Create your next event"
 msgstr "Create your next event"
 
@@ -1039,9 +1039,9 @@ msgid "Drag to reorder"
 msgstr "Drag to reorder"
 
 #: apps/web/src/components/features/drive/use-drive-file-transfer.ts:52
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:357
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:371
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:508
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:363
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:377
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:514
 #: apps/web/src/hooks/use-navigation.ts:67
 #: apps/web/src/lib/dynamic-messages.ts:56
 msgid "Drive"
@@ -1223,7 +1223,7 @@ msgstr "Expense actions"
 #: apps/web/src/components/features/expense/suspended-event-expenses.tsx:26
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:73
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:94
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:291
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:297
 #: apps/web/src/hooks/use-navigation.ts:72
 #: apps/web/src/lib/dynamic-messages.ts:51
 msgid "Expenses"
@@ -1454,7 +1454,7 @@ msgstr "Hide"
 #~ msgstr "Hide — keep uploading"
 
 #: apps/web/src/hooks/use-navigation.ts:52
-#: apps/web/src/routes/projects/$projectSlug/index.tsx:33
+#: apps/web/src/routes/projects/$projectSlug/index.tsx:39
 msgid "Home"
 msgstr "Home"
 
@@ -1525,7 +1525,7 @@ msgstr "Key"
 msgid "Language"
 msgstr "Language"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:257
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:261
 msgid "Last event"
 msgstr "Last event"
 
@@ -1537,7 +1537,7 @@ msgstr "Last modified"
 msgid "Latest demo"
 msgstr "Latest demo"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:354
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:360
 msgid "Latest files"
 msgstr "Latest files"
 
@@ -1545,11 +1545,11 @@ msgstr "Latest files"
 msgid "Latest final"
 msgstr "Latest final"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:505
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:511
 msgid "Latest media"
 msgstr "Latest media"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:77
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:58
 msgid "Left to settle"
 msgstr "Left to settle"
 
@@ -1674,7 +1674,7 @@ msgstr "Month"
 msgid "Move or delete this column's cards first"
 msgstr "Move or delete this column's cards first"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:288
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:294
 msgid "My balance"
 msgstr "My balance"
 
@@ -1697,7 +1697,7 @@ msgstr "New card"
 #: apps/web/src/components/ui/event-calendar/event-calendar.tsx:203
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:207
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:209
-#: apps/web/src/routes/projects/$projectSlug/index.tsx:52
+#: apps/web/src/routes/projects/$projectSlug/index.tsx:59
 msgid "New event"
 msgstr "New event"
 
@@ -1719,7 +1719,7 @@ msgstr "New Folder"
 msgid "New password"
 msgstr "New password"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:593
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:599
 #: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:64
 #: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:76
 #: apps/web/src/components/ui/playlist/playlist-dialog.tsx:77
@@ -1727,7 +1727,7 @@ msgstr "New password"
 msgid "New playlist"
 msgstr "New playlist"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:614
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:620
 msgid "New playlists"
 msgstr "New playlists"
 
@@ -1742,7 +1742,7 @@ msgstr "New project"
 msgid "New repayment"
 msgstr "New repayment"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:533
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:539
 #: apps/web/src/components/features/song/suspended-song-list.tsx:63
 #: apps/web/src/components/features/song/suspended-song-list.tsx:75
 #: apps/web/src/components/ui/song/song-dialog.tsx:103
@@ -1798,7 +1798,7 @@ msgstr "No expenses yet"
 #~ msgstr "No files linked yet."
 
 #: apps/web/src/components/features/drive/drive-explorer.tsx:440
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:316
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:322
 #: apps/web/src/components/ui/attachment-list.tsx:194
 #: apps/web/src/components/ui/attachment-list.tsx:434
 msgid "No files yet"
@@ -1830,11 +1830,11 @@ msgstr "No members yet"
 #~ msgid "No organization"
 #~ msgstr "No organization"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:215
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:219
 msgid "No past events yet"
 msgstr "No past events yet"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:479
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:485
 msgid "No photos or videos yet"
 msgstr "No photos or videos yet"
 
@@ -1846,7 +1846,7 @@ msgstr "No places found"
 msgid "No playlists for this event"
 msgstr "No playlists for this event"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:585
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:591
 #: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:71
 msgid "No playlists yet"
 msgstr "No playlists yet"
@@ -1876,7 +1876,7 @@ msgstr "No songs in this playlist"
 #~ msgid "No songs in this playlist."
 #~ msgstr "No songs in this playlist."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:525
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:531
 #: apps/web/src/components/features/song/suspended-song-list.tsx:70
 msgid "No songs yet"
 msgstr "No songs yet"
@@ -1889,7 +1889,7 @@ msgstr "No songs yet"
 msgid "No thumbnail"
 msgstr "No thumbnail"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:121
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:125
 msgid "No upcoming events"
 msgstr "No upcoming events"
 
@@ -2073,7 +2073,7 @@ msgstr "Plan & usage"
 msgid "Plan limit reached"
 msgstr "Plan limit reached"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:122
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:126
 msgid "Plan rehearsals and gigs from the calendar."
 msgstr "Plan rehearsals and gigs from the calendar."
 
@@ -2177,7 +2177,7 @@ msgstr "Reach"
 msgid "Reading file details…"
 msgstr "Reading file details…"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:565
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:571
 msgid "Recently edited songs"
 msgstr "Recently edited songs"
 
@@ -2484,7 +2484,7 @@ msgstr "Song not found"
 msgid "Songs"
 msgstr "Songs"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:526
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:532
 msgid "Songs you create or edit show up here."
 msgstr "Songs you create or edit show up here."
 
@@ -2516,7 +2516,7 @@ msgstr "Storage"
 #~ msgid "Suggested repayments"
 #~ msgstr "Suggested repayments"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:51
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:38
 msgid "Summary"
 msgstr "Summary"
 
@@ -2710,7 +2710,7 @@ msgstr "Too many attempts, request a new code"
 msgid "Total"
 msgstr "Total"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:55
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:42
 msgid "Total spent"
 msgstr "Total spent"
 
@@ -2763,7 +2763,7 @@ msgstr "Up next"
 msgid "Up next: {0}"
 msgstr "Up next: {0}"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:169
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:173
 msgid "Upcoming events"
 msgstr "Upcoming events"
 
@@ -2780,7 +2780,7 @@ msgstr "Update"
 msgid "Upload"
 msgstr "Upload"
 
-#: apps/web/src/routes/projects/$projectSlug/index.tsx:43
+#: apps/web/src/routes/projects/$projectSlug/index.tsx:50
 msgid "Upload a file"
 msgstr "Upload a file"
 
@@ -2790,7 +2790,7 @@ msgid "Upload failed"
 msgstr "Upload failed"
 
 #: apps/web/src/components/features/drive/drive-explorer.tsx:288
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:320
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:326
 msgid "Upload files"
 msgstr "Upload files"
 
@@ -2799,7 +2799,7 @@ msgstr "Upload files"
 msgid "Upload files with the button above."
 msgstr "Upload files with the button above."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:480
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:486
 msgid "Upload media to the drive or to an event."
 msgstr "Upload media to the drive or to an event."
 
@@ -2807,7 +2807,7 @@ msgstr "Upload media to the drive or to an event."
 msgid "Upload of {fileName} stopped"
 msgstr "Upload of {fileName} stopped"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:483
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:489
 msgid "Upload photos or videos"
 msgstr "Upload photos or videos"
 
@@ -2901,12 +2901,12 @@ msgstr "Yes, cancel"
 msgid "Yes, remove"
 msgstr "Yes, remove"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:270
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:66
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:274
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:51
 msgid "You are owed"
 msgstr "You are owed"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:69
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:54
 msgid "You are settled up"
 msgstr "You are settled up"
 
@@ -2914,16 +2914,16 @@ msgstr "You are settled up"
 msgid "You have been invited to join"
 msgstr "You have been invited to join"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:269
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:68
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:273
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:53
 msgid "You owe"
 msgstr "You owe"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:271
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:275
 msgid "You're all settled"
 msgstr "You're all settled"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:60
+#: apps/web/src/components/ui/expense/ledger-stats.tsx:47
 msgid "Your balance"
 msgstr "Your balance"
 
@@ -2935,7 +2935,7 @@ msgstr "Your current plan and what you have used of it."
 #~ msgid "Your email has been verified. You can now sign in."
 #~ msgstr "Your email has been verified. You can now sign in."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:216
+#: apps/web/src/components/features/home/suspended-home-sections.tsx:220
 msgid "Your latest event will show up here once it's over."
 msgstr "Your latest event will show up here once it's over."
 
