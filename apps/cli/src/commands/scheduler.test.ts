@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { jobs, nextRun, toStatusRow } from "./scheduler";
 
 vi.mock("./drive/cleanup-pending-uploads", () => ({ runCleanupPendingUploads: vi.fn() }));
+// The real adapter parses env vars, which CI doesn't set for unit tests.
+vi.mock("../adapters/db", () => ({ db: {} }));
 
 const job = { name: "cleanup", pattern: "0 3 * * *", run: async () => {} };
 const now = new Date("2026-12-02T10:00:00Z");
