@@ -29,7 +29,7 @@ describe("scheduler", () => {
   it("summarises the last run", () => {
     expect(toStatusRow(job, makeRun({}), null, now)).toMatchObject({
       status: "ok",
-      durationS: 42,
+      duration: 42_000,
       result: '{"deleted":2}',
     });
   });

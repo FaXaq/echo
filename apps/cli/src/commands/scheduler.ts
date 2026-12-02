@@ -59,9 +59,7 @@ export const toStatusRow = (
   schedule: job.pattern,
   status: toDisplayStatus(run, now),
   lastRun: run?.startedAt.toISOString() ?? "",
-  durationS: run?.finishedAt
-    ? Math.round((run.finishedAt.getTime() - run.startedAt.getTime()) / 1000)
-    : "",
+  duration: run?.finishedAt ? run.finishedAt.getTime() - run.startedAt.getTime() : "",
   result: run?.result ? JSON.stringify(run.result) : "",
   error: run?.error?.slice(0, 60) ?? "",
   nextRun: next?.toISOString() ?? "",
