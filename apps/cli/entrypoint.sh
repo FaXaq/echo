@@ -4,7 +4,7 @@
 # container also stays up as a Coolify resource you can exec/SSH into and run ad-hoc
 # `echo <command>` invocations against.
 if [ "$#" -eq 0 ]; then
-  exec node dist/main.js scheduler
+  exec node dist/main.js scheduler start
 else
   exec node dist/main.js "$@"
 fi

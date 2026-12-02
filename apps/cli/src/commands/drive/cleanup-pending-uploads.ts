@@ -29,6 +29,7 @@ export const runCleanupPendingUploads = async (hours: number) => {
   console.log(
     `Processed ${result.processed}, deleted ${result.deleted}, skipped ${result.skipped}.`,
   );
+  return result;
 };
 
 export const registerCleanupPendingUploadsCommand = (parent: Command) => {
