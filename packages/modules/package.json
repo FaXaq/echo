@@ -68,6 +68,18 @@
       "types": "./src/health/app/index.ts",
       "default": "./src/health/app/index.ts"
     },
+    "./scheduler/domain": {
+      "types": "./src/scheduler/domain/index.ts",
+      "default": "./src/scheduler/domain/index.ts"
+    },
+    "./scheduler/infrastructure": {
+      "types": "./src/scheduler/infrastructure/index.ts",
+      "default": "./src/scheduler/infrastructure/index.ts"
+    },
+    "./scheduler/app": {
+      "types": "./src/scheduler/app/index.ts",
+      "default": "./src/scheduler/app/index.ts"
+    },
     "./calendar/domain": {
       "types": "./src/calendar/domain/index.ts",
       "default": "./src/calendar/domain/index.ts"
