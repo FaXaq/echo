@@ -282,17 +282,18 @@ export function useUploadFileMutation({
 
       try {
         signal.throwIfAborted();
+        // Derived JPEG URLs expire after 5 minutes, so send them before a long original upload.
+        await Promise.all([
+          putDerivedJpeg(previewUploadUrl, preview),
+          putDerivedJpeg(thumbnailUploadUrl, thumbnail),
+        ]);
+        signal.throwIfAborted();
         setUploadProgress(input.file, 0);
         const onProgress = (ratio: number) => setUploadProgress(input.file, ratio);
         if (uploadUrl) await putWithProgress(uploadUrl, input.file, mimeType, onProgress, signal);
         const parts = multipart
           ? await putParts(multipart.partUrls, input.file, onProgress, signal)
           : null;
-
-        await Promise.all([
-          putDerivedJpeg(previewUploadUrl, preview),
-          putDerivedJpeg(thumbnailUploadUrl, thumbnail),
-        ]);
         signal.throwIfAborted();
 
         const uploaded = await apiClient.drive.confirmUpload.mutate({
