@@ -1,3 +1,9 @@
+## [0.34.0](https://github.com/FaXaq/echo/compare/v0.33.1...v0.34.0) (2026-12-07)
+
+### ✨ Features
+
+* **drive:** stream zip downloads for files and folders ([#87](https://github.com/FaXaq/echo/issues/87)) ([f2e6e12](https://github.com/FaXaq/echo/commit/f2e6e1261bb17f13be600ff97fc2fe5219dd7bc9))
+
 ## [0.33.1](https://github.com/FaXaq/echo/compare/v0.33.0...v0.33.1) (2026-12-07)
 
 ### 🐛 Bug Fixes
