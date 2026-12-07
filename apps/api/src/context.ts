@@ -1,3 +1,4 @@
+import type { IncomingHttpHeaders } from "node:http";
 import type { CreateFastifyContextOptions } from "@trpc/server/adapters/fastify";
 import type { ServerAuth } from "@echo/auth";
 import { makeDbAdapter } from "@echo/db";
@@ -18,11 +19,16 @@ const logger = makeLogger();
 const mailer = makeMailer(appConfig.mailer);
 const geocoding = makeGeocoding(appConfig.mapbox);
 
-export const makeCreateContext =
+export const makeCreateContext = (auth: ServerAuth) => {
+  const createRequestContext = makeCreateRequestContext(auth);
+  return ({ req }: CreateFastifyContextOptions) => createRequestContext(req.headers);
+};
+
+export const makeCreateRequestContext =
   (auth: ServerAuth) =>
-  async ({ req }: CreateFastifyContextOptions): Promise<Context> => {
+  async (requestHeaders: IncomingHttpHeaders): Promise<Context> => {
     const headers = new Headers();
-    Object.entries(req.headers).forEach(([key, value]) => {
+    Object.entries(requestHeaders).forEach(([key, value]) => {
       if (value) headers.append(key, Array.isArray(value) ? value[0] : value.toString());
     });
     const session = await auth.api.getSession({ headers });

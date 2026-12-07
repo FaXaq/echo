@@ -4,7 +4,7 @@ import { defaultStatements, adminAc, ownerAc } from "better-auth/plugins/organiz
 import z from "zod";
 
 const calendarEventActions = ["create", "read", "update", "delete"] as const;
-const driveActions = ["create", "read", "delete", "update"] as const;
+const driveActions = ["create", "read", "delete", "update", "export"] as const;
 const planActions = ["create", "read", "delete", "update"] as const;
 const quotaActions = ["create", "read", "delete", "update"] as const;
 const playlistActions = ["create", "read", "delete", "update"] as const;

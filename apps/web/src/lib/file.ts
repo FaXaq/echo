@@ -11,22 +11,6 @@ import duration from "dayjs/plugin/duration";
 
 dayjs.extend(duration);
 
-export function downloadBlob(blob: Blob, filename: string) {
-  const objectUrl = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = objectUrl;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  // Revoking immediately can race the browser's download start (esp.
-  // Firefox), which then falls back to the blob URL's uuid as the
-  // filename. A short delay lets the download begin before we free it.
-  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-}
-
 // The URL must be signed with an attachment Content-Disposition so the browser
 // streams it to disk natively instead of buffering it or navigating to it.
 export function downloadFile(url: string) {

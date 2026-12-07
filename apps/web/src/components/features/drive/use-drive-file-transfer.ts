@@ -1,20 +1,14 @@
-import { useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { toast } from "@/components/ui/toast";
+import { isTrpcErrorCode } from "@/lib/trpc-user-facing-error";
+import { getQuotaError } from "@/lib/quota-error";
 import { formatUploadDestination, useUploadFile } from "./use-upload-file";
 import { evaluateOsFileDrop, resolveDropTargetFolderId } from "@/lib/drive-drop";
-import { downloadBlob, formatSize } from "@/lib/file";
-import {
-  DRIVE_BULK_DOWNLOAD_MAX_BYTES,
-  DRIVE_BULK_DOWNLOAD_MAX_FILES,
-  buildDriveZip,
-  buildDriveZipFilename,
-  isWithinBulkDownloadLimit,
-  type DriveZipEntry,
-} from "@/lib/drive-zip";
+import { DRIVE_BULK_DOWNLOAD_MAX_FILES } from "@echo/modules/drive/domain";
+import { buildDriveZipFilename, isWithinBulkDownloadLimit } from "@/lib/drive-zip";
 import {
   downloadOrganizationFile,
-  getFilesDownloadUrls,
+  downloadOrganizationFilesZip,
   type Folder,
   type OrganizationFile,
 } from "@/services/resources/drive";
@@ -25,7 +19,7 @@ export function useDriveFileTransfer({
   organizationName,
   path,
   selectedFiles,
-  selectedFolderCount,
+  selectedFolders,
   clearSelection,
 }: {
   organizationId: string;
@@ -33,19 +27,15 @@ export function useDriveFileTransfer({
   organizationName: string;
   path: Folder[];
   selectedFiles: OrganizationFile[];
-  selectedFolderCount: number;
+  selectedFolders: Folder[];
   clearSelection: () => void;
 }) {
   const { t } = useLingui();
   const uploadMutation = useUploadFile();
-  const [isDownloading, setIsDownloading] = useState(false);
 
-  const downloadDisabledReason =
-    selectedFolderCount > 0
-      ? t`Only a selection of files can be downloaded together`
-      : !isWithinBulkDownloadLimit(selectedFiles)
-        ? t`Selections are limited to ${DRIVE_BULK_DOWNLOAD_MAX_FILES} files or ${formatSize(DRIVE_BULK_DOWNLOAD_MAX_BYTES)} total`
-        : null;
+  const downloadDisabledReason = isWithinBulkDownloadLimit([...selectedFiles, ...selectedFolders])
+    ? null
+    : t`Selections are limited to ${DRIVE_BULK_DOWNLOAD_MAX_FILES} items`;
 
   const uploadFile = (file: File, targetFolder: { id: string; name: string } | null = null) => {
     const destinationLabel = formatUploadDestination([
@@ -88,60 +78,61 @@ export function useDriveFileTransfer({
     }
   };
 
-  const handleBulkDownload = async () => {
-    if (downloadDisabledReason || isDownloading) return;
-
-    setIsDownloading(true);
+  const downloadZip = async ({
+    files,
+    folders,
+  }: {
+    files: OrganizationFile[];
+    folders: Folder[];
+  }) => {
     try {
-      const urls = await getFilesDownloadUrls({
-        ids: selectedFiles.map((file) => file.id),
+      const { missingFilenames } = await downloadOrganizationFilesZip({
         organizationId,
+        ids: files.map((file) => file.id),
+        folderIds: folders.map((folder) => folder.id),
+        filename: buildDriveZipFilename({
+          folderName:
+            files.length === 0 && folders.length === 1
+              ? folders[0].name
+              : (path.at(-1)?.name ?? null),
+          organizationName,
+          date: new Date(),
+        }),
       });
-      const urlById = new Map(urls.map((entry) => [entry.id, entry.downloadUrl]));
-
-      const entries: DriveZipEntry[] = [];
-      const skipped: string[] = [];
-      for (const file of selectedFiles) {
-        const url = urlById.get(file.id);
-        if (url) entries.push({ filename: file.filename, url });
-        else skipped.push(file.filename);
-      }
-
-      if (entries.length === 0) {
-        toast.add({ title: t`Couldn't download the selected files`, type: "error" });
-        return;
-      }
-
-      const { blob, skipped: fetchSkipped } = await buildDriveZip(entries);
-      const allSkipped = [...skipped, ...fetchSkipped];
-
-      const filename = buildDriveZipFilename({
-        folderName: path.length > 0 ? path[path.length - 1].name : null,
-        organizationName,
-        date: new Date(),
-      });
-      downloadBlob(blob, filename);
-
-      if (allSkipped.length > 0) {
+      if (missingFilenames.length > 0) {
         toast.add({
-          title: t`Skipped ${allSkipped.length} file(s) that couldn't be downloaded: ${allSkipped.join(", ")}`,
+          title: t`Skipped ${missingFilenames.length} file(s) that couldn't be downloaded: ${missingFilenames.join(", ")}`,
           type: "error",
         });
       }
-      clearSelection();
-    } catch {
-      toast.add({ title: t`Couldn't build the download`, type: "error" });
-    } finally {
-      setIsDownloading(false);
+      return true;
+    } catch (error) {
+      const quota = getQuotaError(error);
+      toast.add({
+        title: quota
+          ? t`Downloads are limited to ${quota.limit} files at once`
+          : isTrpcErrorCode(error, "NOT_FOUND")
+            ? t`There is nothing to download in this selection`
+            : t`Couldn't download the selected files`,
+        type: "error",
+      });
+      return false;
     }
+  };
+
+  const handleDownloadFolder = (folder: Folder) => downloadZip({ files: [], folders: [folder] });
+
+  const handleBulkDownload = async () => {
+    if (downloadDisabledReason) return;
+    if (await downloadZip({ files: selectedFiles, folders: selectedFolders })) clearSelection();
   };
 
   return {
     downloadDisabledReason,
-    isDownloading,
     uploadFile,
     handleOsDrop,
     handleDownloadFile,
+    handleDownloadFolder,
     handleBulkDownload,
   };
 }
