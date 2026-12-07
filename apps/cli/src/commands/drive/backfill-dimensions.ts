@@ -7,6 +7,7 @@ import {
 } from "@echo/modules/drive/infrastructure";
 import { db } from "../../adapters/db";
 import { cliConfig } from "../../config/index";
+import { makeProgress } from "../../lib/progress";
 import { fetchBytes } from "../../lib/fetch-bytes";
 import { readImageSize } from "../../lib/thumbnails";
 
@@ -15,6 +16,7 @@ export const registerBackfillDimensionsCommand = (parent: Command) => {
     .command("backfill-dimensions")
     .description("Record dimensions for existing images and videos from their thumbnails")
     .action(async () => {
+      const progress = makeProgress("backfill-dimensions");
       const result = await backfillFileDimensions({
         db,
         findFilesMissingDimensionsQuery: findFilesMissingDimensionsQueryFactory(),
@@ -22,9 +24,9 @@ export const registerBackfillDimensionsCommand = (parent: Command) => {
         s3Storage: makeS3Storage(cliConfig.s3),
         fetchBytes,
         readImageSize,
-        onSkip: (file, error) => {
-          console.error(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`);
-        },
+        onSkip: (file, error) =>
+          progress.log(`Skipped ${file.id} (${file.originalFilename}): ${String(error)}`),
+        onProgress: progress.update,
       });
 
       console.log(

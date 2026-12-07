@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { SelectionActionItems, type SelectionActions } from "./drive-selection-action-items";
 import { useDraggable } from "@dnd-kit/react";
 import { CalendarPlus, Copy, Download, Info, MoreVertical, Pen, Trash } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -16,9 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Spinner } from "@/components/ui/spinner";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatSize } from "@/lib/file";
 import { getInitials } from "@/lib/remeda";
 import type { OrganizationFile } from "@/services/resources/drive";
@@ -29,7 +28,6 @@ export function FileRow({
   selected,
   selectionCount,
   onCopy,
-  copyDisabledReason,
   onToggleSelect,
   onContextMenuTrigger,
   onRename,
@@ -39,15 +37,12 @@ export function FileRow({
   onDownload,
   onPlay,
   onOpen,
-  bulkDownloadDisabledReason,
-  onBulkDownload,
-  isBulkDownloading,
+  selectionActions,
 }: {
   file: OrganizationFile;
   selected: boolean;
   selectionCount: number;
   onCopy: () => void;
-  copyDisabledReason: string | null;
   onToggleSelect: (event: React.MouseEvent) => void;
   onContextMenuTrigger: () => void;
   onRename: () => void;
@@ -57,9 +52,7 @@ export function FileRow({
   onDownload: () => void;
   onPlay?: () => void;
   onOpen?: () => void;
-  bulkDownloadDisabledReason: string | null;
-  onBulkDownload: () => void;
-  isBulkDownloading: boolean;
+  selectionActions: SelectionActions;
 }) {
   const { t } = useLingui();
   const Icon = KIND_ICON[file.kind];
@@ -196,44 +189,7 @@ export function FileRow({
       </ContextMenuTrigger>
       <ContextMenuContent>
         {isBulkSelected ? (
-          <>
-            {copyDisabledReason ? (
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <ContextMenuItem aria-disabled className="cursor-not-allowed opacity-50" />
-                  }
-                >
-                  <Copy />
-                  {t`Copy`}
-                </TooltipTrigger>
-                <TooltipContent>{copyDisabledReason}</TooltipContent>
-              </Tooltip>
-            ) : (
-              <ContextMenuItem onClick={onCopy}>
-                <Copy />
-                {t`Copy`}
-              </ContextMenuItem>
-            )}
-            {bulkDownloadDisabledReason ? (
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <ContextMenuItem aria-disabled className="cursor-not-allowed opacity-50" />
-                  }
-                >
-                  <Download />
-                  {t`Download`}
-                </TooltipTrigger>
-                <TooltipContent>{bulkDownloadDisabledReason}</TooltipContent>
-              </Tooltip>
-            ) : (
-              <ContextMenuItem onClick={onBulkDownload} disabled={isBulkDownloading}>
-                {isBulkDownloading ? <Spinner className="size-4" /> : <Download />}
-                {t`Download`}
-              </ContextMenuItem>
-            )}
-          </>
+          <SelectionActionItems menu="context" actions={selectionActions} />
         ) : (
           <>
             <ContextMenuItem onClick={onCopy}>

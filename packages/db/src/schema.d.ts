@@ -13,6 +13,18 @@ export type Int8 = ColumnType<string, bigint | number | string>;
 
 export type Numeric = ColumnType<string, number | string>;
 
+export type Json = JsonValue;
+
+export type JsonArray = JsonValue[];
+
+export type JsonObject = {
+  [x: string]: JsonValue | undefined;
+};
+
+export type JsonPrimitive = boolean | number | string | null;
+
+export type JsonValue = JsonArray | JsonObject | JsonPrimitive;
+
 export type Timestamp = ColumnType<Date, Date | string>;
 
 export interface Account {
@@ -138,6 +150,16 @@ export interface Invitation {
   inviterId: string;
   organizationId: string;
   role: string | null;
+  status: string;
+}
+
+export interface JobRun {
+  error: string | null;
+  finished_at: Timestamp | null;
+  id: string;
+  job_name: string;
+  result: Json | null;
+  started_at: Generated<Timestamp>;
   status: string;
 }
 
@@ -313,6 +335,7 @@ export interface DB {
   folder: Folder;
   folder_file: FolderFile;
   invitation: Invitation;
+  job_run: JobRun;
   member: Member;
   organization: Organization;
   outreach_card: OutreachCard;

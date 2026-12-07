@@ -71,6 +71,7 @@ import {
 } from "./drive-item-utils";
 import { copyFiles, useDriveClipboard } from "./drive-clipboard";
 import { SelectionActionsMenu } from "./drive-selection-actions-menu";
+import type { SelectionActions } from "./drive-selection-action-items";
 import { useDriveTableColumns } from "./drive-table-columns";
 import { useDriveFileTransfer } from "./use-drive-file-transfer";
 import { useDrivePendingDeletes } from "./use-drive-pending-deletes";
@@ -221,16 +222,17 @@ function DriveTableContent({
   const selectedFiles = visibleFiles.filter((file) =>
     selectedKeys.has(selectionKey("file", file.id)),
   );
-  const selectedFolderCount = visibleFolders.filter((folder) =>
+  const selectedFolders = visibleFolders.filter((folder) =>
     selectedKeys.has(selectionKey("folder", folder.id)),
-  ).length;
+  );
+  const selectedFolderCount = selectedFolders.length;
 
   const {
     downloadDisabledReason,
-    isDownloading,
     uploadFile,
     handleOsDrop,
     handleDownloadFile,
+    handleDownloadFolder,
     handleBulkDownload,
   } = useDriveFileTransfer({
     organizationId,
@@ -238,7 +240,7 @@ function DriveTableContent({
     organizationName,
     path,
     selectedFiles,
-    selectedFolderCount,
+    selectedFolders,
     clearSelection,
   });
 
@@ -248,6 +250,18 @@ function DriveTableContent({
     selectedFolderCount > 0 ? t`Only files can be assigned to an event` : null;
 
   const copyDisabledReason = selectedFolderCount > 0 ? t`Only files can be copied` : null;
+
+  const selectionActions: SelectionActions = {
+    copyDisabledReason,
+    onCopy: () => handleCopy(),
+    downloadDisabledReason,
+    onDownload: handleBulkDownload,
+    assignDisabledReason,
+    onAssignToEvent: () => setAssigningFiles(selectedFiles),
+    deleteDisabledReason,
+    onDelete: () => removal.requestMany(selectedFiles),
+    onClear: clearSelection,
+  };
 
   const handleCopy = () => {
     if (copyDisabledReason || selectedFiles.length === 0) return;
@@ -353,21 +367,7 @@ function DriveTableContent({
       )}
       {actionsSlot &&
         selectedKeys.size > 0 &&
-        createPortal(
-          <SelectionActionsMenu
-            copyDisabledReason={copyDisabledReason}
-            onCopy={handleCopy}
-            downloadDisabledReason={downloadDisabledReason}
-            isDownloading={isDownloading}
-            onDownload={handleBulkDownload}
-            deleteDisabledReason={deleteDisabledReason}
-            onDelete={() => removal.requestMany(selectedFiles)}
-            assignDisabledReason={assignDisabledReason}
-            onAssignToEvent={() => setAssigningFiles(selectedFiles)}
-            onClear={clearSelection}
-          />,
-          actionsSlot,
-        )}
+        createPortal(<SelectionActionsMenu actions={selectionActions} />, actionsSlot)}
 
       <DragDropProvider onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
         <Table
@@ -462,9 +462,8 @@ function DriveTableContent({
                   onPasteInto={() => pasteInto({ kind: "folder", id: original.data.id })}
                   onRename={() => setRenamingFolder(original.data)}
                   onDelete={() => setDeletingFolder(original.data)}
-                  bulkDownloadDisabledReason={downloadDisabledReason}
-                  onBulkDownload={handleBulkDownload}
-                  isBulkDownloading={isDownloading}
+                  onDownload={() => handleDownloadFolder(original.data)}
+                  selectionActions={selectionActions}
                   onOsFilesDropped={(dataTransfer) => handleOsDrop(dataTransfer, original.data)}
                 />
               ) : (
@@ -482,7 +481,6 @@ function DriveTableContent({
                     }
                   }}
                   onCopy={handleCopy}
-                  copyDisabledReason={copyDisabledReason}
                   onRename={() => setRenamingFile(original.data)}
                   onAssignToEvent={() => setAssigningFiles([original.data])}
                   onShowDetails={() => setDetailsFile(original.data)}
@@ -504,9 +502,7 @@ function DriveTableContent({
                       ? openDocumentPreview(original.data)
                       : openGalleryPreview(original.data.id)
                   }
-                  bulkDownloadDisabledReason={downloadDisabledReason}
-                  onBulkDownload={handleBulkDownload}
-                  isBulkDownloading={isDownloading}
+                  selectionActions={selectionActions}
                 />
               );
             })}

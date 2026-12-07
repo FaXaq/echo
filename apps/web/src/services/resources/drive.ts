@@ -11,6 +11,7 @@ import {
 } from "@echo/modules/drive/domain";
 import { z } from "zod";
 import { apiClient } from "@/services/api-client";
+import { apiUrl } from "@/lib/api-url";
 import {
   createThumbnail,
   downloadFile,
@@ -326,17 +327,18 @@ export function useUploadFileMutation({
 
       try {
         signal.throwIfAborted();
+        // Derived JPEG URLs expire after 5 minutes, so send them before a long original upload.
+        await Promise.all([
+          putDerivedJpeg(previewUploadUrl, preview),
+          putDerivedJpeg(thumbnailUploadUrl, thumbnail),
+        ]);
+        signal.throwIfAborted();
         setUploadProgress(input.file, 0);
         const onProgress = (ratio: number) => setUploadProgress(input.file, ratio);
         if (uploadUrl) await putWithProgress(uploadUrl, input.file, mimeType, onProgress, signal);
         const parts = multipart
           ? await putParts(multipart.partUrls, input.file, onProgress, signal)
           : null;
-
-        await Promise.all([
-          putDerivedJpeg(previewUploadUrl, preview),
-          putDerivedJpeg(thumbnailUploadUrl, thumbnail),
-        ]);
         signal.throwIfAborted();
 
         const uploaded = await apiClient.drive.confirmUpload.mutate({
@@ -417,6 +419,27 @@ export function getFileDownloadUrl(input: {
 export async function downloadOrganizationFile(input: { id: string; organizationId: string }) {
   const { downloadUrl } = await getFileDownloadUrl({ ...input, download: true });
   downloadFile(downloadUrl);
+}
+
+// Checked first so a failure shows in the app instead of navigating to the API's error response.
+export async function downloadOrganizationFilesZip(input: {
+  ids: string[];
+  folderIds: string[];
+  organizationId: string;
+  filename: string;
+}) {
+  const { missingFilenames } = await apiClient.drive.checkFilesZip.mutate({
+    ids: input.ids,
+    folderIds: input.folderIds,
+    organizationId: input.organizationId,
+  });
+  const params = new URLSearchParams({
+    ...input,
+    ids: input.ids.join(","),
+    folderIds: input.folderIds.join(","),
+  });
+  downloadFile(`${apiUrl}/api/drive/zip?${params}`);
+  return { missingFilenames };
 }
 
 export function getFilesDownloadUrls(input: { ids: string[]; organizationId: string }) {

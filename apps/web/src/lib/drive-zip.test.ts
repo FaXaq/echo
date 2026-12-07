@@ -1,18 +1,13 @@
 import { describe, expect, it } from "vitest";
-import {
-  DRIVE_BULK_DOWNLOAD_MAX_BYTES,
-  DRIVE_BULK_DOWNLOAD_MAX_FILES,
-  buildDriveZip,
-  buildDriveZipFilename,
-  isWithinBulkDownloadLimit,
-} from "./drive-zip";
+import { DRIVE_BULK_DOWNLOAD_MAX_FILES } from "@echo/modules/drive/domain";
+import { buildDriveZipFilename, isWithinBulkDownloadLimit } from "./drive-zip";
 
 describe("isWithinBulkDownloadLimit", () => {
   it("rejects an empty selection", () => {
     expect(isWithinBulkDownloadLimit([])).toBe(false);
   });
 
-  it("accepts a selection under both limits", () => {
+  it("accepts a selection under the limit", () => {
     expect(isWithinBulkDownloadLimit([{ sizeBytes: 1024 }, { sizeBytes: 2048 }])).toBe(true);
   });
 
@@ -21,12 +16,6 @@ describe("isWithinBulkDownloadLimit", () => {
       sizeBytes: 1,
     }));
     expect(isWithinBulkDownloadLimit(files)).toBe(false);
-  });
-
-  it("rejects a selection over the total size limit", () => {
-    expect(isWithinBulkDownloadLimit([{ sizeBytes: DRIVE_BULK_DOWNLOAD_MAX_BYTES + 1 }])).toBe(
-      false,
-    );
   });
 });
 
@@ -43,57 +32,5 @@ describe("buildDriveZipFilename", () => {
     expect(buildDriveZipFilename({ folderName: null, organizationName: "The Beatles", date })).toBe(
       "The Beatles-drive-2026-08-17.zip",
     );
-  });
-});
-
-describe("buildDriveZip", () => {
-  function fakeFetch(responses: Record<string, { ok: boolean; body?: string }>) {
-    return async (input: RequestInfo | URL) => {
-      const url = String(input);
-      const response = responses[url];
-      if (!response) throw new Error(`Unexpected URL: ${url}`);
-      return {
-        ok: response.ok,
-        status: response.ok ? 200 : 500,
-        arrayBuffer: async () => new TextEncoder().encode(response.body ?? "").buffer,
-      } as Response;
-    };
-  }
-
-  it("zips every entry that resolves successfully", async () => {
-    const fetchImpl = fakeFetch({
-      "https://example.com/a": { ok: true, body: "hello" },
-      "https://example.com/b": { ok: true, body: "world" },
-    });
-
-    const result = await buildDriveZip(
-      [
-        { filename: "a.txt", url: "https://example.com/a" },
-        { filename: "b.txt", url: "https://example.com/b" },
-      ],
-      fetchImpl,
-    );
-
-    expect(result.skipped).toEqual([]);
-    expect(result.blob.type).toBe("application/zip");
-    expect(result.blob.size).toBeGreaterThan(0);
-  });
-
-  it("skips entries that fail to fetch and keeps the rest", async () => {
-    const fetchImpl = fakeFetch({
-      "https://example.com/a": { ok: true, body: "hello" },
-      "https://example.com/b": { ok: false },
-    });
-
-    const result = await buildDriveZip(
-      [
-        { filename: "a.txt", url: "https://example.com/a" },
-        { filename: "b.txt", url: "https://example.com/b" },
-      ],
-      fetchImpl,
-    );
-
-    expect(result.skipped).toEqual(["b.txt"]);
-    expect(result.blob.size).toBeGreaterThan(0);
   });
 });

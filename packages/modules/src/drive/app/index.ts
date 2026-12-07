@@ -1,11 +1,13 @@
 export { createUpload } from "./create-upload.js";
 export { cancelUpload } from "./cancel-upload.js";
+export { cleanupPendingUploads } from "./cleanup-pending-uploads.js";
 export { confirmUpload } from "./confirm-upload.js";
 export { listEventFiles } from "./list-event-files.js";
 export { listSongFiles } from "./list-song-files.js";
 export { listOrganizationFiles } from "./list-organization-files.js";
 export { getFileDownloadUrl } from "./get-file-download-url.js";
 export { getFilesDownloadUrls } from "./get-files-download-urls.js";
+export { resolveFilesZip, streamFilesZip } from "./stream-files-zip.js";
 export { deleteOrganizationFiles } from "./delete-organization-files.js";
 export type { DeleteOrganizationFilesFailure } from "./delete-organization-files.js";
 export { renameFile } from "./rename-file.js";

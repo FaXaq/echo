@@ -1,3 +1,31 @@
+## [0.34.0](https://github.com/FaXaq/echo/compare/v0.33.1...v0.34.0) (2026-12-07)
+
+### ✨ Features
+
+* **drive:** stream zip downloads for files and folders ([#87](https://github.com/FaXaq/echo/issues/87)) ([f2e6e12](https://github.com/FaXaq/echo/commit/f2e6e1261bb17f13be600ff97fc2fe5219dd7bc9))
+
+## [0.33.1](https://github.com/FaXaq/echo/compare/v0.33.0...v0.33.1) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **drive:** fetch bulk download urls in one request ([#86](https://github.com/FaXaq/echo/issues/86)) ([f2dc9c8](https://github.com/FaXaq/echo/commit/f2dc9c81b6e1e3c248ed5c9fcd93f794c6179cc4))
+
+## [0.33.0](https://github.com/FaXaq/echo/compare/v0.32.0...v0.33.0) (2026-12-02)
+
+### ✨ Features
+
+* **cli:** scheduler + daily pending uploads cleanup with job_run monitoring ([#85](https://github.com/FaXaq/echo/issues/85)) ([b561711](https://github.com/FaXaq/echo/commit/b561711df3da8bf2a3f084b9495c0ece301d5df5))
+* **cli:** show progress for drive background commands ([#84](https://github.com/FaXaq/echo/issues/84)) ([05cf04a](https://github.com/FaXaq/echo/commit/05cf04a7ed3bd5ba6eab025164f7a52776f87b06))
+* **home:** date & balance ([#77](https://github.com/FaXaq/echo/issues/77)) ([ac474f5](https://github.com/FaXaq/echo/commit/ac474f595cefc46ded2153847357758f462c45bf))
+
+### 🐛 Bug Fixes
+
+* **drive:** upload thumbnails before the original file ([#82](https://github.com/FaXaq/echo/issues/82)) ([de3c38b](https://github.com/FaXaq/echo/commit/de3c38b91605f45e267357335f150636d8992db7))
+
+### 🔧 Chores
+
+* **drive:** add CLI command to clean up abandoned pending uploads ([#83](https://github.com/FaXaq/echo/issues/83)) ([46ec05e](https://github.com/FaXaq/echo/commit/46ec05e4878b5551bec6c7654df26d2a24865402))
+
 ## [0.32.0](https://github.com/FaXaq/echo/compare/v0.31.0...v0.32.0) (2026-11-29)
 
 ### ✨ Features

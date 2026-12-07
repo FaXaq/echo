@@ -30,6 +30,7 @@
     "@lingui/message-utils": "catalog:",
     "@trpc/server": "catalog:",
     "better-auth": "catalog:",
+    "client-zip": "^2.6.0",
     "decimal.js": "catalog:",
     "dotenv": "catalog:",
     "fastify": "^5.10.0",

@@ -38,6 +38,7 @@
     "@echo/modules": "workspace:*",
     "better-auth": "catalog:",
     "commander": "^13.1.0",
+    "croner": "^11.0.1",
     "dotenv": "catalog:",
     "kysely": "catalog:",
     "music-metadata": "^11.16.1",

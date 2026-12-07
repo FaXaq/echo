@@ -8,6 +8,7 @@ import {
   getFileDownloadUrl,
   getFilesDownloadUrls,
   addOccurrences,
+  resolveFilesZip,
   getFolder,
   getFolderPath,
   listFileOccurrences,
@@ -25,7 +26,7 @@ import {
   listRecentFiles,
   listRecentMedia,
 } from "@echo/modules/drive/app";
-import { MAX_THUMBNAIL_BYTES } from "@echo/modules/drive/domain";
+import { DRIVE_BULK_DOWNLOAD_MAX_FILES, MAX_THUMBNAIL_BYTES } from "@echo/modules/drive/domain";
 import {
   deleteFileByIdCommandFactory,
   deleteFolderCascadeCommandFactory,
@@ -34,6 +35,7 @@ import {
   eventExistsInOrganizationQueryFactory,
   findFileByIdQueryFactory,
   findFilesByIdsQueryFactory,
+  findFolderTreeFilesQueryFactory,
   findFolderByIdQueryFactory,
   findFolderByParentAndNameQueryFactory,
   findFolderPathQueryFactory,
@@ -84,6 +86,7 @@ const songExistsInOrganizationQuery = songExistsInOrganizationQueryFactory();
 const eventExistsInOrganizationQuery = eventExistsInOrganizationQueryFactory();
 const findFileByIdQuery = findFileByIdQueryFactory();
 const findFilesByIdsQuery = findFilesByIdsQueryFactory();
+const findFolderTreeFilesQuery = findFolderTreeFilesQueryFactory();
 const markFileUploadedCommand = markFileUploadedCommandFactory();
 const listFilesByEventQuery = listFilesByEventQueryFactory();
 const listFilesBySongQuery = listFilesBySongQueryFactory();
@@ -306,6 +309,29 @@ export const makeDriveRouter = () =>
           { ids: input.ids, scope: ctx.organizationScope },
         ),
       ),
+
+    checkFilesZip: organizationProcedure
+      .input(
+        z
+          .object({
+            ids: z.array(z.string()).max(DRIVE_BULK_DOWNLOAD_MAX_FILES),
+            folderIds: z.array(z.string()).max(DRIVE_BULK_DOWNLOAD_MAX_FILES),
+          })
+          .refine((input) => input.ids.length + input.folderIds.length > 0),
+      )
+      .mutation(async ({ ctx, input }) => {
+        const { missingFilenames } = await resolveFilesZip(
+          {
+            db: ctx.db,
+            s3Storage: ctx.s3Storage,
+            userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
+            findFilesByIdsQuery,
+            findFolderTreeFilesQuery,
+          },
+          { ids: input.ids, folderIds: input.folderIds, scope: ctx.organizationScope },
+        );
+        return { missingFilenames };
+      }),
 
     moveFiles: organizationProcedure
       .input(
