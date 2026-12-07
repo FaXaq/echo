@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
+import { SelectionActionItems, type SelectionActions } from "./drive-selection-action-items";
 import { useDraggable, useDroppable } from "@dnd-kit/react";
 import {
   Download,
@@ -25,7 +26,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Folder } from "@/services/resources/drive";
 import { type DragData, formatDate, isFileDrag } from "./drive-item-utils";
 
@@ -38,8 +38,8 @@ export function FolderRow({
   onContextMenuTrigger,
   onRename,
   onDelete,
-  bulkDownloadDisabledReason,
-  onBulkDownload,
+  onDownload,
+  selectionActions,
   onOsFilesDropped,
 }: {
   folder: Folder;
@@ -50,8 +50,8 @@ export function FolderRow({
   onContextMenuTrigger: () => void;
   onRename: () => void;
   onDelete: () => void;
-  bulkDownloadDisabledReason: string | null;
-  onBulkDownload: () => void;
+  onDownload: () => void;
+  selectionActions: SelectionActions;
   onOsFilesDropped: (dataTransfer: DataTransfer) => void;
 }) {
   const { t } = useLingui();
@@ -174,6 +174,15 @@ export function FolderRow({
               <DropdownMenuItem
                 onClick={(event) => {
                   event.stopPropagation();
+                  onDownload();
+                }}
+              >
+                <Download />
+                {t`Download`}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={(event) => {
+                  event.stopPropagation();
                   onRename();
                 }}
               >
@@ -196,24 +205,13 @@ export function FolderRow({
       </ContextMenuTrigger>
       <ContextMenuContent>
         {isBulkSelected ? (
-          bulkDownloadDisabledReason ? (
-            <Tooltip>
-              <TooltipTrigger
-                render={<ContextMenuItem aria-disabled className="cursor-not-allowed opacity-50" />}
-              >
-                <Download />
-                {t`Download`}
-              </TooltipTrigger>
-              <TooltipContent>{bulkDownloadDisabledReason}</TooltipContent>
-            </Tooltip>
-          ) : (
-            <ContextMenuItem onClick={onBulkDownload}>
+          <SelectionActionItems menu="context" actions={selectionActions} />
+        ) : (
+          <>
+            <ContextMenuItem onClick={onDownload}>
               <Download />
               {t`Download`}
             </ContextMenuItem>
-          )
-        ) : (
-          <>
             <ContextMenuItem onClick={onRename}>
               <Pen />
               {t`Rename`}

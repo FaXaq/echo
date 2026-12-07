@@ -1,10 +1,14 @@
 import { extname } from "node:path";
 import { makeZip, predictLength } from "client-zip";
 import type { KyselyDB } from "@echo/db";
-import { forbidden, notFound } from "@echo/errors";
+import { forbidden, notFound, quotaExceeded } from "@echo/errors";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type { FindFilesByIdsQueryPort } from "../infrastructure/index.js";
+import { DRIVE_ZIP_MAX_FILES } from "../domain/index.js";
+import type {
+  FindFilesByIdsQueryPort,
+  FindFolderTreeFilesQueryPort,
+} from "../infrastructure/index.js";
 import type { S3StoragePort } from "@echo/adapters/s3-storage";
 
 export function uniqueZipEntryName(filename: string, usedNames: Set<string>) {
@@ -29,9 +33,10 @@ type ZipDeps = {
   s3Storage: S3StoragePort;
   userHasPermissionInOrganization: CheckOrganizationPermission;
   findFilesByIdsQuery: FindFilesByIdsQueryPort;
+  findFolderTreeFilesQuery: FindFolderTreeFilesQueryPort;
 };
 
-type ZipInput = { ids: string[]; scope: OrganizationScope };
+type ZipInput = { ids: string[]; folderIds: string[]; scope: OrganizationScope };
 
 // Run before any byte is sent: a missing object mid-stream would abort the whole download.
 export async function resolveFilesZip(deps: ZipDeps, input: ZipInput) {
@@ -41,27 +46,48 @@ export async function resolveFilesZip(deps: ZipDeps, input: ZipInput) {
   });
   if (!success) throw forbidden({ entity: "File", action: "download" });
 
-  const files = await deps.findFilesByIdsQuery(deps.db, input.scope, { ids: input.ids });
+  const [files, folderFiles] = await Promise.all([
+    deps.findFilesByIdsQuery(deps.db, input.scope, { ids: input.ids }),
+    deps.findFolderTreeFilesQuery(deps.db, input.scope, { folderIds: input.folderIds }),
+  ]);
+  const candidates = [
+    ...files.map((file) => ({ path: file.filename, file })),
+    ...folderFiles.map(({ folderPath, file }) => ({
+      path: `${folderPath}/${file.filename}`,
+      file,
+    })),
+  ];
+  if (candidates.length > DRIVE_ZIP_MAX_FILES) {
+    throw quotaExceeded({
+      limitName: "zipFiles",
+      limit: DRIVE_ZIP_MAX_FILES,
+      current: candidates.length,
+    });
+  }
+
   const objects = await Promise.all(
-    files
-      .filter((file) => file.status === "uploaded")
-      .map(async (file) => ({ file, object: await deps.s3Storage.headObject(file.s3Key) })),
+    candidates
+      .filter(({ file }) => file.status === "uploaded")
+      .map(async (candidate) => ({
+        ...candidate,
+        object: await deps.s3Storage.headObject(candidate.file.s3Key),
+      })),
   );
   const usedNames = new Set<string>();
   const entries = objects
     .filter(({ object }) => object.exists)
-    .map(({ file, object }) => ({
+    .map(({ path, file, object }) => ({
       s3Key: file.s3Key,
-      name: uniqueZipEntryName(file.filename, usedNames),
+      name: uniqueZipEntryName(path, usedNames),
       size: object.sizeBytes ?? file.sizeBytes,
       lastModified: file.updatedAt ?? undefined,
     }));
   if (entries.length === 0) throw notFound("File");
 
   const included = new Set(entries.map((entry) => entry.s3Key));
-  const missingFilenames = files
-    .filter((file) => !included.has(file.s3Key))
-    .map((file) => file.filename);
+  const missingFilenames = candidates
+    .filter(({ file }) => !included.has(file.s3Key))
+    .map(({ path }) => path);
 
   return { entries, missingFilenames };
 }

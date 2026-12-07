@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ForbiddenError, NotFoundError } from "@echo/errors";
+import { ForbiddenError, NotFoundError, QuotaExceededError } from "@echo/errors";
+import { DRIVE_ZIP_MAX_FILES } from "../domain/index.js";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
 import type { FindFilesByIdsQueryPort } from "../infrastructure/index.js";
 import { resolveFilesZip, streamFilesZip, uniqueZipEntryName } from "./stream-files-zip.js";
@@ -63,12 +64,13 @@ describe("streamFilesZip", () => {
           : { exists: false, sizeBytes: null },
     },
     findFilesByIdsQuery,
+    findFolderTreeFilesQuery: async () => [],
     fetch: fakeFetch,
     ...makeFakePermissionChecks({
       userHasPermissionInOrganization: async () => ({ success: allowed, error: null, role: null }),
     }),
   });
-  const input = { ids: ["a", "b", "c"], scope: createOrganizationScope("org-1") };
+  const input = { ids: ["a", "b", "c"], folderIds: [], scope: createOrganizationScope("org-1") };
 
   it("streams a zip of uploaded files whose size matches the predicted length", async () => {
     const { stream, length } = await streamFilesZip(deps(), input);
@@ -103,6 +105,39 @@ describe("streamFilesZip", () => {
     );
 
     expect(missingFilenames).toEqual(["gone.mp3", "pending.mp3"]);
+  });
+
+  it("places folder files under their folder path", async () => {
+    const { entries } = await resolveFilesZip(
+      {
+        ...deps(),
+        findFilesByIdsQuery: async () => [files[0]],
+        findFolderTreeFilesQuery: async () => [
+          { folderPath: "Demos", file: files[1] },
+          { folderPath: "Demos/Live", file: { ...files[0], id: "a2" } },
+        ],
+      },
+      { ...input, folderIds: ["demos"] },
+    );
+
+    expect(entries.map((entry) => entry.name)).toEqual([
+      "song.mp3",
+      "Demos/song.mp3",
+      "Demos/Live/song.mp3",
+    ]);
+  });
+
+  it("refuses zips that expand past the file limit", async () => {
+    const many = Array.from({ length: DRIVE_ZIP_MAX_FILES + 1 }, (_, index) => ({
+      folderPath: "Big",
+      file: { ...files[0], id: `f${index}` },
+    }));
+    await expect(
+      resolveFilesZip(
+        { ...deps(), findFolderTreeFilesQuery: async () => many },
+        { ...input, folderIds: ["big"] },
+      ),
+    ).rejects.toBeInstanceOf(QuotaExceededError);
   });
 
   it("throws NotFoundError when no selected object is in storage", async () => {

@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { SelectionActionItems, type SelectionActions } from "./drive-selection-action-items";
 import { Link } from "@tanstack/react-router";
 import { useDraggable } from "@dnd-kit/react";
 import {
@@ -26,7 +27,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatSize } from "@/lib/file";
 import { getInitials } from "@/lib/remeda";
 import type { OrganizationFile } from "@/services/resources/drive";
@@ -46,8 +46,7 @@ export function FileRow({
   onDownload,
   onPlay,
   onOpen,
-  bulkDownloadDisabledReason,
-  onBulkDownload,
+  selectionActions,
 }: {
   file: OrganizationFile;
   projectSlug: string;
@@ -62,8 +61,7 @@ export function FileRow({
   onDownload: () => void;
   onPlay?: () => void;
   onOpen?: () => void;
-  bulkDownloadDisabledReason: string | null;
-  onBulkDownload: () => void;
+  selectionActions: SelectionActions;
 }) {
   const { t } = useLingui();
   const Icon = KIND_ICON[file.kind];
@@ -213,22 +211,7 @@ export function FileRow({
       </ContextMenuTrigger>
       <ContextMenuContent>
         {isBulkSelected ? (
-          bulkDownloadDisabledReason ? (
-            <Tooltip>
-              <TooltipTrigger
-                render={<ContextMenuItem aria-disabled className="cursor-not-allowed opacity-50" />}
-              >
-                <Download />
-                {t`Download`}
-              </TooltipTrigger>
-              <TooltipContent>{bulkDownloadDisabledReason}</TooltipContent>
-            </Tooltip>
-          ) : (
-            <ContextMenuItem onClick={onBulkDownload}>
-              <Download />
-              {t`Download`}
-            </ContextMenuItem>
-          )
+          <SelectionActionItems menu="context" actions={selectionActions} />
         ) : (
           <>
             <ContextMenuItem onClick={onDownload}>

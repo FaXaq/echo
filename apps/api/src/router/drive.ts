@@ -30,6 +30,7 @@ import {
   deleteFolderCascadeCommandFactory,
   findFileByIdQueryFactory,
   findFilesByIdsQueryFactory,
+  findFolderTreeFilesQueryFactory,
   findFolderByIdQueryFactory,
   findFolderByParentAndNameQueryFactory,
   findFolderDescendantIdsQueryFactory,
@@ -67,6 +68,7 @@ const linkFileToEventCommand = linkFileToEventCommandFactory();
 const songExistsInOrganizationQuery = songExistsInOrganizationQueryFactory();
 const findFileByIdQuery = findFileByIdQueryFactory();
 const findFilesByIdsQuery = findFilesByIdsQueryFactory();
+const findFolderTreeFilesQuery = findFolderTreeFilesQueryFactory();
 const markFileUploadedCommand = markFileUploadedCommandFactory();
 const listFilesByEventQuery = listFilesByEventQueryFactory();
 const listFilesBySongQuery = listFilesBySongQueryFactory();
@@ -301,7 +303,14 @@ export const makeDriveRouter = () =>
       ),
 
     checkFilesZip: organizationProcedure
-      .input(z.object({ ids: z.array(z.string()).min(1).max(DRIVE_BULK_DOWNLOAD_MAX_FILES) }))
+      .input(
+        z
+          .object({
+            ids: z.array(z.string()).max(DRIVE_BULK_DOWNLOAD_MAX_FILES),
+            folderIds: z.array(z.string()).max(DRIVE_BULK_DOWNLOAD_MAX_FILES),
+          })
+          .refine((input) => input.ids.length + input.folderIds.length > 0),
+      )
       .mutation(async ({ ctx, input }) => {
         const { missingFilenames } = await resolveFilesZip(
           {
@@ -309,8 +318,9 @@ export const makeDriveRouter = () =>
             s3Storage: ctx.s3Storage,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             findFilesByIdsQuery,
+            findFolderTreeFilesQuery,
           },
-          { ids: input.ids, scope: ctx.organizationScope },
+          { ids: input.ids, folderIds: input.folderIds, scope: ctx.organizationScope },
         );
         return { missingFilenames };
       }),

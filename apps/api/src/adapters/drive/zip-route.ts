@@ -5,21 +5,31 @@ import type { ServerAuth } from "@echo/auth";
 import { attachmentDisposition } from "@echo/adapters/s3-storage";
 import { streamFilesZip } from "@echo/modules/drive/app";
 import { DRIVE_BULK_DOWNLOAD_MAX_FILES } from "@echo/modules/drive/domain";
-import { findFilesByIdsQueryFactory } from "@echo/modules/drive/infrastructure";
+import {
+  findFilesByIdsQueryFactory,
+  findFolderTreeFilesQueryFactory,
+} from "@echo/modules/drive/infrastructure";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
 import { makeCreateRequestContext } from "../../context";
 import { appErrorToTRPC } from "../../lib/errors";
 
-const querySchema = z.object({
-  organizationId: z.string().min(1),
-  ids: z
-    .string()
-    .transform((ids) => ids.split(","))
-    .pipe(z.array(z.string().min(1)).min(1).max(DRIVE_BULK_DOWNLOAD_MAX_FILES)),
-  filename: z.string().min(1).max(255),
-});
+const idList = z
+  .string()
+  .default("")
+  .transform((ids) => ids.split(",").filter(Boolean))
+  .pipe(z.array(z.string()).max(DRIVE_BULK_DOWNLOAD_MAX_FILES));
+
+const querySchema = z
+  .object({
+    organizationId: z.string().min(1),
+    ids: idList,
+    folderIds: idList,
+    filename: z.string().min(1).max(255),
+  })
+  .refine((query) => query.ids.length + query.folderIds.length > 0);
 
 const findFilesByIdsQuery = findFilesByIdsQueryFactory();
+const findFolderTreeFilesQuery = findFolderTreeFilesQueryFactory();
 
 // A plain GET (not tRPC) so the browser downloads the zip natively, streamed straight to disk.
 export const makeDriveZipRoute = (fastify: FastifyInstance, auth: ServerAuth) => {
@@ -34,9 +44,10 @@ export const makeDriveZipRoute = (fastify: FastifyInstance, auth: ServerAuth) =>
 
     try {
       const { stream, length } = await streamFilesZip(
-        { ...ctx, findFilesByIdsQuery, fetch },
+        { ...ctx, findFilesByIdsQuery, findFolderTreeFilesQuery, fetch },
         {
           ids: query.data.ids,
+          folderIds: query.data.folderIds,
           scope: createOrganizationScope(query.data.organizationId),
         },
       );

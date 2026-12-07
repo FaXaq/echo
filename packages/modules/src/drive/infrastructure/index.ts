@@ -23,6 +23,13 @@ export type {
 export { findFilesByIdsQueryFactory } from "./find-files-by-ids.query.kysely.js";
 
 export type {
+  FindFolderTreeFilesQueryInput,
+  FindFolderTreeFilesQueryPort,
+  FolderTreeFile,
+} from "./find-folder-tree-files.query.port.js";
+export { findFolderTreeFilesQueryFactory } from "./find-folder-tree-files.query.kysely.js";
+
+export type {
   ListFilesByEventQueryInput,
   ListFilesByEventQueryPort,
 } from "./list-files-by-event.query.port.js";

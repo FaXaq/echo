@@ -145,6 +145,9 @@ export type FolderRecord = {
 /* S3 caps a single PUT at 5 GiB; bigger files go through multipart upload in parts of this size */
 export const DRIVE_BULK_DOWNLOAD_MAX_FILES = 100;
 
+/* Files a zip may resolve to once selected folders are expanded */
+export const DRIVE_ZIP_MAX_FILES = 1000;
+
 export const MULTIPART_PART_SIZE_BYTES = 67_108_864;
 
 export function multipartPartSizes(sizeBytes: number) {

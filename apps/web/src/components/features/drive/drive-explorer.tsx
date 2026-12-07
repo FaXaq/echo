@@ -57,6 +57,7 @@ import {
   selectionKey,
 } from "./drive-item-utils";
 import { SelectionActionsMenu } from "./drive-selection-actions-menu";
+import type { SelectionActions } from "./drive-selection-action-items";
 import { useDriveTableColumns } from "./drive-table-columns";
 import { useDriveFileTransfer } from "./use-drive-file-transfer";
 import { useDrivePendingDeletes } from "./use-drive-pending-deletes";
@@ -199,15 +200,17 @@ function DriveExplorerContent({
   const selectedFiles = visibleFiles.filter((file) =>
     selectedKeys.has(selectionKey("file", file.id)),
   );
-  const selectedFolderCount = visibleFolders.filter((folder) =>
+  const selectedFolders = visibleFolders.filter((folder) =>
     selectedKeys.has(selectionKey("folder", folder.id)),
-  ).length;
+  );
+  const selectedFolderCount = selectedFolders.length;
 
   const {
     downloadDisabledReason,
     uploadFile,
     handleOsDrop,
     handleDownloadFile,
+    handleDownloadFolder,
     handleBulkDownload,
   } = useDriveFileTransfer({
     organizationId,
@@ -215,7 +218,7 @@ function DriveExplorerContent({
     organizationName,
     path,
     selectedFiles,
-    selectedFolderCount,
+    selectedFolders,
     clearSelection,
   });
 
@@ -223,6 +226,16 @@ function DriveExplorerContent({
     selectedFolderCount > 0 ? t`Only a selection of files can be deleted together` : null;
   const assignDisabledReason =
     selectedFolderCount > 0 ? t`Only files can be assigned to an event` : null;
+
+  const selectionActions: SelectionActions = {
+    downloadDisabledReason,
+    onDownload: handleBulkDownload,
+    assignDisabledReason,
+    onAssignToEvent: () => setAssigningFiles(selectedFiles),
+    deleteDisabledReason,
+    onDelete: () => setConfirmingBulkDelete(true),
+    onClear: clearSelection,
+  };
 
   const handleBulkDeleteFiles = async () => {
     const results = await Promise.allSettled(
@@ -291,17 +304,7 @@ function DriveExplorerContent({
                   event.target.value = "";
                 }}
               />
-              {selectedKeys.size > 0 && (
-                <SelectionActionsMenu
-                  downloadDisabledReason={downloadDisabledReason}
-                  onDownload={handleBulkDownload}
-                  deleteDisabledReason={deleteDisabledReason}
-                  onDelete={() => setConfirmingBulkDelete(true)}
-                  assignDisabledReason={assignDisabledReason}
-                  onAssignToEvent={() => setAssigningFiles(selectedFiles)}
-                  onClear={clearSelection}
-                />
-              )}
+              {selectedKeys.size > 0 && <SelectionActionsMenu actions={selectionActions} />}
             </div>
           </div>
         </div>
@@ -384,8 +387,8 @@ function DriveExplorerContent({
                   }}
                   onRename={() => setRenamingFolder(original.data)}
                   onDelete={() => setDeletingFolder(original.data)}
-                  bulkDownloadDisabledReason={downloadDisabledReason}
-                  onBulkDownload={handleBulkDownload}
+                  onDownload={() => handleDownloadFolder(original.data)}
+                  selectionActions={selectionActions}
                   onOsFilesDropped={(dataTransfer) => handleOsDrop(dataTransfer, original.data)}
                 />
               ) : (
@@ -425,8 +428,7 @@ function DriveExplorerContent({
                       ? openDocumentPreview(original.data)
                       : openGalleryPreview(original.data.id)
                   }
-                  bulkDownloadDisabledReason={downloadDisabledReason}
-                  onBulkDownload={handleBulkDownload}
+                  selectionActions={selectionActions}
                 />
               );
             })}
