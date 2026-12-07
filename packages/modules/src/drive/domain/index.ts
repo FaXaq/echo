@@ -101,11 +101,27 @@ export type MediaMetadata = {
   height: number | null;
 };
 
+export type Place =
+  | { kind: "root" }
+  | { kind: "folder"; id: string }
+  | { kind: "event"; id: string }
+  | { kind: "song"; id: string };
+export const samePlace = (a: Place, b: Place) =>
+  a.kind === b.kind && ("id" in a ? a.id : null) === ("id" in b ? b.id : null);
+
+export type FolderPlace = Extract<Place, { kind: "root" | "folder" }>;
+export type LinkPlace = Extract<Place, { kind: "event" | "song" }>;
+export type DriveLocation = Place | { kind: "events" } | { kind: "songs" };
+export type PlaceLabel = { place: Place; path: string[] };
+export type SystemFolderEntry = { location: DriveLocation; name: string; sizeBytes: number };
+
+export const ROOT_SYSTEM_FOLDERS: Omit<SystemFolderEntry, "sizeBytes">[] = [
+  { location: { kind: "events" }, name: "Events" },
+  { location: { kind: "songs" }, name: "Songs" },
+];
+
 export type FileRecord = {
   id: string;
-  eventId: string | null;
-  eventTitle: string | null;
-  folderId: string | null;
   organizationId: string;
   uploadedBy: string;
   uploadedByName: string;
@@ -120,6 +136,8 @@ export type FileRecord = {
   s3Key: string;
   hasThumbnail: boolean;
   status: FileStatus;
+  /* The one place the file lives; it appears as a shortcut on every other event or song it is linked to */
+  home: Place;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -142,6 +160,10 @@ export type FolderRecord = {
   updatedAt: Date | null;
 };
 
+export type FolderWithSize = FolderRecord & { sizeBytes: number };
+
+export const eventFolderName = (event: { title: string; startDate: Date }) =>
+  `${event.startDate.toISOString().slice(0, 10)} · ${event.title}`;
 /* Items (files and folders) a single bulk download may select */
 export const DRIVE_BULK_DOWNLOAD_MAX_FILES = 100;
 

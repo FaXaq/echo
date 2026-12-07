@@ -8,9 +8,6 @@ import type { EventFile } from "@/services/resources/drive";
 function makeFile(overrides: Partial<EventFile>): EventFile {
   return {
     id: Math.random().toString(36),
-    eventId: "event-1",
-    eventTitle: null,
-    folderId: null,
     organizationId: "org-1",
     uploadedBy: "user-1",
     uploadedByName: "Jane Doe",
@@ -26,6 +23,7 @@ function makeFile(overrides: Partial<EventFile>): EventFile {
     originalFilename: "setlist.pdf",
     s3Key: "s3-key",
     status: "uploaded",
+    home: { kind: "root" },
     createdAt: "2026-08-02T09:30:00.000Z",
     updatedAt: "2026-08-02T09:30:00.000Z",
     downloadUrl: "https://example.com/setlist.pdf",
@@ -212,7 +210,7 @@ function WithSelectionDemo() {
           return next;
         })
       }
-      onDeleteSelected={async (deleted) => {
+      onDeleteSelected={(deleted) => {
         setSelectedIds((prev) => {
           const next = new Set(prev);
           deleted.forEach((file) => next.delete(file.id));

@@ -142,7 +142,36 @@ describe("EventDetail", () => {
     const confirmDialog = await screen.findByRole("alertdialog");
     await user.click(within(confirmDialog).getByRole("button", { name: "Delete" }));
 
-    expect(onDelete).toHaveBeenCalledTimes(1);
+    expect(onDelete).toHaveBeenCalledExactlyOnceWith({ deleteFiles: false });
+  });
+
+  it("deletes the files stored in the event only when asked to", async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn();
+    render(
+      <EventDetail
+        event={makeEvent()}
+        description=""
+        onDescriptionChange={vi.fn()}
+        onDescriptionBlur={vi.fn()}
+        onShare={vi.fn()}
+        onEdit={vi.fn()}
+        onDelete={onDelete}
+        storedFileCount={3}
+        attachments={noop}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Event actions" }));
+    await user.click(await screen.findByText("Delete"));
+    const confirmDialog = await screen.findByRole("alertdialog");
+    expect(
+      within(confirmDialog).getByText("Unchecked, they move to the Drive root."),
+    ).toBeInTheDocument();
+    await user.click(within(confirmDialog).getByText("Also delete the 3 files stored here"));
+    await user.click(within(confirmDialog).getByRole("button", { name: "Delete" }));
+
+    expect(onDelete).toHaveBeenCalledExactlyOnceWith({ deleteFiles: true });
   });
 
   it("shows the event type as the category badge", () => {

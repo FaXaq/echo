@@ -2,6 +2,7 @@ import { queryOptions, useMutation, useQueryClient, type QueryClient } from "@ta
 import type { RouterInputs, RouterOutputs } from "@echo/api/router";
 import { apiClient } from "@/services/api-client";
 import { initResourceKey } from "./init-resource-key";
+import { key as driveKey } from "./drive";
 import type { Role } from "@echo/modules/drive/domain";
 import { getSongFilesQueryOptions } from "./drive";
 
@@ -197,10 +198,13 @@ export function useDeleteSongMutation({
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: { id: string }) =>
+    mutationFn: (input: { id: string; deleteFiles: boolean }) =>
       apiClient.song.deleteSong.mutate({ organizationId, ...input }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey }),
+      ]);
       onSuccess?.();
     },
   });

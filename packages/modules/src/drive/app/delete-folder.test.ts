@@ -10,7 +10,7 @@ const scope = createOrganizationScope("org-1");
 describe("deleteFolder", () => {
   it("rejects a member without drive:delete permission", async () => {
     const deleteFolderCascadeCommand: DeleteFolderCascadeCommandPort = async () => ({
-      deletedFiles: [],
+      files: [],
     });
 
     await expect(
@@ -48,13 +48,16 @@ describe("deleteFolder", () => {
     ).rejects.toBeInstanceOf(NotFoundError);
   });
 
-  it("deletes the S3 objects for every hard-deleted file and reports none failed", async () => {
-    const s3Storage = makeFakeS3Storage(["org/org-1/file-1/a.mp3", "org/org-1/file-2/b.mp3"]);
+  it("deletes the storage objects of every file the cascade deleted", async () => {
+    const deletedKeys: string[] = [];
+    const s3Storage = {
+      ...makeFakeS3Storage(),
+      deleteObject: async (key: string) => {
+        deletedKeys.push(key);
+      },
+    };
     const deleteFolderCascadeCommand: DeleteFolderCascadeCommandPort = async () => ({
-      deletedFiles: [
-        { id: "file-1", s3Key: "org/org-1/file-1/a.mp3", mimeType: "audio/mpeg" },
-        { id: "file-2", s3Key: "org/org-1/file-2/b.mp3", mimeType: "audio/mpeg" },
-      ],
+      files: [{ id: "file-1", s3Key: "org/org-1/file-1/a.mp3", mimeType: "audio/mpeg" }],
     });
 
     const failures = await deleteFolder(
@@ -67,19 +70,19 @@ describe("deleteFolder", () => {
       { id: "folder-1", scope },
     );
 
+    expect(deletedKeys).toEqual(["org/org-1/file-1/a.mp3"]);
     expect(failures).toEqual([]);
   });
 
   it("reports files whose S3 object failed to delete", async () => {
-    const s3Storage = makeFakeS3Storage();
     const failingS3Storage = {
-      ...s3Storage,
+      ...makeFakeS3Storage(),
       deleteObject: async (key: string) => {
         throw new Error(`boom: ${key}`);
       },
     };
     const deleteFolderCascadeCommand: DeleteFolderCascadeCommandPort = async () => ({
-      deletedFiles: [{ id: "file-1", s3Key: "org/org-1/file-1/a.mp3", mimeType: "audio/mpeg" }],
+      files: [{ id: "file-1", s3Key: "org/org-1/file-1/a.mp3", mimeType: "audio/mpeg" }],
     });
 
     const failures = await deleteFolder(

@@ -95,10 +95,14 @@ flowchart TD
 
 ## Delete
 
+A file has one home (root, a folder, an event or a song) and can be linked to any number of events and songs through `event_file` / `song_file` (see [ADR-0016](../../../../docs/adr/0016-files-have-one-home-events-and-songs-link.md)). `removeFiles` unlinks a shortcut and deletes a file only from its home. Deleting an event or song moves its files to root unless `deleteFiles` is set.
+
 ```mermaid
 flowchart LR
-    A["deleteFile / deleteFolder / deleteOrganizationFiles<br/>deleteEvent / deleteSong"] --> B["fileObjectKeys(file)"]
-    B --> C["delete s3Key<br/>+ s3Key.preview.jpg for RAW<br/>+ s3Key.thumbnail.jpg for images and videos"]
+    A["removeFiles / deleteFolder / deleteEvent / deleteSong"] --> B["deleteFileObjects<br/>files whose row was deleted"]
+    C["deleteOrganizationFiles"] --> D
+    B --> D["fileObjectKeys(file)"]
+    D --> E["delete s3Key<br/>+ s3Key.preview.jpg for RAW<br/>+ s3Key.thumbnail.jpg for images and videos"]
 ```
 
 The locations of previews and thumbnails are computed from `s3Key` and the mime type. `file.has_thumbnail` only records whether a thumbnail exists, so the grid doesn't request missing objects. Any code that deletes S3 objects must go through `fileObjectKeys` so these files aren't left behind.

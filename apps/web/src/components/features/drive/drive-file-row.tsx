@@ -1,15 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
 import { SelectionActionItems, type SelectionActions } from "./drive-selection-action-items";
-import { Link } from "@tanstack/react-router";
 import { useDraggable } from "@dnd-kit/react";
 import {
-  Calendar as CalendarIcon,
   CalendarPlus,
   Download,
+  FolderOpen,
   Info,
+  Link2,
+  ListMusic,
   MoreVertical,
   Pen,
   Trash,
+  Unlink,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -26,6 +28,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { formatSize } from "@/lib/file";
 import { getInitials } from "@/lib/remeda";
@@ -34,13 +37,16 @@ import { type DragData, KIND_ICON, formatDate } from "./drive-item-utils";
 
 export function FileRow({
   file,
-  projectSlug,
   selected,
   selectionCount,
+  isShortcut,
+  removeLabel,
+  onOpenLocation,
   onToggleSelect,
   onContextMenuTrigger,
   onRename,
-  onAssignToEvent,
+  onLinkToEvent,
+  onLinkToSong,
   onShowDetails,
   onDelete,
   onDownload,
@@ -49,13 +55,17 @@ export function FileRow({
   selectionActions,
 }: {
   file: OrganizationFile;
-  projectSlug: string;
   selected: boolean;
   selectionCount: number;
+  /* the file lives elsewhere and only appears here through an event or song link */
+  isShortcut: boolean;
+  removeLabel: string;
+  onOpenLocation: () => void;
   onToggleSelect: (event: React.MouseEvent) => void;
   onContextMenuTrigger: () => void;
   onRename: () => void;
-  onAssignToEvent: () => void;
+  onLinkToEvent: () => void;
+  onLinkToSong: () => void;
   onShowDetails: () => void;
   onDelete: () => void;
   onDownload: () => void;
@@ -71,6 +81,22 @@ export function FileRow({
   });
   const showDragBadge = isDragging && selected && selectionCount > 1;
   const isBulkSelected = selected && selectionCount > 1;
+  const actions: FileAction[] = [
+    { icon: <Download />, label: t`Download`, onClick: onDownload },
+    { icon: <Pen />, label: t`Rename`, onClick: onRename },
+    ...(isShortcut
+      ? [{ icon: <FolderOpen />, label: t`Show file location`, onClick: onOpenLocation }]
+      : []),
+    { icon: <CalendarPlus />, label: t`Link to an event`, onClick: onLinkToEvent },
+    { icon: <ListMusic />, label: t`Link to a song`, onClick: onLinkToSong },
+    { icon: <Info />, label: t`Details`, onClick: onShowDetails },
+    {
+      icon: isShortcut ? <Unlink /> : <Trash />,
+      label: removeLabel,
+      onClick: onDelete,
+      destructive: true,
+    },
+  ];
 
   return (
     <ContextMenu>
@@ -110,25 +136,20 @@ export function FileRow({
           <div className="relative flex items-center gap-2.5">
             <Icon className="size-4 shrink-0 text-muted-foreground" />
             <span className="font-medium">{file.filename}</span>
+            {isShortcut && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={<Link2 className="size-3.5 shrink-0 text-muted-foreground" />}
+                />
+                <TooltipContent>{t`Shortcut — this file lives in another place`}</TooltipContent>
+              </Tooltip>
+            )}
             {showDragBadge && (
               <span className="absolute -top-2 -left-2 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground shadow">
                 {selectionCount}
               </span>
             )}
           </div>
-        </TableCell>
-        <TableCell>
-          {file.eventId && file.eventTitle && (
-            <Link
-              to="/projects/$projectSlug/calendar/$eventId"
-              params={{ projectSlug, eventId: file.eventId }}
-              onClick={(event) => event.stopPropagation()}
-              className="inline-flex max-w-full items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
-            >
-              <CalendarIcon className="size-3 shrink-0" />
-              <span className="truncate">{file.eventTitle}</span>
-            </Link>
-          )}
         </TableCell>
         <TableCell>
           <div className="flex items-center gap-2">
@@ -159,52 +180,7 @@ export function FileRow({
               <MoreVertical />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDownload();
-                }}
-              >
-                <Download />
-                {t`Download`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onRename();
-                }}
-              >
-                <Pen />
-                {t`Rename`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onAssignToEvent();
-                }}
-              >
-                <CalendarPlus />
-                {t`Assign to event`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onShowDetails();
-                }}
-              >
-                <Info />
-                {t`Details`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                variant="destructive"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete();
-                }}
-              >
-                <Trash />
-                {t`Delete`}
-              </DropdownMenuItem>
+              <FileActionItems menu="dropdown" actions={actions} />
             </DropdownMenuContent>
           </DropdownMenu>
         </TableCell>
@@ -213,30 +189,39 @@ export function FileRow({
         {isBulkSelected ? (
           <SelectionActionItems menu="context" actions={selectionActions} />
         ) : (
-          <>
-            <ContextMenuItem onClick={onDownload}>
-              <Download />
-              {t`Download`}
-            </ContextMenuItem>
-            <ContextMenuItem onClick={onRename}>
-              <Pen />
-              {t`Rename`}
-            </ContextMenuItem>
-            <ContextMenuItem onClick={onAssignToEvent}>
-              <CalendarPlus />
-              {t`Assign to event`}
-            </ContextMenuItem>
-            <ContextMenuItem onClick={onShowDetails}>
-              <Info />
-              {t`Details`}
-            </ContextMenuItem>
-            <ContextMenuItem variant="destructive" onClick={onDelete}>
-              <Trash />
-              {t`Delete`}
-            </ContextMenuItem>
-          </>
+          <FileActionItems menu="context" actions={actions} />
         )}
       </ContextMenuContent>
     </ContextMenu>
   );
+}
+
+type FileAction = {
+  icon: React.ReactNode;
+  label: string;
+  onClick: () => void;
+  destructive?: boolean;
+};
+
+function FileActionItems({
+  menu,
+  actions,
+}: {
+  menu: "dropdown" | "context";
+  actions: FileAction[];
+}) {
+  const Item = menu === "context" ? ContextMenuItem : DropdownMenuItem;
+  return actions.map((action) => (
+    <Item
+      key={action.label}
+      variant={action.destructive ? "destructive" : "default"}
+      onClick={(event) => {
+        event.stopPropagation();
+        action.onClick();
+      }}
+    >
+      {action.icon}
+      {action.label}
+    </Item>
+  ));
 }

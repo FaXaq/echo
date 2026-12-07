@@ -26,7 +26,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { TableCell, TableRow } from "@/components/ui/table";
-import type { Folder } from "@/services/resources/drive";
+import { formatSize } from "@/lib/file";
+import type { FolderListItem } from "@/services/resources/drive";
 import { type DragData, formatDate, isFileDrag } from "./drive-item-utils";
 
 export function FolderRow({
@@ -42,7 +43,7 @@ export function FolderRow({
   selectionActions,
   onOsFilesDropped,
 }: {
-  folder: Folder;
+  folder: FolderListItem;
   selected: boolean;
   selectionCount: number;
   onNavigate: () => void;
@@ -151,9 +152,8 @@ export function FolderRow({
           </div>
         </TableCell>
         <TableCell />
-        <TableCell />
         <TableCell className="text-muted-foreground">{formatDate(folder.updatedAt)}</TableCell>
-        <TableCell />
+        <TableCell className="text-muted-foreground">{formatSize(folder.sizeBytes)}</TableCell>
         <TableCell>
           <DropdownMenu>
             <DropdownMenuTrigger

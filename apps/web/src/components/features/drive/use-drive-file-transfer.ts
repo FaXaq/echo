@@ -1,9 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
+import type { DriveLocation } from "@echo/modules/drive/domain";
 import { toast } from "@/components/ui/toast";
 import { isTrpcErrorCode } from "@/lib/trpc-user-facing-error";
 import { getQuotaError } from "@/lib/quota-error";
 import { formatUploadDestination, useUploadFile } from "./use-upload-file";
-import { evaluateOsFileDrop, resolveDropTargetFolderId } from "@/lib/drive-drop";
+import { evaluateOsFileDrop } from "@/lib/drive-drop";
+import { resolveUploadPlace } from "@/lib/drive-location";
 import { DRIVE_BULK_DOWNLOAD_MAX_FILES } from "@echo/modules/drive/domain";
 import { buildDriveZipFilename, isWithinBulkDownloadLimit } from "@/lib/drive-zip";
 import {
@@ -15,7 +17,7 @@ import {
 
 export function useDriveFileTransfer({
   organizationId,
-  folderId,
+  location,
   organizationName,
   path,
   selectedFiles,
@@ -23,9 +25,9 @@ export function useDriveFileTransfer({
   clearSelection,
 }: {
   organizationId: string;
-  folderId: string | null;
+  location: DriveLocation;
   organizationName: string;
-  path: Folder[];
+  path: { label: string }[];
   selectedFiles: OrganizationFile[];
   selectedFolders: Folder[];
   clearSelection: () => void;
@@ -40,14 +42,12 @@ export function useDriveFileTransfer({
   const uploadFile = (file: File, targetFolder: { id: string; name: string } | null = null) => {
     const destinationLabel = formatUploadDestination([
       t`Drive`,
-      ...path.map((folder) => folder.name),
+      ...path.map((segment) => segment.label),
       targetFolder?.name,
     ]);
-    const targetFolderId = resolveDropTargetFolderId({
-      hoveredFolderId: targetFolder?.id ?? null,
-      currentFolderId: folderId,
-    });
-    uploadMutation.mutate({ organizationId, folderId: targetFolderId, file, destinationLabel });
+    const place = resolveUploadPlace(location, targetFolder);
+    if (!place) return;
+    uploadMutation.mutate({ organizationId, place, file, destinationLabel });
   };
 
   const handleOsDrop = (
@@ -94,7 +94,7 @@ export function useDriveFileTransfer({
           folderName:
             files.length === 0 && folders.length === 1
               ? folders[0].name
-              : (path.at(-1)?.name ?? null),
+              : (path.at(-1)?.label ?? null),
           organizationName,
           date: new Date(),
         }),

@@ -21,10 +21,6 @@ import {
   listUpcomingCalendarEventsQueryFactory,
   findLastCalendarEventQueryFactory,
 } from "@echo/modules/calendar/infrastructure";
-import {
-  findOrphanedFilesForEventQueryFactory,
-  deleteFileByIdCommandFactory,
-} from "@echo/modules/drive/infrastructure";
 
 const colorSchema = z.enum(EVENT_COLORS as [EventColor, ...EventColor[]]);
 
@@ -53,8 +49,6 @@ const deleteCalendarEventCommand = deleteCalendarEventCommandFactory();
 const listCalendarEventsQuery = listCalendarEventsQueryFactory();
 const searchCalendarEventsQuery = searchCalendarEventsQueryFactory();
 const getCalendarEventById = getCalendarEventByIdFactory();
-const findOrphanedFilesForEventQuery = findOrphanedFilesForEventQueryFactory();
-const deleteFileByIdCommand = deleteFileByIdCommandFactory();
 
 const listUpcomingCalendarEventsQuery = listUpcomingCalendarEventsQueryFactory();
 const findLastCalendarEventQuery = findLastCalendarEventQueryFactory();
@@ -147,18 +141,16 @@ export const makeCalendarRouter = () =>
       ),
 
     deleteEvent: organizationProcedure
-      .input(z.object({ id: z.string() }))
+      .input(z.object({ id: z.string(), deleteFiles: z.boolean().default(false) }))
       .mutation(async ({ ctx, input }) => {
         const failures = await deleteEvent(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             deleteCalendarEventCommand,
-            findOrphanedFilesForEventQuery,
-            deleteFileByIdCommand,
             s3Storage: ctx.s3Storage,
           },
-          { id: input.id, scope: ctx.organizationScope },
+          { ...input, scope: ctx.organizationScope },
         );
         for (const failure of failures) {
           ctx.logger.error(

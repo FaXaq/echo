@@ -2,6 +2,7 @@ import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query
 import type { RouterInputs, RouterOutputs } from "@echo/api/router";
 import { apiClient } from "@/services/api-client";
 import { initResourceKey } from "./init-resource-key";
+import { key as driveKey } from "./drive";
 
 const { key, getResourceKey } = initResourceKey("calendar");
 
@@ -86,10 +87,13 @@ export function useDeleteEventMutation({
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: { id: string }) =>
+    mutationFn: (input: { id: string; deleteFiles: boolean }) =>
       apiClient.calendar.deleteEvent.mutate({ organizationId, ...input }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey }),
+      ]);
       onSuccess?.();
     },
   });

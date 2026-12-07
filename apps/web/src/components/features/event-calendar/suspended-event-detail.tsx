@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { getEventFilesQueryOptions } from "@/services/resources/drive";
 import { TRPCClientError } from "@trpc/client";
 import { useLingui } from "@lingui/react/macro";
 import { ChevronRight, ListMusic, X } from "lucide-react";
@@ -110,8 +111,15 @@ function EventDetailContent({
       ? "saved"
       : "idle";
 
-  const handleDelete = async () => {
-    await deleteEventMutation.mutateAsync({ id: viewEvent.id });
+  const { data: files = [] } = useQuery(
+    getEventFilesQueryOptions({ eventId: viewEvent.id, organizationId }),
+  );
+  const storedFileCount = files.filter(
+    (file) => file.home.kind === "event" && file.home.id === viewEvent.id,
+  ).length;
+
+  const handleDelete = async ({ deleteFiles }: { deleteFiles: boolean }) => {
+    await deleteEventMutation.mutateAsync({ id: viewEvent.id, deleteFiles });
   };
 
   return (
@@ -125,6 +133,7 @@ function EventDetailContent({
         onShare={handleShare}
         onEdit={() => setDialogState({ mode: "edit", event: viewEvent })}
         onDelete={handleDelete}
+        storedFileCount={storedFileCount}
         attachments={
           <SuspendedEventAttachments eventId={viewEvent.id} organizationId={organizationId} />
         }
@@ -188,7 +197,7 @@ function EventDetailContent({
         defaultOrganizationId={organizationId}
         onOpenChange={(open) => !open && setDialogState(null)}
         onSubmit={handleSubmit}
-        onDelete={handleDelete}
+        onDelete={() => handleDelete({ deleteFiles: false })}
       />
     </>
   );

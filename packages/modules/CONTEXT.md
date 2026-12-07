@@ -24,18 +24,30 @@ An Organization's storage usage against the limit its Plan allows: usage summed 
 _Avoid_: reading storage usage off `plan.overview` (removed; would drift from the quota endpoint, which is the one invalidated on file upload/delete)
 
 **Drive**:
-The Organization-wide view of all of an Organization's files, arranged into Folders. Distinct from an Event's or a Song's file list, each of which shows only files attached to that Event/Song regardless of which Folder (if any) they sit in — a file can be attached to an Event, any number of Songs (see Song File Link), and organized into a Folder all at the same time. Only the Event attachment and Song File Links protect a file from deletion: a file is deleted only once none remain, independent of whether it also sits in a Folder. Folder membership is a location, not a protecting attachment — it follows Folder's own (pre-existing, unrelated) deletion behavior.
+The Organization-wide view of all of an Organization's files, arranged into Folders. Its root always holds two fixed System Folders, **Events** and **Songs**, alongside any user-made Folders. Every file has exactly one Home and can be linked to any number of Events and Songs without ever being duplicated.
 _Avoid_: File browser
 
+**Home**:
+The one place a file is stored: Drive root, a Folder, an Event or a Song. Set by uploading (into a Folder, or into an Event/Song Folder or page) and changed by drag-to-move. Removing a file from its Home permanently deletes it; the confirmation lists the Events and Songs it was linked to. Deleting an Event or Song moves the files homed there to Drive root, unless the user opts in to delete them.
+_Avoid_: Occurrence, location
+
+**Shortcut**:
+A file shown in an Event or Song it is linked to but not homed on, marked with a link icon. Created by "Link to an event / a song". Removing a Shortcut only deletes the link; the file stays in its Home.
+_Avoid_: Copy, duplicate, alias
+
+**System Folder**:
+A Drive folder Echo derives rather than the user creates: the two fixed root folders **Events** and **Songs**, and inside them one Event Folder per Event and one Song Folder per Song. Never stored, so it always exists for every Event/Song, is named after it, and cannot be renamed, moved or deleted from the Drive. An Event Folder's contents are exactly the files linked to that Event (homed there, or Shortcuts); a Song Folder's likewise. An Event Folder is named `<date> · <title>` (so repeated titles stay distinct and sort by date); a Song Folder by the Song's title. No Folder can be created inside a System Folder, and nothing can be uploaded directly into the Events or Songs root; uploading into an Event/Song Folder homes the file there, exactly as from its own page. Drag-to-move only applies between root and user Folders.
+_Avoid_: Auto-created folder (nothing is created)
+
 **Folder**:
-A named container for organizing an Organization's Drive files, nestable arbitrarily deep under other Folders. Scoped only to the Organization — a Folder has no Event or Song scoping, unlike `file`. The hierarchy root is implicit: a `null` parent (on a Folder) or a `null` folder (on a file) means "at Drive root," the same nullable-FK convention already used for `file.eventId`/`file.songId`.
+A named container for organizing an Organization's Drive files, nestable arbitrarily deep under other Folders. Scoped only to the Organization — a Folder has no Event or Song scoping, unlike `file`. The hierarchy root is implicit: a `null` parent (on a Folder) means "at Drive root"; for files, Drive root is a Home like any Folder.
 _Avoid_: Directory
 
 **Duration**:
 A File's play length in whole seconds, stored on the file itself and populated only for `FileKind: "audio"` and `"video"` (`null` for image/document, and for audio/video files not yet computed — files uploaded before this existed). Captured client-side from the browser's native media decoding at upload time (`<audio>`/`<video>` element per kind) and trusted the same way `mimeType`/`sizeBytes` already are, not re-verified server-side. Distinct from the audio player's own live `durationchange` value, which is read fresh from whatever file is currently loaded into it and was never stored — Duration exists so a file's length is known before it's ever loaded into a player (e.g. in a file list or Song row).
 
 **Song**:
-An Organization-scoped creative work: title (required), and optional artist, BPM, musical key, markdown lyrics, and `'original' | 'cover'` type. Like an Event, a Song has its own file list, built from its Song File Links; a file can be attached to an Event and any number of Songs at the same time (see Drive), and deleting a Song only removes that Song's link — the file itself is deleted only once every link (Event or Song) is gone.
+An Organization-scoped creative work: title (required), and optional artist, BPM, musical key, markdown lyrics, and `'original' | 'cover'` type. Like an Event, a Song has its own file list, built from its Song File Links; a file can be attached to any number of Events and Songs at the same time (see Drive), and deleting a Song only removes that Song's links — files homed on it move to Drive root unless the user chooses to delete them.
 _Avoid_: Track
 
 **Song File Link**:
@@ -82,7 +94,7 @@ Dragging files from outside the browser (the OS file system) onto the Drive tabl
 _Avoid_: Drag-and-drop upload (ambiguous with Selection drag-to-move)
 
 **Drive Search**:
-A whole-Organization, cross-folder lookup by file or folder name (plain substring match), surfaced as type-ahead results separate from the folder-browsing table rather than filtering it in place. Distinct from folder navigation and from Selection — neither is affected by searching. A matched file's result navigates to its containing Folder; a matched folder's result navigates directly into it.
+A whole-Organization, cross-folder lookup by file or folder name (plain substring match), surfaced as type-ahead results separate from the folder-browsing table rather than filtering it in place. Distinct from folder navigation and from Selection — neither is affected by searching. A matched file's result navigates to its Home; a matched folder's result — System Folders included — navigates directly into it.
 _Avoid_: Filter (reserve for the future date/size/event facets, not yet built)
 
 **Outreach Board**:

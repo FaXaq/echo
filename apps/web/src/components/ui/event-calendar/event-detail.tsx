@@ -5,7 +5,6 @@ import { MapPin, MoreVertical, Plus, Share2, Timer, User } from "lucide-react";
 import { useLingui } from "@lingui/react/macro";
 import { capitalize } from "remeda";
 
-import { cn } from "@/lib/utils";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DeleteFilesOption } from "@/components/ui/delete-files-option";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,7 +27,6 @@ import {
 import { EntityDetailLayout, type SidebarItem } from "@/components/ui/entity-detail-layout";
 import { MarkdownEditor, type MarkdownSaveStatus } from "@/components/ui/markdown-editor";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { eventDotClasses } from "./colors";
 import { getEventLabel, EventTypeIcon } from "./event-types";
 import type { CalendarEvent } from "./types";
 import { Blobatar } from "../blobatar";
@@ -40,7 +39,9 @@ export interface EventDetailProps {
   descriptionSaveStatus?: MarkdownSaveStatus;
   onShare: () => void;
   onEdit: () => void;
-  onDelete: () => void;
+  /* files whose home is this event; deleting it can take them along */
+  storedFileCount?: number;
+  onDelete: (options: { deleteFiles: boolean }) => void;
   attachments: React.ReactNode;
   playlistsList?: React.ReactNode;
   addPlaylistPicker?: React.ReactNode;
@@ -57,6 +58,7 @@ export function EventDetail({
   onShare,
   onEdit,
   onDelete,
+  storedFileCount = 0,
   attachments,
   playlistsList,
   addPlaylistPicker,
@@ -65,6 +67,7 @@ export function EventDetail({
 }: EventDetailProps) {
   const { t } = useLingui();
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleteFiles, setDeleteFiles] = useState(false);
 
   const sameDay = dayjs(event.startDate).isSame(event.endDate, "day");
   const dateLabel = capitalize(dayjs(event.startDate).format("dddd LL"));
@@ -152,11 +155,6 @@ export function EventDetail({
   return (
     <>
       <EntityDetailLayout
-        icon={
-          <span
-            className={cn("block size-2.5 shrink-0 rounded-[3px]", eventDotClasses[event.color])}
-          />
-        }
         title={event.title}
         actions={
           <div className="flex items-center gap-1.5">
@@ -184,7 +182,13 @@ export function EventDetail({
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={onEdit}>{t`Update`}</DropdownMenuItem>
-                <DropdownMenuItem variant="destructive" onClick={() => setDeleteConfirmOpen(true)}>
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() => {
+                    setDeleteFiles(false);
+                    setDeleteConfirmOpen(true);
+                  }}
+                >
                   {t`Delete`}
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -196,14 +200,13 @@ export function EventDetail({
         className={className}
       >
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] font-semibold">{t`Description`}</span>
           <MarkdownEditor
             markdown={description}
             onChange={onDescriptionChange}
             onBlur={onDescriptionBlur}
             placeholder={t`Add a description…`}
             saveStatus={descriptionSaveStatus}
-            className="min-h-24 max-h-[32rem] rounded-lg border px-4 py-3 text-sm leading-relaxed [&_.ProseMirror]:outline-none [&_.ProseMirror_p]:my-1"
+            className="text-sm leading-relaxed [&_.ProseMirror]:outline-none [&_.ProseMirror_p]:my-1"
           />
         </div>
 
@@ -243,12 +246,17 @@ export function EventDetail({
               {t`This will permanently delete this event. This action cannot be undone.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <DeleteFilesOption
+            fileCount={storedFileCount}
+            checked={deleteFiles}
+            onCheckedChange={setDeleteFiles}
+          />
           <AlertDialogFooter>
             <AlertDialogCancel>{t`Cancel`}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 setDeleteConfirmOpen(false);
-                onDelete();
+                onDelete({ deleteFiles });
               }}
             >
               {t`Delete`}

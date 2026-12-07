@@ -74,6 +74,13 @@ export interface Contact {
   updated_at: Generated<Timestamp | null>;
 }
 
+export interface EventFile {
+  event_id: string;
+  file_id: string;
+  linked_at: Generated<Timestamp>;
+  linked_by: string;
+}
+
 export interface Expense {
   amount_minor: number;
   converted_amount_minor: number;
@@ -103,11 +110,12 @@ export interface ExpenseShare {
 export interface File {
   created_at: Generated<Timestamp | null>;
   duration_seconds: number | null;
-  event_id: string | null;
   filename: string;
   folder_id: string | null;
   has_thumbnail: Generated<boolean>;
   height: number | null;
+  home_event_id: string | null;
+  home_song_id: string | null;
   id: string;
   kind: string;
   mime_type: string;
@@ -316,6 +324,7 @@ export interface DB {
   account: Account;
   calendar_event: CalendarEvent;
   contact: Contact;
+  event_file: EventFile;
   expense: Expense;
   expense_share: ExpenseShare;
   file: File;
