@@ -25,7 +25,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Spinner } from "@/components/ui/spinner";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatSize } from "@/lib/file";
@@ -49,7 +48,6 @@ export function FileRow({
   onOpen,
   bulkDownloadDisabledReason,
   onBulkDownload,
-  isBulkDownloading,
 }: {
   file: OrganizationFile;
   projectSlug: string;
@@ -66,7 +64,6 @@ export function FileRow({
   onOpen?: () => void;
   bulkDownloadDisabledReason: string | null;
   onBulkDownload: () => void;
-  isBulkDownloading: boolean;
 }) {
   const { t } = useLingui();
   const Icon = KIND_ICON[file.kind];
@@ -227,8 +224,8 @@ export function FileRow({
               <TooltipContent>{bulkDownloadDisabledReason}</TooltipContent>
             </Tooltip>
           ) : (
-            <ContextMenuItem onClick={onBulkDownload} disabled={isBulkDownloading}>
-              {isBulkDownloading ? <Spinner className="size-4" /> : <Download />}
+            <ContextMenuItem onClick={onBulkDownload}>
+              <Download />
               {t`Download`}
             </ContextMenuItem>
           )

@@ -197,6 +197,7 @@
     "@echo/errors": "workspace:*",
     "@echo/i18n": "workspace:*",
     "@echo/logger": "workspace:*",
+    "client-zip": "^2.6.0",
     "decimal.js": "catalog:",
     "kysely": "catalog:",
     "mjml": "^4.18.0",

@@ -205,7 +205,6 @@ function DriveExplorerContent({
 
   const {
     downloadDisabledReason,
-    isDownloading,
     uploadFile,
     handleOsDrop,
     handleDownloadFile,
@@ -295,7 +294,6 @@ function DriveExplorerContent({
               {selectedKeys.size > 0 && (
                 <SelectionActionsMenu
                   downloadDisabledReason={downloadDisabledReason}
-                  isDownloading={isDownloading}
                   onDownload={handleBulkDownload}
                   deleteDisabledReason={deleteDisabledReason}
                   onDelete={() => setConfirmingBulkDelete(true)}
@@ -388,7 +386,6 @@ function DriveExplorerContent({
                   onDelete={() => setDeletingFolder(original.data)}
                   bulkDownloadDisabledReason={downloadDisabledReason}
                   onBulkDownload={handleBulkDownload}
-                  isBulkDownloading={isDownloading}
                   onOsFilesDropped={(dataTransfer) => handleOsDrop(dataTransfer, original.data)}
                 />
               ) : (
@@ -430,7 +427,6 @@ function DriveExplorerContent({
                   }
                   bulkDownloadDisabledReason={downloadDisabledReason}
                   onBulkDownload={handleBulkDownload}
-                  isBulkDownloading={isDownloading}
                 />
               );
             })}

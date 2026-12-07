@@ -8,6 +8,7 @@ import {
 } from "@echo/modules/drive/domain";
 import { z } from "zod";
 import { apiClient } from "@/services/api-client";
+import { apiUrl } from "@/lib/api-url";
 import {
   createThumbnail,
   downloadFile,
@@ -392,6 +393,15 @@ export function getFileDownloadUrl(input: {
 export async function downloadOrganizationFile(input: { id: string; organizationId: string }) {
   const { downloadUrl } = await getFileDownloadUrl({ ...input, download: true });
   downloadFile(downloadUrl);
+}
+
+export function downloadOrganizationFilesZip(input: {
+  ids: string[];
+  organizationId: string;
+  filename: string;
+}) {
+  const params = new URLSearchParams({ ...input, ids: input.ids.join(",") });
+  downloadFile(`${apiUrl}/api/drive/zip?${params}`);
 }
 
 export function getFilesDownloadUrls(input: { ids: string[]; organizationId: string }) {

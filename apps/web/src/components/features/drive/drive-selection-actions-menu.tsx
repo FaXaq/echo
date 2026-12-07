@@ -8,12 +8,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Spinner } from "@/components/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export function SelectionActionsMenu({
   downloadDisabledReason,
-  isDownloading,
   onDownload,
   deleteDisabledReason,
   onDelete,
@@ -22,7 +20,6 @@ export function SelectionActionsMenu({
   onClear,
 }: {
   downloadDisabledReason: string | null;
-  isDownloading: boolean;
   onDownload: () => void;
   deleteDisabledReason: string | null;
   onDelete: () => void;
@@ -58,8 +55,8 @@ export function SelectionActionsMenu({
             <TooltipContent>{downloadDisabledReason}</TooltipContent>
           </Tooltip>
         ) : (
-          <DropdownMenuItem onClick={onDownload} disabled={isDownloading}>
-            {isDownloading ? <Spinner className="size-4" /> : <Download />}
+          <DropdownMenuItem onClick={onDownload}>
+            <Download />
             {t`Download`}
           </DropdownMenuItem>
         )}

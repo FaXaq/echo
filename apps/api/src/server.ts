@@ -7,6 +7,7 @@ import { appConfig } from "./adapters/config/index";
 import { makeAuthRoute } from "./adapters/auth/route";
 import auth from "./adapters/auth/auth";
 import { makeCreateContext } from "./context";
+import { makeDriveZipRoute } from "./adapters/drive/zip-route";
 
 // Build router at composition root
 const appRouter = makeAppRouter();
@@ -44,6 +45,7 @@ server.get("/health", () => ({ status: "ok" }));
 
 // register auth route
 makeAuthRoute(server);
+makeDriveZipRoute(server, auth);
 
 await server.register(fastifyTRPCPlugin, {
   prefix: "/trpc",

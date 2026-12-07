@@ -24,7 +24,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Spinner } from "@/components/ui/spinner";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Folder } from "@/services/resources/drive";
@@ -41,7 +40,6 @@ export function FolderRow({
   onDelete,
   bulkDownloadDisabledReason,
   onBulkDownload,
-  isBulkDownloading,
   onOsFilesDropped,
 }: {
   folder: Folder;
@@ -54,7 +52,6 @@ export function FolderRow({
   onDelete: () => void;
   bulkDownloadDisabledReason: string | null;
   onBulkDownload: () => void;
-  isBulkDownloading: boolean;
   onOsFilesDropped: (dataTransfer: DataTransfer) => void;
 }) {
   const { t } = useLingui();
@@ -210,8 +207,8 @@ export function FolderRow({
               <TooltipContent>{bulkDownloadDisabledReason}</TooltipContent>
             </Tooltip>
           ) : (
-            <ContextMenuItem onClick={onBulkDownload} disabled={isBulkDownloading}>
-              {isBulkDownloading ? <Spinner className="size-4" /> : <Download />}
+            <ContextMenuItem onClick={onBulkDownload}>
+              <Download />
               {t`Download`}
             </ContextMenuItem>
           )
