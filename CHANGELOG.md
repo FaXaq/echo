@@ -1,3 +1,9 @@
+## [0.33.1](https://github.com/FaXaq/echo/compare/v0.33.0...v0.33.1) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **drive:** fetch bulk download urls in one request ([#86](https://github.com/FaXaq/echo/issues/86)) ([f2dc9c8](https://github.com/FaXaq/echo/commit/f2dc9c81b6e1e3c248ed5c9fcd93f794c6179cc4))
+
 ## [0.33.0](https://github.com/FaXaq/echo/compare/v0.32.0...v0.33.0) (2026-12-02)
 
 ### ✨ Features
