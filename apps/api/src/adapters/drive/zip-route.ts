@@ -10,8 +10,8 @@ import {
   findFolderTreeFilesQueryFactory,
 } from "@echo/modules/drive/infrastructure";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
-import { makeCreateRequestContext } from "../../context";
 import { appErrorToTRPC } from "../../lib/errors";
+import { parseQuery, requireSession } from "../../lib/fastify-guards";
 
 const idList = z
   .string()
@@ -33,32 +33,31 @@ const findFolderTreeFilesQuery = findFolderTreeFilesQueryFactory();
 
 // A plain GET (not tRPC) so the browser downloads the zip natively, streamed straight to disk.
 export const makeDriveZipRoute = (fastify: FastifyInstance, auth: ServerAuth) => {
-  const createRequestContext = makeCreateRequestContext(auth);
-
-  fastify.get("/api/drive/zip", async (request, reply) => {
-    const query = querySchema.safeParse(request.query);
-    if (!query.success) return reply.status(400).send({ error: "Invalid query" });
-
-    const ctx = await createRequestContext(request.headers);
-    if (!ctx.session) return reply.status(401).send({ error: "Unauthorized" });
-
-    try {
-      const { stream, length } = await streamFilesZip(
-        { ...ctx, findFilesByIdsQuery, findFolderTreeFilesQuery, fetch },
-        {
-          ids: query.data.ids,
-          folderIds: query.data.folderIds,
-          scope: createOrganizationScope(query.data.organizationId),
-        },
-      );
-      return reply
-        .header("content-type", "application/zip")
-        .header("content-length", length.toString())
-        .header("content-disposition", attachmentDisposition(query.data.filename))
-        .send(stream);
-    } catch (error) {
-      const trpcError = appErrorToTRPC(error);
-      return reply.status(getHTTPStatusCodeFromError(trpcError)).send({ error: trpcError.message });
-    }
-  });
+  fastify.get<{ Querystring: z.infer<typeof querySchema> }>(
+    "/api/drive/zip",
+    { preHandler: [requireSession(auth), parseQuery(querySchema)] },
+    async (request, reply) => {
+      const { query } = request;
+      try {
+        const { stream, length } = await streamFilesZip(
+          { ...request.context, findFilesByIdsQuery, findFolderTreeFilesQuery, fetch },
+          {
+            ids: query.ids,
+            folderIds: query.folderIds,
+            scope: createOrganizationScope(query.organizationId),
+          },
+        );
+        return reply
+          .header("content-type", "application/zip")
+          .header("content-length", length.toString())
+          .header("content-disposition", attachmentDisposition(query.filename))
+          .send(stream);
+      } catch (error) {
+        const trpcError = appErrorToTRPC(error);
+        return reply
+          .status(getHTTPStatusCodeFromError(trpcError))
+          .send({ error: trpcError.message });
+      }
+    },
+  );
 };

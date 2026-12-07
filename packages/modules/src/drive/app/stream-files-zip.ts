@@ -42,7 +42,7 @@ type ZipInput = { ids: string[]; folderIds: string[]; scope: OrganizationScope }
 export async function resolveFilesZip(deps: ZipDeps, input: ZipInput) {
   const { success } = await deps.userHasPermissionInOrganization({
     organizationId: input.scope.organizationId,
-    permissions: { drive: ["read"] },
+    permissions: { drive: ["export"] },
   });
   if (!success) throw forbidden({ entity: "File", action: "download" });
 
