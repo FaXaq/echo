@@ -3,10 +3,8 @@ import { createPortal } from "react-dom";
 import { ErrorBoundary } from "react-error-boundary";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { TRPCClientError } from "@trpc/client";
-import type { DriveLocation, Place } from "@echo/modules/drive/domain";
+import type { DriveLocation } from "@echo/modules/drive/domain";
 import { useTable } from "@tanstack/react-table";
-import { plural } from "@lingui/core/macro";
 import { Plural, useLingui } from "@lingui/react/macro";
 import { DragDropProvider } from "@dnd-kit/react";
 import { CalendarDays, Folder as FolderIcon, FolderPlus, Music, Upload } from "lucide-react";
@@ -32,7 +30,6 @@ import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import {
   listFolderContentsQueryOptions,
-  useAddOccurrencesMutation,
   useCreateFolderMutation,
   useDeleteFolderMutation,
   useRenameFileMutation,
@@ -60,6 +57,7 @@ import { FolderNameDialog } from "./folder-name-dialog";
 import { FileRow } from "./drive-file-row";
 import { FileDetailsDialog } from "./file-details-dialog";
 import { LinkFileToEventDialog } from "./link-file-to-event-dialog";
+import { LinkFileToSongDialog } from "@/components/features/song/link-file-to-song-dialog";
 import { FolderRow } from "./drive-folder-row";
 import { SystemFolderRow } from "./drive-system-folder-row";
 import {
@@ -69,17 +67,14 @@ import {
   isSelectionKey,
   selectionKey,
 } from "./drive-item-utils";
-import { copyFiles, useDriveClipboard } from "./drive-clipboard";
 import { SelectionActionsMenu } from "./drive-selection-actions-menu";
 import type { SelectionActions } from "./drive-selection-action-items";
 import { useDriveTableColumns } from "./drive-table-columns";
 import { useDriveFileTransfer } from "./use-drive-file-transfer";
 import { useDrivePendingDeletes } from "./use-drive-pending-deletes";
-import { RemoveManyOccurrencesDialog, RemoveOccurrenceDialog } from "./remove-occurrence-dialog";
+import { RemoveFileDialog, RemoveManyFilesDialog } from "./remove-file-dialog";
 import { useDriveSelection } from "./use-drive-selection";
-import { useRemoveOccurrence } from "./use-remove-occurrence";
-
-const EDITABLE_SELECTOR = 'input, textarea, [contenteditable=""], [contenteditable="true"]';
+import { isHomeOf, useRemoveFile } from "./use-remove-file";
 
 function DriveTableContent({
   organizationId,
@@ -110,7 +105,8 @@ function DriveTableContent({
   const [renamingFolder, setRenamingFolder] = useState<Folder | null>(null);
   const [deletingFolder, setDeletingFolder] = useState<Folder | null>(null);
   const [renamingFile, setRenamingFile] = useState<OrganizationFile | null>(null);
-  const [assigningFiles, setAssigningFiles] = useState<OrganizationFile[]>([]);
+  const [linkingToEvent, setLinkingToEvent] = useState<OrganizationFile[]>([]);
+  const [linkingToSong, setLinkingToSong] = useState<OrganizationFile[]>([]);
   const [detailsFile, setDetailsFile] = useState<OrganizationFile | null>(null);
   const [carouselFiles, setCarouselFiles] = useState<CarouselAttachment[]>([]);
   const [carouselIndex, setCarouselIndex] = useState<number | null>(null);
@@ -128,13 +124,8 @@ function DriveTableContent({
   const renameFolderMutation = useRenameFolderMutation();
   const deleteFolderMutation = useDeleteFolderMutation();
   const renameFileMutation = useRenameFileMutation();
-  const removal = useRemoveOccurrence(
-    place ?? { kind: "root" },
-    organizationId,
-    path.at(-1)?.label ?? t`Drive`,
-  );
-  const addOccurrencesMutation = useAddOccurrencesMutation();
-  const clipboard = useDriveClipboard(organizationId);
+  const placeName = path.at(-1)?.label ?? t`Drive`;
+  const removal = useRemoveFile(place ?? { kind: "root" }, organizationId, placeName);
 
   const visibleFolders = data.folders.filter((folder) => !pendingDeleteIds.has(folder.id));
   const visibleFiles = data.files.filter((file) => !pendingDeleteIds.has(file.id));
@@ -246,72 +237,17 @@ function DriveTableContent({
 
   const deleteDisabledReason =
     selectedFolderCount > 0 ? t`Only a selection of files can be deleted together` : null;
-  const assignDisabledReason =
-    selectedFolderCount > 0 ? t`Only files can be assigned to an event` : null;
-
-  const copyDisabledReason = selectedFolderCount > 0 ? t`Only files can be copied` : null;
+  const linkDisabledReason = selectedFolderCount > 0 ? t`Only files can be linked` : null;
 
   const selectionActions: SelectionActions = {
-    copyDisabledReason,
-    onCopy: () => handleCopy(),
     downloadDisabledReason,
     onDownload: handleBulkDownload,
-    assignDisabledReason,
-    onAssignToEvent: () => setAssigningFiles(selectedFiles),
+    linkDisabledReason,
+    onLinkToEvent: () => setLinkingToEvent(selectedFiles),
+    onLinkToSong: () => setLinkingToSong(selectedFiles),
     deleteDisabledReason,
     onDelete: () => removal.requestMany(selectedFiles),
     onClear: clearSelection,
-  };
-
-  const handleCopy = () => {
-    if (copyDisabledReason || selectedFiles.length === 0) return;
-    copyFiles(
-      organizationId,
-      selectedFiles.map((file) => file.id),
-    );
-  };
-
-  const pasteInto = (target: Place | null) => {
-    if (!target || clipboard.fileIds.length === 0) return;
-    const count = clipboard.fileIds.length;
-    addOccurrencesMutation.mutate(
-      { fileIds: clipboard.fileIds, place: target, organizationId },
-      {
-        onSuccess: () =>
-          toast.add({
-            title: plural(count, { one: "Pasted # file", other: "Pasted # files" }),
-            type: "success",
-          }),
-        onError: (error) => {
-          if (error instanceof TRPCClientError && error.data?.code === "NOT_FOUND") {
-            clipboard.clear();
-            toast.add({
-              title: t`Some copied files no longer exist — copy them again`,
-              type: "error",
-            });
-          } else {
-            toast.add({ title: t`Couldn't paste files`, type: "error" });
-          }
-        },
-      },
-    );
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
-    if (!(event.target instanceof Element) || !event.currentTarget.contains(event.target)) return;
-    if (event.target.closest(EDITABLE_SELECTOR)) return;
-
-    const key = event.key.toLowerCase();
-    const hasTextSelection = window.getSelection()?.isCollapsed === false;
-
-    if (key === "c" && !copyDisabledReason && !hasTextSelection && selectedFiles.length > 0) {
-      event.preventDefault();
-      handleCopy();
-    } else if (key === "v" && place && clipboard.fileIds.length > 0) {
-      event.preventDefault();
-      pasteInto(place);
-    }
   };
 
   const handleBulkRemoveConfirm = async () => {
@@ -346,11 +282,7 @@ function DriveTableContent({
     navigate(driveLocationLink(projectSlug, target));
 
   return (
-    <div
-      className="flex flex-1 flex-col min-h-0 gap-3 outline-none"
-      tabIndex={-1}
-      onKeyDown={handleKeyDown}
-    >
+    <div className="flex flex-1 flex-col min-h-0 gap-3">
       {canUpload && (
         <input
           ref={fileInputRef}
@@ -433,16 +365,12 @@ function DriveTableContent({
                 name={locationLabel(entry.location, entry.name)}
                 sizeBytes={entry.sizeBytes}
                 onNavigate={() => navigateToLocation(entry.location)}
-                canPaste={clipboard.fileIds.length > 0}
-                onPasteInto={
-                  locationPlace(entry.location)
-                    ? () => pasteInto(locationPlace(entry.location))
-                    : undefined
-                }
               />
             ))}
             {table.getRowModel().rows.map((row) => {
               const original = row.original;
+              const isShortcut =
+                original.kind === "file" && place !== null && !isHomeOf(original.data, place);
               return original.kind === "folder" ? (
                 <FolderRow
                   key={row.id}
@@ -458,8 +386,6 @@ function DriveTableContent({
                       replaceSelection("folder", original.data.id);
                     }
                   }}
-                  canPaste={clipboard.fileIds.length > 0}
-                  onPasteInto={() => pasteInto({ kind: "folder", id: original.data.id })}
                   onRename={() => setRenamingFolder(original.data)}
                   onDelete={() => setDeletingFolder(original.data)}
                   onDownload={() => handleDownloadFolder(original.data)}
@@ -480,11 +406,14 @@ function DriveTableContent({
                       replaceSelection("file", original.data.id);
                     }
                   }}
-                  onCopy={handleCopy}
+                  isShortcut={isShortcut}
+                  removeLabel={isShortcut ? t`Remove from ${placeName}` : t`Delete`}
+                  onOpenLocation={() => navigateToLocation(original.data.home)}
                   onRename={() => setRenamingFile(original.data)}
-                  onAssignToEvent={() => setAssigningFiles([original.data])}
+                  onLinkToEvent={() => setLinkingToEvent([original.data])}
+                  onLinkToSong={() => setLinkingToSong([original.data])}
                   onShowDetails={() => setDetailsFile(original.data)}
-                  onDelete={() => removal.request(original.data.id)}
+                  onDelete={() => removal.request(original.data)}
                   onDownload={() => handleDownloadFile(original.data)}
                   onPlay={async () => {
                     const { downloadUrl } = await getFileDownloadUrl({
@@ -569,12 +498,9 @@ function DriveTableContent({
         }}
       />
 
-      <RemoveOccurrenceDialog {...removal.dialogProps} />
+      <RemoveFileDialog {...removal.dialogProps} />
 
-      <RemoveManyOccurrencesDialog
-        {...removal.bulkDialogProps}
-        onConfirm={handleBulkRemoveConfirm}
-      />
+      <RemoveManyFilesDialog {...removal.bulkDialogProps} onConfirm={handleBulkRemoveConfirm} />
 
       <FileDetailsDialog
         file={detailsFile}
@@ -583,10 +509,17 @@ function DriveTableContent({
       />
 
       <LinkFileToEventDialog
-        files={assigningFiles}
+        files={linkingToEvent}
         organizationId={organizationId}
-        onOpenChange={(open) => !open && setAssigningFiles([])}
-        onLinked={() => assigningFiles.length > 1 && clearSelection()}
+        onOpenChange={(open) => !open && setLinkingToEvent([])}
+        onLinked={() => linkingToEvent.length > 1 && clearSelection()}
+      />
+
+      <LinkFileToSongDialog
+        files={linkingToSong}
+        organizationId={organizationId}
+        onOpenChange={(open) => !open && setLinkingToSong([])}
+        onLinked={() => linkingToSong.length > 1 && clearSelection()}
       />
 
       <AttachmentCarouselDialog

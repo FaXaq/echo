@@ -1,19 +1,17 @@
+import { toDeletedFile } from "@echo/modules/drive/infrastructure";
 import type { DeleteSongCommandPortFactory } from "./delete-song.command.port.js";
 
 export const deleteSongCommandFactory: DeleteSongCommandPortFactory =
   () => async (db, scope, input) => {
     return db.transaction().execute(async (trx) => {
-      const links = await trx
-        .deleteFrom("song_file")
-        .where("song_id", "=", input.id)
-        .where("song_id", "in", (eb) =>
-          eb
-            .selectFrom("song")
-            .select("song.id")
-            .where("song.organization_id", "=", scope.organizationId),
-        )
-        .returning("file_id")
-        .execute();
+      const deletedFiles = input.deleteFiles
+        ? await trx
+            .deleteFrom("file")
+            .where("home_song_id", "=", input.id)
+            .where("organization_id", "=", scope.organizationId)
+            .returning(["id", "s3_key", "mime_type"])
+            .execute()
+        : [];
 
       const result = await trx
         .deleteFrom("song")
@@ -22,6 +20,6 @@ export const deleteSongCommandFactory: DeleteSongCommandPortFactory =
         .executeTakeFirst();
 
       if (result.numDeletedRows === 0n) return null;
-      return { fileIds: links.map((link) => link.file_id) };
+      return { deletedFiles: deletedFiles.map(toDeletedFile) };
     });
   };

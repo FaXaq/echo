@@ -60,7 +60,7 @@ function OrganizationCalendarPage() {
   };
 
   const handleEventDelete = async (id: string) => {
-    await deleteEventMutation.mutateAsync({ id });
+    await deleteEventMutation.mutateAsync({ id, deleteFiles: false });
     posthog.capture("calendar_event_deleted");
   };
 

@@ -28,15 +28,9 @@ function FolderDeleteCounts({
       description={
         <>
           <Plural
-            value={data.deletedCount}
+            value={data.fileCount}
             one="# file will be permanently deleted"
             other="# files will be permanently deleted"
-          />
-          {", "}
-          <Plural
-            value={data.keptCount}
-            one="# stays in other places"
-            other="# stay in other places"
           />
           {". "}
           <Trans>This action cannot be undone.</Trans>

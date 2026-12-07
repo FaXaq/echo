@@ -1,5 +1,12 @@
 import type { Selectable } from "kysely";
-import type { FileKind, FileRecord, FileStatus, Role, SongFileRecord } from "../domain/index.js";
+import type {
+  FileKind,
+  FileRecord,
+  FileStatus,
+  Place,
+  Role,
+  SongFileRecord,
+} from "../domain/index.js";
 import type { DB } from "@echo/db";
 
 export type FileRow = Selectable<DB["file"]> & {
@@ -30,6 +37,13 @@ function toRole(value: string | null): Role | null {
   throw new Error(`Unknown role: ${value}`);
 }
 
+function toHome(row: FileRow): Place {
+  if (row.folder_id !== null) return { kind: "folder", id: row.folder_id };
+  if (row.home_event_id !== null) return { kind: "event", id: row.home_event_id };
+  if (row.home_song_id !== null) return { kind: "song", id: row.home_song_id };
+  return { kind: "root" };
+}
+
 export function toFileRecord(row: FileRow): FileRecord {
   return {
     id: row.id,
@@ -47,6 +61,7 @@ export function toFileRecord(row: FileRow): FileRecord {
     originalFilename: row.original_filename,
     s3Key: row.s3_key,
     status: toFileStatus(row.status),
+    home: toHome(row),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -60,4 +75,8 @@ export function toSongFileRecord(row: SongFileRow): SongFileRecord {
     linkedAt: row.linked_at,
     linkedBy: row.linked_by,
   };
+}
+
+export function toDeletedFile(row: { id: string; s3_key: string; mime_type: string }) {
+  return { id: row.id, s3Key: row.s3_key, mimeType: row.mime_type };
 }

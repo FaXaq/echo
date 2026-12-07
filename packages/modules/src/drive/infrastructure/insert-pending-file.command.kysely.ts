@@ -1,34 +1,6 @@
-import type { KyselyDB } from "@echo/db";
-import type { Place } from "../domain/index.js";
 import type { InsertPendingFileCommandPortFactory } from "./insert-pending-file.command.port.js";
+import { insertLinksCommandFactory } from "./insert-links.command.kysely.js";
 import { toFileRecord } from "./map-file.js";
-
-async function insertOccurrence(trx: KyselyDB, fileId: string, place: Place, userId: string) {
-  switch (place.kind) {
-    case "root":
-    case "folder":
-      await trx
-        .insertInto("folder_file")
-        .values({
-          file_id: fileId,
-          folder_id: place.kind === "folder" ? place.id : null,
-          placed_by: userId,
-        })
-        .execute();
-      return;
-    case "event":
-      await trx
-        .insertInto("event_file")
-        .values({ event_id: place.id, file_id: fileId, linked_by: userId })
-        .execute();
-      return;
-    case "song":
-      await trx
-        .insertInto("song_file")
-        .values({ song_id: place.id, file_id: fileId, linked_by: userId })
-        .execute();
-  }
-}
 
 export const insertPendingFileCommandFactory: InsertPendingFileCommandPortFactory =
   () => async (db, scope, input) => {
@@ -49,11 +21,20 @@ export const insertPendingFileCommandFactory: InsertPendingFileCommandPortFactor
           original_filename: input.originalFilename,
           s3_key: input.s3Key,
           status: "pending",
+          folder_id: input.place.kind === "folder" ? input.place.id : null,
+          home_event_id: input.place.kind === "event" ? input.place.id : null,
+          home_song_id: input.place.kind === "song" ? input.place.id : null,
         })
         .returningAll()
         .executeTakeFirstOrThrow();
 
-      await insertOccurrence(trx, inserted.id, input.place, input.uploadedBy);
+      if (input.place.kind === "event" || input.place.kind === "song") {
+        await insertLinksCommandFactory()(trx, scope, {
+          fileIds: [inserted.id],
+          place: input.place,
+          linkedBy: input.uploadedBy,
+        });
+      }
       return inserted;
     });
 

@@ -2,12 +2,12 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { locationKey } from "@/lib/drive-location";
 import {
+  type RemoveFileOutcome,
   type RemoveManyCounts,
-  type RemoveOccurrenceOutcome,
-  useOccurrencePathLabel,
-} from "./use-remove-occurrence";
+  usePlacePathLabel,
+} from "./use-remove-file";
 
-export function RemoveOccurrenceDialog({
+export function RemoveFileDialog({
   open,
   outcome,
   placeName,
@@ -15,42 +15,50 @@ export function RemoveOccurrenceDialog({
   onConfirm,
 }: {
   open: boolean;
-  outcome: RemoveOccurrenceOutcome | null;
+  outcome: RemoveFileOutcome | null;
   placeName: string;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void | Promise<void>;
 }) {
   const { t } = useLingui();
-  const pathLabel = useOccurrencePathLabel();
-  const isLast = outcome?.isLast ?? false;
+  const pathLabel = usePlacePathLabel();
+  const isHome = outcome?.isHome ?? false;
+  const otherLinks = outcome?.otherLinks ?? [];
+  const homeLabel = outcome ? pathLabel(outcome.home) : "";
 
   return (
     <ConfirmDialog
       open={open && outcome !== null}
       onOpenChange={onOpenChange}
       variant="destructive"
-      title={isLast ? t`Permanently delete this file?` : t`Remove from ${placeName}?`}
+      title={isHome ? t`Permanently delete this file?` : t`Remove from ${placeName}?`}
       description={
-        isLast ? (
-          t`This is the file's only place, so it will be permanently deleted. This action cannot be undone.`
-        ) : (
+        isHome ? (
           <>
-            <Trans>The file stays in:</Trans>
-            <ul className="mt-2 list-disc pl-5">
-              {outcome?.remaining.map((entry) => (
-                <li key={locationKey(entry.place)}>{pathLabel(entry)}</li>
-              ))}
-            </ul>
+            <Trans>This action cannot be undone.</Trans>
+            {otherLinks.length > 0 && (
+              <>
+                {" "}
+                <Trans>The file will also disappear from:</Trans>
+                <ul className="mt-2 list-disc pl-5">
+                  {otherLinks.map((entry) => (
+                    <li key={locationKey(entry.place)}>{pathLabel(entry)}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </>
+        ) : (
+          <Trans>Only the link is removed. The file stays in {homeLabel}.</Trans>
         )
       }
-      confirmLabel={isLast ? t`Permanently delete` : t`Remove`}
+      confirmLabel={isHome ? t`Permanently delete` : t`Remove`}
       onConfirm={onConfirm}
     />
   );
 }
 
-export function RemoveManyOccurrencesDialog({
+export function RemoveManyFilesDialog({
   open,
   counts,
   onOpenChange,
@@ -88,8 +96,8 @@ export function RemoveManyOccurrencesDialog({
             <p>
               <Plural
                 value={removedCount}
-                one="# file will be removed from here and stays in other places"
-                other="# files will be removed from here and stay in other places"
+                one="# shortcut will be removed from here; the file stays in its own place"
+                other="# shortcuts will be removed from here; the files stay in their own place"
               />
             </p>
           )}

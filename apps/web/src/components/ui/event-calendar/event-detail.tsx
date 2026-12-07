@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DeleteFilesOption } from "@/components/ui/delete-files-option";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,7 +39,9 @@ export interface EventDetailProps {
   descriptionSaveStatus?: MarkdownSaveStatus;
   onShare: () => void;
   onEdit: () => void;
-  onDelete: () => void;
+  /* files whose home is this event; deleting it can take them along */
+  storedFileCount?: number;
+  onDelete: (options: { deleteFiles: boolean }) => void;
   attachments: React.ReactNode;
   playlistsList?: React.ReactNode;
   addPlaylistPicker?: React.ReactNode;
@@ -55,6 +58,7 @@ export function EventDetail({
   onShare,
   onEdit,
   onDelete,
+  storedFileCount = 0,
   attachments,
   playlistsList,
   addPlaylistPicker,
@@ -63,6 +67,7 @@ export function EventDetail({
 }: EventDetailProps) {
   const { t } = useLingui();
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleteFiles, setDeleteFiles] = useState(false);
 
   const sameDay = dayjs(event.startDate).isSame(event.endDate, "day");
   const dateLabel = capitalize(dayjs(event.startDate).format("dddd LL"));
@@ -177,7 +182,13 @@ export function EventDetail({
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={onEdit}>{t`Update`}</DropdownMenuItem>
-                <DropdownMenuItem variant="destructive" onClick={() => setDeleteConfirmOpen(true)}>
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() => {
+                    setDeleteFiles(false);
+                    setDeleteConfirmOpen(true);
+                  }}
+                >
                   {t`Delete`}
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -235,12 +246,17 @@ export function EventDetail({
               {t`This will permanently delete this event. This action cannot be undone.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <DeleteFilesOption
+            fileCount={storedFileCount}
+            checked={deleteFiles}
+            onCheckedChange={setDeleteFiles}
+          />
           <AlertDialogFooter>
             <AlertDialogCancel>{t`Cancel`}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 setDeleteConfirmOpen(false);
-                onDelete();
+                onDelete({ deleteFiles });
               }}
             >
               {t`Delete`}

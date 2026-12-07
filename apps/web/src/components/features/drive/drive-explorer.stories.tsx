@@ -52,6 +52,7 @@ function makeFile(overrides: Partial<OrganizationFile>): OrganizationFile {
     originalFilename: "setlist.pdf",
     s3Key: "s3-key",
     status: "uploaded",
+    home: { kind: "root" },
     createdAt: "2026-08-02T09:30:00.000Z",
     updatedAt: "2026-08-02T09:30:00.000Z",
     ...overrides,

@@ -1,20 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { ForbiddenError } from "@echo/errors";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
-import type { PlaceLabel } from "../domain/index.js";
-import { listFileOccurrences } from "./list-file-occurrences.js";
+import type { FilePlaces } from "../infrastructure/index.js";
+import { listFilePlaces } from "./list-file-places.js";
 import { makeFakeDb, makeFakePermissionChecks } from "./test-fixtures.js";
 
 const scope = createOrganizationScope("org-1");
-const labels: Record<string, PlaceLabel[]> = { "file-1": [{ place: { kind: "root" }, path: [] }] };
+const labels: Record<string, FilePlaces> = {
+  "file-1": { home: { place: { kind: "root" }, path: [] }, links: [] },
+};
 
-describe("listFileOccurrences", () => {
+describe("listFilePlaces", () => {
   it("rejects a member without drive:read permission", async () => {
     await expect(
-      listFileOccurrences(
+      listFilePlaces(
         {
           db: makeFakeDb(),
-          listFileOccurrencesQuery: async () => labels,
+          listFilePlacesQuery: async () => labels,
           ...makeFakePermissionChecks({
             userHasPermissionInOrganization: async () => ({
               success: false,
@@ -30,10 +32,10 @@ describe("listFileOccurrences", () => {
 
   it("returns each file's place labels", async () => {
     await expect(
-      listFileOccurrences(
+      listFilePlaces(
         {
           db: makeFakeDb(),
-          listFileOccurrencesQuery: async () => labels,
+          listFilePlacesQuery: async () => labels,
           ...makeFakePermissionChecks(),
         },
         { fileIds: ["file-1"], scope },

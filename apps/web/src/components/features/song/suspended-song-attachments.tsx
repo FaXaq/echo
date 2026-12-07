@@ -1,9 +1,9 @@
 import { FileDetailsDialog } from "@/components/features/drive/file-details-dialog";
 import {
-  RemoveManyOccurrencesDialog,
-  RemoveOccurrenceDialog,
-} from "@/components/features/drive/remove-occurrence-dialog";
-import { useRemoveOccurrence } from "@/components/features/drive/use-remove-occurrence";
+  RemoveManyFilesDialog,
+  RemoveFileDialog,
+} from "@/components/features/drive/remove-file-dialog";
+import { useRemoveFile } from "@/components/features/drive/use-remove-file";
 import { Suspense, useState } from "react";
 import type React from "react";
 import { ErrorBoundary } from "react-error-boundary";
@@ -151,7 +151,7 @@ function SongAttachmentsContent({ songId, organizationId }: SuspendedSongAttachm
   const uploadMutation = useSongUploadMutation();
   const getDestinationLabel = useSongDestinationLabel(songId, organizationId);
   const pendingFiles = useSongUploadingFiles(songId);
-  const removal = useRemoveOccurrence({ kind: "song", id: songId }, organizationId, t`this song`);
+  const removal = useRemoveFile({ kind: "song", id: songId }, organizationId, t`this song`);
   const renameMutation = useRenameFileMutation();
   const setAudioVersionMutation = useSetSongAudioVersionMutation({
     songId,
@@ -215,7 +215,7 @@ function SongAttachmentsContent({ songId, organizationId }: SuspendedSongAttachm
           })
         }
         onDeleteSelected={(files) => removal.requestMany(files)}
-        onDelete={(file) => removal.request(file.id)}
+        onDelete={(file) => removal.request(file)}
         onRename={(file) => setRenamingFile(file)}
         onDownload={(file) => downloadOrganizationFile({ id: file.id, organizationId })}
         onShowDetails={setDetailsFile}
@@ -252,12 +252,9 @@ function SongAttachmentsContent({ songId, organizationId }: SuspendedSongAttachm
         onOpenChange={(open) => !open && setDetailsFile(null)}
       />
 
-      <RemoveOccurrenceDialog {...removal.dialogProps} />
+      <RemoveFileDialog {...removal.dialogProps} />
 
-      <RemoveManyOccurrencesDialog
-        {...removal.bulkDialogProps}
-        onConfirm={handleBulkRemoveConfirm}
-      />
+      <RemoveManyFilesDialog {...removal.bulkDialogProps} onConfirm={handleBulkRemoveConfirm} />
 
       <RenameFileDialog
         file={renamingFile}

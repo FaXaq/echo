@@ -51,8 +51,7 @@ const listFolderSizes = async (db: KyselyDB, scope: OrganizationScope, place: Fo
     .selectFrom((db) =>
       db
         .selectFrom("tree")
-        .innerJoin("folder_file", "folder_file.folder_id", "tree.id")
-        .innerJoin("file", "file.id", "folder_file.file_id")
+        .innerJoin("file", "file.folder_id", "tree.id")
         .where("file.organization_id", "=", scope.organizationId)
         .where("file.status", "=", "uploaded")
         .select(["tree.root_id", "file.id", "file.size_bytes"])
@@ -94,9 +93,14 @@ const listUserFolders = async (
 const placedFileIds = (db: KyselyDB, location: DriveLocation) => {
   switch (location.kind) {
     case "root":
-      return db.selectFrom("folder_file").select("file_id").where("folder_id", "is", null);
+      return db
+        .selectFrom("file")
+        .select("id as file_id")
+        .where("folder_id", "is", null)
+        .where("home_event_id", "is", null)
+        .where("home_song_id", "is", null);
     case "folder":
-      return db.selectFrom("folder_file").select("file_id").where("folder_id", "=", location.id);
+      return db.selectFrom("file").select("id as file_id").where("folder_id", "=", location.id);
     case "event":
       return db.selectFrom("event_file").select("file_id").where("event_id", "=", location.id);
     case "song":

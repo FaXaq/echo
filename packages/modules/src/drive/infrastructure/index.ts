@@ -42,10 +42,12 @@ export type {
 export { listFilesBySongQueryFactory } from "./list-files-by-song.query.kysely.js";
 
 export type {
-  DeleteOrphanedFilesInput,
-  DeleteOrphanedFilesCommandPort,
-} from "./delete-orphaned-files.command.port.js";
-export { deleteOrphanedFilesCommandFactory } from "./delete-orphaned-files.command.kysely.js";
+  DeleteFilesInput,
+  DeletedFile,
+  DeleteFilesCommandPort,
+} from "./delete-files.command.port.js";
+export { deleteFilesCommandFactory } from "./delete-files.command.kysely.js";
+export { toDeletedFile } from "./map-file.js";
 
 export type {
   ListSongAudioVersionsQueryInput,
@@ -143,7 +145,6 @@ export { deleteFileByIdCommandFactory } from "./delete-file-by-id.command.kysely
 
 export type {
   DeleteFolderCascadeInput,
-  DeleteFolderCascadeResult,
   DeleteFolderCascadeCommandPort,
 } from "./delete-folder-cascade.command.port.js";
 export { deleteFolderCascadeCommandFactory } from "./delete-folder-cascade.command.kysely.js";
@@ -193,23 +194,18 @@ export type {
 } from "./list-recent-files.query.port.js";
 export { listRecentFilesQueryFactory } from "./list-recent-files.query.kysely.js";
 
-export type {
-  InsertOccurrencesInput,
-  InsertOccurrencesCommandPort,
-} from "./insert-occurrences.command.port.js";
-export { insertOccurrencesCommandFactory } from "./insert-occurrences.command.kysely.js";
+export type { InsertLinksInput, InsertLinksCommandPort } from "./insert-links.command.port.js";
+export { insertLinksCommandFactory } from "./insert-links.command.kysely.js";
+
+export type { DeleteLinksInput, DeleteLinksCommandPort } from "./delete-links.command.port.js";
+export { deleteLinksCommandFactory } from "./delete-links.command.kysely.js";
 
 export type {
-  DeleteOccurrencesInput,
-  DeleteOccurrencesCommandPort,
-} from "./delete-occurrences.command.port.js";
-export { deleteOccurrencesCommandFactory } from "./delete-occurrences.command.kysely.js";
-
-export type {
-  ListFileOccurrencesQueryInput,
-  ListFileOccurrencesQueryPort,
-} from "./list-file-occurrences.query.port.js";
-export { listFileOccurrencesQueryFactory } from "./list-file-occurrences.query.kysely.js";
+  FilePlaces,
+  ListFilePlacesQueryInput,
+  ListFilePlacesQueryPort,
+} from "./list-file-places.query.port.js";
+export { listFilePlacesQueryFactory } from "./list-file-places.query.kysely.js";
 
 export type {
   PreviewFolderDeleteQueryInput,

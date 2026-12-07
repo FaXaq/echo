@@ -21,6 +21,9 @@ function makeRow(overrides: Partial<FileRow> = {}): FileRow {
     status: "uploaded",
     created_at: new Date("2026-01-01"),
     updated_at: null,
+    folder_id: null,
+    home_event_id: null,
+    home_song_id: null,
     ...overrides,
   };
 }
@@ -37,6 +40,19 @@ function makeSongFileRow(overrides: Partial<SongFileRow> = {}): SongFileRow {
 }
 
 describe("toFileRecord", () => {
+  it("derives the file's home from whichever home column is set", () => {
+    expect(toFileRecord(makeRow()).home).toEqual({ kind: "root" });
+    expect(toFileRecord(makeRow({ folder_id: "f-1" })).home).toEqual({ kind: "folder", id: "f-1" });
+    expect(toFileRecord(makeRow({ home_event_id: "e-1" })).home).toEqual({
+      kind: "event",
+      id: "e-1",
+    });
+    expect(toFileRecord(makeRow({ home_song_id: "s-1" })).home).toEqual({
+      kind: "song",
+      id: "s-1",
+    });
+  });
+
   it("throws when the stored kind is unknown", () => {
     expect(() => toFileRecord(makeRow({ kind: "not-a-kind" }))).toThrow();
   });

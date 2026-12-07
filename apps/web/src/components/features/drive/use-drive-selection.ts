@@ -110,7 +110,6 @@ export function useDriveSelection({
         moveFilesMutation.mutateAsync({
           ids: fileIds,
           organizationId,
-          from: location,
           folderId: target.id,
         }),
       folderIds.length > 0 &&

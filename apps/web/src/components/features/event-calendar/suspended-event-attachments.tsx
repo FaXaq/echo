@@ -1,9 +1,9 @@
 import { FileDetailsDialog } from "@/components/features/drive/file-details-dialog";
 import {
-  RemoveManyOccurrencesDialog,
-  RemoveOccurrenceDialog,
-} from "@/components/features/drive/remove-occurrence-dialog";
-import { useRemoveOccurrence } from "@/components/features/drive/use-remove-occurrence";
+  RemoveManyFilesDialog,
+  RemoveFileDialog,
+} from "@/components/features/drive/remove-file-dialog";
+import { useRemoveFile } from "@/components/features/drive/use-remove-file";
 import { Suspense, useState } from "react";
 import type React from "react";
 import { ErrorBoundary } from "react-error-boundary";
@@ -147,11 +147,7 @@ function EventAttachmentsContent({ eventId, organizationId }: SuspendedEventAtta
   const uploadMutation = useEventUploadMutation();
   const getDestinationLabel = useEventDestinationLabel(eventId, organizationId);
   const pendingFiles = useEventUploadingFiles(eventId);
-  const removal = useRemoveOccurrence(
-    { kind: "event", id: eventId },
-    organizationId,
-    t`this event`,
-  );
+  const removal = useRemoveFile({ kind: "event", id: eventId }, organizationId, t`this event`);
   const renameMutation = useRenameFileMutation();
   const [renamingFile, setRenamingFile] = useState<EventFile | null>(null);
   const [detailsFile, setDetailsFile] = useState<EventFile | null>(null);
@@ -206,7 +202,7 @@ function EventAttachmentsContent({ eventId, organizationId }: SuspendedEventAtta
           })
         }
         onDeleteSelected={(files) => removal.requestMany(files)}
-        onDelete={(file) => removal.request(file.id)}
+        onDelete={(file) => removal.request(file)}
         onRename={(file) => setRenamingFile(file)}
         onLinkToSong={(file) => setLinkingFile(file)}
         onDownload={(file) => downloadOrganizationFile({ id: file.id, organizationId })}
@@ -226,15 +222,12 @@ function EventAttachmentsContent({ eventId, organizationId }: SuspendedEventAtta
         onOpenChange={(open) => !open && setDetailsFile(null)}
       />
 
-      <RemoveOccurrenceDialog {...removal.dialogProps} />
+      <RemoveFileDialog {...removal.dialogProps} />
 
-      <RemoveManyOccurrencesDialog
-        {...removal.bulkDialogProps}
-        onConfirm={handleBulkRemoveConfirm}
-      />
+      <RemoveManyFilesDialog {...removal.bulkDialogProps} onConfirm={handleBulkRemoveConfirm} />
 
       <LinkFileToSongDialog
-        file={linkingFile}
+        files={linkingFile ? [linkingFile] : []}
         organizationId={organizationId}
         onOpenChange={(open) => !open && setLinkingFile(null)}
       />

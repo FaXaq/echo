@@ -2,7 +2,6 @@ import type { KyselyDB } from "@echo/db";
 import { forbidden, notFound } from "@echo/errors";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type { FolderPlace } from "../domain/index.js";
 import type {
   FindFolderByIdQueryPort,
   MoveFilesToFolderCommandPort,
@@ -17,7 +16,6 @@ export async function moveFiles(
   },
   input: {
     ids: string[];
-    from: FolderPlace;
     scope: OrganizationScope;
     folderId: string | null;
   },
@@ -35,7 +33,6 @@ export async function moveFiles(
 
   const moved = await deps.moveFilesToFolderCommand(deps.db, input.scope, {
     ids: [...new Set(input.ids)],
-    from: input.from,
     folderId: input.folderId,
   });
   if (!moved) throw notFound("File");

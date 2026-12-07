@@ -106,7 +106,11 @@ export type Place =
   | { kind: "folder"; id: string }
   | { kind: "event"; id: string }
   | { kind: "song"; id: string };
+export const samePlace = (a: Place, b: Place) =>
+  a.kind === b.kind && ("id" in a ? a.id : null) === ("id" in b ? b.id : null);
+
 export type FolderPlace = Extract<Place, { kind: "root" | "folder" }>;
+export type LinkPlace = Extract<Place, { kind: "event" | "song" }>;
 export type DriveLocation = Place | { kind: "events" } | { kind: "songs" };
 export type PlaceLabel = { place: Place; path: string[] };
 export type SystemFolderEntry = { location: DriveLocation; name: string; sizeBytes: number };
@@ -132,6 +136,8 @@ export type FileRecord = {
   s3Key: string;
   hasThumbnail: boolean;
   status: FileStatus;
+  /* The one place the file lives; it appears as a shortcut on every other event or song it is linked to */
+  home: Place;
   createdAt: Date | null;
   updatedAt: Date | null;
 };

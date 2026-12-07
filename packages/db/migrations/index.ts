@@ -33,8 +33,8 @@ import * as migration_20261004160000 from "./20261004160000_expense-ledger";
 import * as migration_20261101170000 from "./20261101170000_add-dimensions-to-file";
 import * as migration_20261108200000 from "./20261108200000_add-has-thumbnail-to-file";
 import * as migration_20261116180000 from "./20261116180000_file-size-bigint";
-import * as migration_20261128120000 from "./20261128120000_file-occurrences";
 import * as migration_20261202120000 from "./20261202120000_job-run";
+import * as migration_20261207120000 from "./20261207120000_file-home";
 
 type Migration = {
   up: (db: Kysely<any>) => Promise<void>;
@@ -77,6 +77,6 @@ export const migrations: Migrations = {
   "20261101170000_add-dimensions-to-file": migration_20261101170000,
   "20261108200000_add-has-thumbnail-to-file": migration_20261108200000,
   "20261116180000_file-size-bigint": migration_20261116180000,
-  "20261128120000_file-occurrences": migration_20261128120000,
   "20261202120000_job-run": migration_20261202120000,
+  "20261207120000_file-home": migration_20261207120000,
 };

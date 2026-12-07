@@ -7,8 +7,7 @@ import type { PreviewFolderDeleteQueryPort } from "../infrastructure/index.js";
 
 const scope = createOrganizationScope("org-1");
 const previewFolderDeleteQuery: PreviewFolderDeleteQueryPort = async () => ({
-  deletedCount: 2,
-  keptCount: 1,
+  fileCount: 2,
 });
 
 describe("previewFolderDelete", () => {
@@ -57,6 +56,6 @@ describe("previewFolderDelete", () => {
       { scope, id: "folder-1" },
     );
 
-    expect(result).toEqual({ deletedCount: 2, keptCount: 1 });
+    expect(result).toEqual({ fileCount: 2 });
   });
 });

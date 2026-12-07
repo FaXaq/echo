@@ -5,14 +5,13 @@ import { useLingui } from "@lingui/react/macro";
 import type { Place, PlaceLabel } from "@echo/modules/drive/domain";
 import { toast } from "@/components/ui/toast";
 import { locationKey } from "@/lib/drive-location";
-import {
-  fileOccurrencesQueryOptions,
-  useRemoveOccurrencesMutation,
-} from "@/services/resources/drive";
+import { filePlacesQueryOptions, useRemoveFilesMutation } from "@/services/resources/drive";
 
-export interface RemoveOccurrenceOutcome {
-  isLast: boolean;
-  remaining: PlaceLabel[];
+export interface RemoveFileOutcome {
+  /* removing a file from its home deletes it; anywhere else it only unlinks it */
+  isHome: boolean;
+  home: PlaceLabel;
+  otherLinks: PlaceLabel[];
 }
 
 export interface RemoveManyCounts {
@@ -23,9 +22,10 @@ export interface RemoveManyCounts {
 interface RemovableFile {
   id: string;
   filename: string;
+  home: Place;
 }
 
-export function useOccurrencePathLabel() {
+export function usePlacePathLabel() {
   const { t } = useLingui();
   return ({ place, path }: PlaceLabel) => {
     if (path.length === 0) return t`Drive`;
@@ -35,57 +35,50 @@ export function useOccurrencePathLabel() {
   };
 }
 
-export function useRemoveOccurrence(place: Place, organizationId: string, placeName: string) {
+export const isHomeOf = (file: RemovableFile, place: Place) =>
+  locationKey(file.home) === locationKey(place);
+
+export function useRemoveFile(place: Place, organizationId: string, placeName: string) {
   const { t } = useLingui();
   const queryClient = useQueryClient();
-  const mutation = useRemoveOccurrencesMutation();
-  const pathLabel = useOccurrencePathLabel();
-  const [pending, setPending] = useState<{
-    fileId: string;
-    outcome: RemoveOccurrenceOutcome;
-  } | null>(null);
+  const mutation = useRemoveFilesMutation();
+  const [pending, setPending] = useState<{ fileId: string; outcome: RemoveFileOutcome } | null>(
+    null,
+  );
   const [open, setOpen] = useState(false);
   const [bulk, setBulk] = useState<({ files: RemovableFile[] } & RemoveManyCounts) | null>(null);
   const [bulkOpen, setBulkOpen] = useState(false);
 
-  const describe = async (fileIds: string[]) => {
-    const occurrences = await queryClient.fetchQuery({
-      ...fileOccurrencesQueryOptions({ fileIds, organizationId }),
-      staleTime: 0,
-    });
-    return fileIds.map((fileId): RemoveOccurrenceOutcome => {
-      const remaining = (occurrences[fileId] ?? []).filter(
-        (entry) => locationKey(entry.place) !== locationKey(place),
-      );
-      return { isLast: remaining.length === 0, remaining };
-    });
-  };
-
   const remove = (fileIds: string[]) => mutation.mutateAsync({ fileIds, place, organizationId });
 
-  const checkFailed = () =>
-    toast.add({ title: t`Couldn't check where this file is`, type: "error" });
-
-  const request = async (fileId: string) => {
+  const request = async (file: RemovableFile) => {
     try {
-      const [outcome] = await describe([fileId]);
-      setPending({ fileId, outcome });
+      const places = await queryClient.fetchQuery({
+        ...filePlacesQueryOptions({ fileIds: [file.id], organizationId }),
+        staleTime: 0,
+      });
+      const entry = places[file.id];
+      if (!entry) throw new Error("File not found");
+      setPending({
+        fileId: file.id,
+        outcome: {
+          isHome: isHomeOf(file, place),
+          home: entry.home,
+          otherLinks: entry.links.filter((link) => locationKey(link.place) !== locationKey(place)),
+        },
+      });
       setOpen(true);
     } catch {
-      checkFailed();
+      toast.add({ title: t`Couldn't check where this file is`, type: "error" });
     }
   };
 
   const confirm = async () => {
     if (!pending) return;
-    const stillIn = pending.outcome.remaining.map(pathLabel).join(", ");
     try {
-      const { deletedFileIds } = await remove([pending.fileId]);
+      await remove([pending.fileId]);
       toast.add({
-        title:
-          deletedFileIds.length > 0
-            ? t`File deleted`
-            : t`Removed from ${placeName} — still in ${stillIn}`,
+        title: pending.outcome.isHome ? t`File deleted` : t`Removed from ${placeName}`,
         type: "success",
       });
     } catch {
@@ -93,15 +86,10 @@ export function useRemoveOccurrence(place: Place, organizationId: string, placeN
     }
   };
 
-  const requestMany = async (files: RemovableFile[]) => {
-    try {
-      const outcomes = await describe(files.map((file) => file.id));
-      const deletedCount = outcomes.filter((outcome) => outcome.isLast).length;
-      setBulk({ files, deletedCount, removedCount: files.length - deletedCount });
-      setBulkOpen(true);
-    } catch {
-      checkFailed();
-    }
+  const requestMany = (files: RemovableFile[]) => {
+    const deletedCount = files.filter((file) => isHomeOf(file, place)).length;
+    setBulk({ files, deletedCount, removedCount: files.length - deletedCount });
+    setBulkOpen(true);
   };
 
   const confirmMany = async () => {

@@ -1,5 +1,6 @@
 import type { DeleteFolderCascadeCommandPortFactory } from "./delete-folder-cascade.command.port.js";
 import { selectFolderAndDescendantIds } from "./common.js";
+import { toDeletedFile } from "./map-file.js";
 
 export const deleteFolderCascadeCommandFactory: DeleteFolderCascadeCommandPortFactory =
   () => async (db, scope, input) => {
@@ -7,10 +8,10 @@ export const deleteFolderCascadeCommandFactory: DeleteFolderCascadeCommandPortFa
       const folderIds = await selectFolderAndDescendantIds(trx, scope, input.id);
       if (folderIds.length === 0) return null;
 
-      const placements = await trx
-        .deleteFrom("folder_file")
+      const files = await trx
+        .deleteFrom("file")
         .where("folder_id", "in", folderIds)
-        .returning("file_id")
+        .returning(["id", "s3_key", "mime_type"])
         .execute();
 
       await trx
@@ -19,6 +20,6 @@ export const deleteFolderCascadeCommandFactory: DeleteFolderCascadeCommandPortFa
         .where("organization_id", "=", scope.organizationId)
         .execute();
 
-      return { fileIds: [...new Set(placements.map((placement) => placement.file_id))] };
+      return { files: files.map(toDeletedFile) };
     });
   };

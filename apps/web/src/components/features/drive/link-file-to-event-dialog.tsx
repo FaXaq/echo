@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/toast";
 import { EventPickerCombobox } from "@/components/features/event-calendar/event-picker-combobox";
-import { useAddOccurrencesMutation } from "@/services/resources/drive";
+import { useLinkFilesMutation } from "@/services/resources/drive";
 
 type LinkableFile = { id: string; filename: string };
 
@@ -19,7 +19,7 @@ export function LinkFileToEventDialog({
   onLinked?: () => void;
 }) {
   const { t } = useLingui();
-  const addMutation = useAddOccurrencesMutation();
+  const linkMutation = useLinkFilesMutation();
 
   const [files, setFiles] = useState(requestedFiles);
   useEffect(() => {
@@ -28,7 +28,7 @@ export function LinkFileToEventDialog({
   const count = files.length;
 
   const linkAll = (eventId: string) =>
-    addMutation.mutate(
+    linkMutation.mutate(
       {
         fileIds: files.map((file) => file.id),
         place: { kind: "event", id: eventId },
@@ -39,7 +39,7 @@ export function LinkFileToEventDialog({
           toast.add({
             type: "success",
             title:
-              count === 1 ? t`File assigned to the event` : t`${count} files assigned to the event`,
+              count === 1 ? t`File linked to the event` : t`${count} files linked to the event`,
           });
           onOpenChange(false);
           onLinked?.();
@@ -47,7 +47,7 @@ export function LinkFileToEventDialog({
         onError: () =>
           toast.add({
             type: "error",
-            title: count === 1 ? t`Couldn't assign the file` : t`Couldn't assign the files`,
+            title: count === 1 ? t`Couldn't link the file` : t`Couldn't link the files`,
           }),
       },
     );
@@ -58,8 +58,8 @@ export function LinkFileToEventDialog({
         <DialogHeader>
           <DialogTitle>
             {count === 1
-              ? t`Assign ${files[0].filename} to an event`
-              : t`Assign ${count} files to an event`}
+              ? t`Link ${files[0].filename} to an event`
+              : t`Link ${count} files to an event`}
           </DialogTitle>
         </DialogHeader>
         <EventPickerCombobox organizationId={organizationId} onSelect={linkAll} />

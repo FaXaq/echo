@@ -5,7 +5,7 @@ import {
   MAX_THUMBNAIL_BYTES,
   mimeTypeForFile,
   type DriveLocation,
-  type FolderPlace,
+  type LinkPlace,
   type Place,
   type Role,
 } from "@echo/modules/drive/domain";
@@ -93,12 +93,12 @@ export function getFolderPathQueryOptions(opts: { id: string; organizationId: st
   });
 }
 
-export function fileOccurrencesQueryOptions(opts: { fileIds: string[]; organizationId: string }) {
+export function filePlacesQueryOptions(opts: { fileIds: string[]; organizationId: string }) {
   return queryOptions({
-    queryKey: getResourceKey("listFileOccurrences", opts),
+    queryKey: getResourceKey("listFilePlaces", opts),
     queryFn: async ({ queryKey, signal }) => {
       const [{ params }] = queryKey;
-      return apiClient.drive.listFileOccurrences.query(params, { signal });
+      return apiClient.drive.listFilePlaces.query(params, { signal });
     },
   });
 }
@@ -173,12 +173,12 @@ export function useDeleteFolderMutation({ onSuccess }: { onSuccess?: () => void 
   });
 }
 
-export function useAddOccurrencesMutation({ onSuccess }: { onSuccess?: () => void } = {}) {
+export function useLinkFilesMutation({ onSuccess }: { onSuccess?: () => void } = {}) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: { fileIds: string[]; place: Place; organizationId: string }) =>
-      apiClient.drive.addOccurrences.mutate(input),
+    mutationFn: (input: { fileIds: string[]; place: LinkPlace; organizationId: string }) =>
+      apiClient.drive.linkFiles.mutate(input),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: key });
       onSuccess?.();
@@ -186,12 +186,12 @@ export function useAddOccurrencesMutation({ onSuccess }: { onSuccess?: () => voi
   });
 }
 
-export function useRemoveOccurrencesMutation() {
+export function useRemoveFilesMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (input: { fileIds: string[]; place: Place; organizationId: string }) =>
-      apiClient.drive.removeOccurrences.mutate(input),
+      apiClient.drive.removeFiles.mutate(input),
     onSuccess: async (result, input) => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: key }),
@@ -209,12 +209,8 @@ export function useMoveFilesMutation({ onSuccess }: { onSuccess?: () => void } =
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: {
-      ids: string[];
-      organizationId: string;
-      from: FolderPlace;
-      folderId: string | null;
-    }) => apiClient.drive.moveFiles.mutate(input),
+    mutationFn: (input: { ids: string[]; organizationId: string; folderId: string | null }) =>
+      apiClient.drive.moveFiles.mutate(input),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: key });
       onSuccess?.();

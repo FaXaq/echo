@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { makeDbAdapter } from "@echo/db";
 import { ForbiddenError, NotFoundError } from "@echo/errors";
-import type { DeleteOrphanedFilesCommandPort } from "@echo/modules/drive/infrastructure";
 import type { S3StoragePort } from "@echo/adapters/s3-storage";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
 import { deleteEvent } from "./delete-event.js";
@@ -35,9 +34,8 @@ function makeFakeS3Storage(overrides: Partial<S3StoragePort> = {}): S3StoragePor
 describe("deleteEvent", () => {
   it("throws ForbiddenError when the user lacks permission, without touching files", async () => {
     const deleteCalendarEventCommand = vi.fn<DeleteCalendarEventCommandPort>(async () => ({
-      fileIds: [],
+      deletedFiles: [],
     }));
-    const deleteOrphanedFilesCommand = vi.fn<DeleteOrphanedFilesCommandPort>(async () => []);
 
     await expect(
       deleteEvent(
@@ -49,69 +47,55 @@ describe("deleteEvent", () => {
             role: null,
           }),
           deleteCalendarEventCommand,
-          deleteOrphanedFilesCommand,
           s3Storage: makeFakeS3Storage(),
         },
-        { id: "event-1", scope },
+        { id: "event-1", deleteFiles: false, scope },
       ),
     ).rejects.toBeInstanceOf(ForbiddenError);
 
     expect(deleteCalendarEventCommand).not.toHaveBeenCalled();
-    expect(deleteOrphanedFilesCommand).not.toHaveBeenCalled();
   });
 
-  it("purges only files the command reports as orphaned after the event is deleted", async () => {
-    const calls: string[] = [];
+  it("passes deleteFiles through and deletes the storage objects of the files it deleted", async () => {
     const deletedKeys: string[] = [];
-    const deleteCalendarEventCommand: DeleteCalendarEventCommandPort = async () => {
-      calls.push("deleteEvent");
-      return { fileIds: ["file-orphan", "file-in-folder"] };
-    };
-    const deleteOrphanedFilesCommand = vi.fn<DeleteOrphanedFilesCommandPort>(async () => {
-      calls.push("purge");
-      return [{ id: "file-orphan", s3Key: "org/org-1/file-orphan/a.mp3", mimeType: "audio/mpeg" }];
-    });
+    const deleteCalendarEventCommand = vi.fn<DeleteCalendarEventCommandPort>(async () => ({
+      deletedFiles: [{ id: "file-1", s3Key: "org/org-1/file-1/a.mp3", mimeType: "audio/mpeg" }],
+    }));
 
     const failures = await deleteEvent(
       {
         db,
         userHasPermissionInOrganization: allowed,
         deleteCalendarEventCommand,
-        deleteOrphanedFilesCommand,
         s3Storage: makeFakeS3Storage({
           deleteObject: async (key) => {
             deletedKeys.push(key);
           },
         }),
       },
-      { id: "event-1", scope },
+      { id: "event-1", deleteFiles: true, scope },
     );
 
-    expect(calls).toEqual(["deleteEvent", "purge"]);
-    expect(deleteOrphanedFilesCommand).toHaveBeenCalledWith(db, scope, {
-      fileIds: ["file-orphan", "file-in-folder"],
+    expect(deleteCalendarEventCommand).toHaveBeenCalledWith(db, scope, {
+      id: "event-1",
+      deleteFiles: true,
     });
-    expect(deletedKeys).toEqual(["org/org-1/file-orphan/a.mp3"]);
+    expect(deletedKeys).toEqual(["org/org-1/file-1/a.mp3"]);
     expect(failures).toEqual([]);
   });
 
   it("throws NotFoundError when the event doesn't exist", async () => {
-    const deleteOrphanedFilesCommand = vi.fn<DeleteOrphanedFilesCommandPort>(async () => []);
-
     await expect(
       deleteEvent(
         {
           db,
           userHasPermissionInOrganization: allowed,
           deleteCalendarEventCommand: async () => null,
-          deleteOrphanedFilesCommand,
           s3Storage: makeFakeS3Storage(),
         },
-        { id: "missing", scope },
+        { id: "missing", deleteFiles: false, scope },
       ),
     ).rejects.toBeInstanceOf(NotFoundError);
-
-    expect(deleteOrphanedFilesCommand).not.toHaveBeenCalled();
   });
 
   it("reports S3 delete failures per file", async () => {
@@ -121,18 +105,19 @@ describe("deleteEvent", () => {
       {
         db,
         userHasPermissionInOrganization: allowed,
-        deleteCalendarEventCommand: async () => ({ fileIds: ["file-ok", "file-failing"] }),
-        deleteOrphanedFilesCommand: async () => [
-          { id: "file-ok", s3Key: "org/org-1/file-ok/a.mp3", mimeType: "audio/mpeg" },
-          { id: "file-failing", s3Key: "org/org-1/file-failing/b.mp3", mimeType: "audio/mpeg" },
-        ],
+        deleteCalendarEventCommand: async () => ({
+          deletedFiles: [
+            { id: "file-ok", s3Key: "org/org-1/file-ok/a.mp3", mimeType: "audio/mpeg" },
+            { id: "file-failing", s3Key: "org/org-1/file-failing/b.mp3", mimeType: "audio/mpeg" },
+          ],
+        }),
         s3Storage: makeFakeS3Storage({
           deleteObject: async (key) => {
             if (key.includes("file-failing")) throw error;
           },
         }),
       },
-      { id: "event-1", scope },
+      { id: "event-1", deleteFiles: false, scope },
     );
 
     expect(failures).toEqual([{ fileId: "file-failing", error }]);

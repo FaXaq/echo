@@ -1,17 +1,16 @@
 import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { CalendarPlus, Copy, Download, Trash } from "lucide-react";
+import { CalendarPlus, Download, ListMusic, Trash } from "lucide-react";
 import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export type SelectionActions = {
-  copyDisabledReason: string | null;
-  onCopy: () => void;
   downloadDisabledReason: string | null;
   onDownload: () => void;
-  assignDisabledReason: string | null;
-  onAssignToEvent: () => void;
+  linkDisabledReason: string | null;
+  onLinkToEvent: () => void;
+  onLinkToSong: () => void;
   deleteDisabledReason: string | null;
   onDelete: () => void;
   onClear: () => void;
@@ -51,14 +50,6 @@ export function SelectionActionItems({
   return (
     <>
       {action(
-        actions.copyDisabledReason,
-        actions.onCopy,
-        <>
-          <Copy />
-          {t`Copy`}
-        </>,
-      )}
-      {action(
         actions.downloadDisabledReason,
         actions.onDownload,
         <>
@@ -67,11 +58,19 @@ export function SelectionActionItems({
         </>,
       )}
       {action(
-        actions.assignDisabledReason,
-        actions.onAssignToEvent,
+        actions.linkDisabledReason,
+        actions.onLinkToEvent,
         <>
           <CalendarPlus />
-          {t`Assign to event`}
+          {t`Link to an event`}
+        </>,
+      )}
+      {action(
+        actions.linkDisabledReason,
+        actions.onLinkToSong,
+        <>
+          <ListMusic />
+          {t`Link to a song`}
         </>,
       )}
       {action(

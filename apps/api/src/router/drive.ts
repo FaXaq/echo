@@ -7,12 +7,12 @@ import {
   deleteFolder,
   getFileDownloadUrl,
   getFilesDownloadUrls,
-  addOccurrences,
+  linkFiles,
   resolveFilesZip,
   getFolder,
   getFolderPath,
-  listFileOccurrences,
-  removeOccurrences,
+  listFilePlaces,
+  removeFiles,
   listEventFiles,
   listFolderContents,
   listOrganizationFiles,
@@ -30,8 +30,8 @@ import { DRIVE_BULK_DOWNLOAD_MAX_FILES, MAX_THUMBNAIL_BYTES } from "@echo/module
 import {
   deleteFileByIdCommandFactory,
   deleteFolderCascadeCommandFactory,
-  deleteOccurrencesCommandFactory,
-  deleteOrphanedFilesCommandFactory,
+  deleteFilesCommandFactory,
+  deleteLinksCommandFactory,
   eventExistsInOrganizationQueryFactory,
   findFileByIdQueryFactory,
   findFilesByIdsQueryFactory,
@@ -42,9 +42,9 @@ import {
   findFoldersByIdsQueryFactory,
   findFoldersByParentAndNamesQueryFactory,
   insertFolderCommandFactory,
-  insertOccurrencesCommandFactory,
+  insertLinksCommandFactory,
   insertPendingFileCommandFactory,
-  listFileOccurrencesQueryFactory,
+  listFilePlacesQueryFactory,
   listFilesByEventQueryFactory,
   listFilesByOrganizationQueryFactory,
   listFilesBySongQueryFactory,
@@ -75,6 +75,10 @@ const placeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("event"), id: z.string() }),
   z.object({ kind: z.literal("song"), id: z.string() }),
 ]);
+const linkPlaceSchema = z.discriminatedUnion("kind", [
+  placeSchema.options[2],
+  placeSchema.options[3],
+]);
 const driveLocationSchema = z.discriminatedUnion("kind", [
   ...placeSchema.options,
   z.object({ kind: z.literal("events") }),
@@ -103,10 +107,10 @@ const findFoldersByParentAndNamesQuery = findFoldersByParentAndNamesQueryFactory
 const findFolderPathQuery = findFolderPathQueryFactory();
 const deleteFileByIdCommand = deleteFileByIdCommandFactory();
 const deleteFolderCascadeCommand = deleteFolderCascadeCommandFactory();
-const deleteOrphanedFilesCommand = deleteOrphanedFilesCommandFactory();
-const insertOccurrencesCommand = insertOccurrencesCommandFactory();
-const deleteOccurrencesCommand = deleteOccurrencesCommandFactory();
-const listFileOccurrencesQuery = listFileOccurrencesQueryFactory();
+const deleteFilesCommand = deleteFilesCommandFactory();
+const insertLinksCommand = insertLinksCommandFactory();
+const deleteLinksCommand = deleteLinksCommandFactory();
+const listFilePlacesQuery = listFilePlacesQueryFactory();
 const listFolderContentsQuery = listFolderContentsQueryFactory();
 const searchDriveQuery = searchDriveQueryFactory();
 const previewFolderDeleteQuery = previewFolderDeleteQueryFactory();
@@ -337,7 +341,6 @@ export const makeDriveRouter = () =>
       .input(
         z.object({
           ids: z.array(z.string()).min(1),
-          from: z.discriminatedUnion("kind", [placeSchema.options[0], placeSchema.options[1]]),
           folderId: z.string().nullable(),
         }),
       )
@@ -353,53 +356,53 @@ export const makeDriveRouter = () =>
         ),
       ),
 
-    addOccurrences: organizationProcedure
-      .input(z.object({ fileIds: z.array(z.string()).min(1), place: placeSchema }))
+    linkFiles: organizationProcedure
+      .input(z.object({ fileIds: z.array(z.string()).min(1), place: linkPlaceSchema }))
       .mutation(({ ctx, input }) =>
-        addOccurrences(
+        linkFiles(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             findFilesByIdsQuery,
-            findFolderByIdQuery,
             eventExistsInOrganizationQuery,
             songExistsInOrganizationQuery,
-            insertOccurrencesCommand,
+            insertLinksCommand,
           },
           { ...input, userId: ctx.session.user.id, scope: ctx.organizationScope },
         ),
       ),
 
-    removeOccurrences: organizationProcedure
+    removeFiles: organizationProcedure
       .input(z.object({ fileIds: z.array(z.string()).min(1), place: placeSchema }))
       .mutation(async ({ ctx, input }) => {
-        const { removedFileIds, deletedFileIds, failures } = await removeOccurrences(
+        const { removedFileIds, deletedFileIds, failures } = await removeFiles(
           {
             db: ctx.db,
             s3Storage: ctx.s3Storage,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-            deleteOccurrencesCommand,
-            deleteOrphanedFilesCommand,
+            findFilesByIdsQuery,
+            deleteLinksCommand,
+            deleteFilesCommand,
           },
           { ...input, scope: ctx.organizationScope },
         );
         for (const failure of failures) {
           ctx.logger.error(
             { error: failure.error, fileId: failure.fileId },
-            "Failed to delete S3 object during occurrence removal",
+            "Failed to delete S3 object during file removal",
           );
         }
         return { removedFileIds, deletedFileIds };
       }),
 
-    listFileOccurrences: organizationProcedure
+    listFilePlaces: organizationProcedure
       .input(z.object({ fileIds: z.array(z.string()).min(1) }))
       .query(({ ctx, input }) =>
-        listFileOccurrences(
+        listFilePlaces(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-            listFileOccurrencesQuery,
+            listFilePlacesQuery,
           },
           { fileIds: input.fileIds, scope: ctx.organizationScope },
         ),
@@ -464,7 +467,6 @@ export const makeDriveRouter = () =>
             s3Storage: ctx.s3Storage,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             deleteFolderCascadeCommand,
-            deleteOrphanedFilesCommand,
           },
           { id: input.id, scope: ctx.organizationScope },
         );

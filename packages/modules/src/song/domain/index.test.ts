@@ -10,6 +10,7 @@ function makeFile(overrides: Partial<SongFileRecord> = {}): SongFileRecord {
     uploadedByName: "Test User",
     kind: "audio",
     mimeType: "audio/mpeg",
+    home: { kind: "root" },
     sizeBytes: 100,
     durationSeconds: null,
     width: null,

@@ -2,7 +2,7 @@ import type { ExpressionBuilder } from "kysely";
 import type { DB } from "@echo/db";
 import { eventFolderName } from "../domain/index.js";
 import { selectFolderPaths } from "./common.js";
-import { selectFileOccurrences } from "./list-file-occurrences.query.kysely.js";
+import { selectFilePlaces } from "./list-file-places.query.kysely.js";
 import type { SearchDriveQueryPortFactory, SearchDriveResult } from "./search-drive.query.port.js";
 import { toFileRecord } from "./map-file.js";
 
@@ -53,13 +53,13 @@ export const searchDriveQueryFactory: SearchDriveQueryPortFactory =
         .execute(),
     ]);
 
-    const [parentPaths, occurrences] = await Promise.all([
+    const [parentPaths, places] = await Promise.all([
       selectFolderPaths(
         db,
         scope,
         folderRows.flatMap((row) => (row.parent_folder_id === null ? [] : [row.parent_folder_id])),
       ),
-      selectFileOccurrences(
+      selectFilePlaces(
         db,
         scope,
         fileRows.map((row) => row.id),
@@ -92,11 +92,11 @@ export const searchDriveQueryFactory: SearchDriveQueryPortFactory =
     return {
       folders,
       files: fileRows.map((row) => {
-        const [oldest] = occurrences[row.id] ?? [];
+        const home = places[row.id]?.home;
         return {
           ...toFileRecord(row),
-          location: oldest?.place ?? { kind: "root" },
-          path: oldest?.path ?? [],
+          location: home?.place ?? { kind: "root" },
+          path: home?.path ?? [],
         };
       }),
     };

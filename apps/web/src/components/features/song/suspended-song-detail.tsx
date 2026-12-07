@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { getSongFilesQueryOptions } from "@/services/resources/drive";
 import { TRPCClientError } from "@trpc/client";
 import { useLingui } from "@lingui/react/macro";
 import { usePostHog } from "posthog-js/react";
@@ -98,8 +99,15 @@ function SongDetailContent({ songId, organizationId, pathname, onBack }: Suspend
     await updateSongMutation.mutateAsync({ id: song.id, organizationId, ...values });
   };
 
-  const handleDelete = async () => {
-    await deleteSongMutation.mutateAsync({ id: song.id });
+  const { data: files = [] } = useQuery(
+    getSongFilesQueryOptions({ songId: song.id, organizationId }),
+  );
+  const storedFileCount = files.filter(
+    (file) => file.home.kind === "song" && file.home.id === song.id,
+  ).length;
+
+  const handleDelete = async ({ deleteFiles }: { deleteFiles: boolean }) => {
+    await deleteSongMutation.mutateAsync({ id: song.id, deleteFiles });
   };
 
   return (
@@ -112,6 +120,7 @@ function SongDetailContent({ songId, organizationId, pathname, onBack }: Suspend
         onShare={handleShare}
         onEdit={() => setDialogState({ mode: "edit", song })}
         onDelete={handleDelete}
+        storedFileCount={storedFileCount}
         attachments={
           <div className="flex flex-col gap-3.5">
             <SuspendedSongAudioVersions songId={song.id} organizationId={organizationId} />

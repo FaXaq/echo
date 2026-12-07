@@ -113,6 +113,7 @@ export function makeFakeInsertPendingFile(
       originalFilename: input.originalFilename,
       s3Key: input.s3Key,
       status: "pending",
+      home: input.place,
       createdAt: null,
       updatedAt: null,
     };
@@ -147,6 +148,7 @@ export function makeFakeFileRecord(overrides: Partial<FileRecord> = {}): FileRec
     originalFilename: "demo.mp3",
     s3Key: "org/org-1/file-1/demo.mp3",
     status: "pending",
+    home: { kind: "root" },
     createdAt: null,
     updatedAt: null,
     ...overrides,

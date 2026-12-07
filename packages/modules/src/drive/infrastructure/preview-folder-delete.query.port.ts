@@ -3,7 +3,7 @@ import type { OrganizationScope } from "@echo/modules/shared/domain";
 
 export type PreviewFolderDeleteQueryInput = { id: string };
 
-export type PreviewFolderDeleteResult = { deletedCount: number; keptCount: number };
+export type PreviewFolderDeleteResult = { fileCount: number };
 
 export type PreviewFolderDeleteQueryPort = (
   db: KyselyDB,

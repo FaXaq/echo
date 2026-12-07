@@ -26,7 +26,6 @@ import {
   listRecentSongsQueryFactory,
 } from "@echo/modules/song/infrastructure";
 import {
-  deleteOrphanedFilesCommandFactory,
   findFileByIdQueryFactory,
   setSongFileRoleCommandFactory,
   clearSongFileRoleCommandFactory,
@@ -47,7 +46,6 @@ const updateSongLyricsCommand = updateSongLyricsCommandFactory();
 const deleteSongCommand = deleteSongCommandFactory();
 const listSongsQuery = listSongsQueryFactory();
 const getSongByIdQuery = getSongByIdQueryFactory();
-const deleteOrphanedFilesCommand = deleteOrphanedFilesCommandFactory();
 const searchSongsQuery = searchSongsQueryFactory();
 const findFileByIdQuery = findFileByIdQueryFactory();
 const setSongFileRoleCommand = setSongFileRoleCommandFactory();
@@ -122,16 +120,15 @@ export const makeSongRouter = () =>
       ),
 
     deleteSong: organizationProcedure
-      .input(z.object({ id: z.string() }))
+      .input(z.object({ id: z.string(), deleteFiles: z.boolean().default(false) }))
       .mutation(async ({ ctx, input }) => {
         const failures = await deleteSong(
           {
             db: ctx.db,
             deleteSongCommand,
-            deleteOrphanedFilesCommand,
             s3Storage: ctx.s3Storage,
           },
-          { id: input.id, scope: ctx.organizationScope },
+          { ...input, scope: ctx.organizationScope },
         );
         for (const failure of failures) {
           ctx.logger.error(

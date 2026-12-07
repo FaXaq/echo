@@ -111,8 +111,11 @@ export interface File {
   created_at: Generated<Timestamp | null>;
   duration_seconds: number | null;
   filename: string;
+  folder_id: string | null;
   has_thumbnail: Generated<boolean>;
   height: number | null;
+  home_event_id: string | null;
+  home_song_id: string | null;
   id: string;
   kind: string;
   mime_type: string;
@@ -133,13 +136,6 @@ export interface Folder {
   organization_id: string;
   parent_folder_id: string | null;
   updated_at: Generated<Timestamp | null>;
-}
-
-export interface FolderFile {
-  file_id: string;
-  folder_id: string | null;
-  placed_at: Generated<Timestamp>;
-  placed_by: string;
 }
 
 export interface Invitation {
@@ -333,7 +329,6 @@ export interface DB {
   expense_share: ExpenseShare;
   file: File;
   folder: Folder;
-  folder_file: FolderFile;
   invitation: Invitation;
   job_run: JobRun;
   member: Member;

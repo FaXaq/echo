@@ -13,6 +13,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { DeleteFilesOption } from "@/components/ui/delete-files-option";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +32,9 @@ export interface SongDetailProps {
   lyricsSaveStatus?: MarkdownSaveStatus;
   onShare: () => void;
   onEdit: () => void;
-  onDelete: () => void;
+  /* files whose home is this song; deleting it can take them along */
+  storedFileCount?: number;
+  onDelete: (options: { deleteFiles: boolean }) => void;
   attachments: React.ReactNode;
   className?: string;
 }
@@ -44,11 +47,13 @@ export function SongDetail({
   onShare,
   onEdit,
   onDelete,
+  storedFileCount = 0,
   attachments,
   className,
 }: SongDetailProps) {
   const { t } = useLingui();
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleteFiles, setDeleteFiles] = useState(false);
 
   const typeLabel = song.type === "original" ? t`Original` : song.type === "cover" ? t`Cover` : "—";
 
@@ -90,7 +95,13 @@ export function SongDetail({
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={onEdit}>{t`Update`}</DropdownMenuItem>
-                <DropdownMenuItem variant="destructive" onClick={() => setDeleteConfirmOpen(true)}>
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() => {
+                    setDeleteFiles(false);
+                    setDeleteConfirmOpen(true);
+                  }}
+                >
                   {t`Delete`}
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -117,12 +128,17 @@ export function SongDetail({
               {t`This will permanently delete this song and remove it from any playlists. This action cannot be undone.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <DeleteFilesOption
+            fileCount={storedFileCount}
+            checked={deleteFiles}
+            onCheckedChange={setDeleteFiles}
+          />
           <AlertDialogFooter>
             <AlertDialogCancel>{t`Cancel`}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 setDeleteConfirmOpen(false);
-                onDelete();
+                onDelete({ deleteFiles });
               }}
             >
               {t`Delete`}

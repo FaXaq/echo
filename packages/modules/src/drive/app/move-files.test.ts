@@ -3,12 +3,10 @@ import { ForbiddenError, NotFoundError } from "@echo/errors";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
 import { moveFiles } from "./move-files.js";
 import { makeFakeDb, makeFakeFindFolderById, makeFakePermissionChecks } from "./test-fixtures.js";
-import type { FolderPlace } from "../domain/index.js";
 import type { MoveFilesToFolderCommandPort } from "../infrastructure/index.js";
 
 const scope = createOrganizationScope("org-1");
-const from: FolderPlace = { kind: "root" };
-const input = { ids: ["file-1", "file-2", "file-1"], from, scope };
+const input = { ids: ["file-1", "file-2", "file-1"], scope };
 
 function makeDeps(overrides: Partial<Parameters<typeof moveFiles>[0]> = {}) {
   const moveFilesToFolderCommand: MoveFilesToFolderCommandPort = vi.fn(async () => true);
@@ -40,7 +38,7 @@ describe("moveFiles", () => {
     );
   });
 
-  it("throws NotFoundError when a file isn't placed at the source", async () => {
+  it("throws NotFoundError when a file isn't in this organization", async () => {
     const deps = makeDeps({ moveFilesToFolderCommand: async () => false });
     await expect(moveFiles(deps, { ...input, folderId: "folder-1" })).rejects.toBeInstanceOf(
       NotFoundError,
@@ -52,7 +50,6 @@ describe("moveFiles", () => {
     await moveFiles(deps, { ...input, folderId: "folder-1" });
     expect(deps.moveFilesToFolderCommand).toHaveBeenCalledWith(expect.anything(), scope, {
       ids: ["file-1", "file-2"],
-      from: { kind: "root" },
       folderId: "folder-1",
     });
   });

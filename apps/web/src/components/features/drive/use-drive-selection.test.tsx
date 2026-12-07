@@ -75,7 +75,6 @@ describe("useDriveSelection drag to move", () => {
     expect(moveFiles).toHaveBeenCalledExactlyOnceWith({
       ids: ["file-1", "file-2"],
       organizationId: "org-1",
-      from: { kind: "root" },
       folderId: "folder-1",
     });
     expect(moveFolders).toHaveBeenCalledExactlyOnceWith({

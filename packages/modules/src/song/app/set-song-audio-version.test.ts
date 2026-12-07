@@ -28,6 +28,7 @@ function makeFakeFile(overrides: Partial<FileRecord> = {}): FileRecord {
     uploadedByName: "Test User",
     kind: "audio",
     mimeType: "audio/mpeg",
+    home: { kind: "root" },
     sizeBytes: 100,
     durationSeconds: null,
     width: null,

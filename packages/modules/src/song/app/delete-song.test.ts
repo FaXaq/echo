@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { makeDbAdapter } from "@echo/db";
 import { NotFoundError } from "@echo/errors";
-import type { DeleteOrphanedFilesCommandPort } from "@echo/modules/drive/infrastructure";
 import type { S3StoragePort } from "@echo/adapters/s3-storage";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
 import { deleteSong } from "./delete-song.js";
@@ -31,56 +30,41 @@ function makeFakeS3Storage(overrides: Partial<S3StoragePort> = {}): S3StoragePor
 }
 
 describe("deleteSong", () => {
-  it("purges only files the command reports as orphaned after the song is deleted", async () => {
-    const calls: string[] = [];
+  it("passes deleteFiles through and deletes the storage objects of the files it deleted", async () => {
     const deletedKeys: string[] = [];
-    const deleteSongCommand: DeleteSongCommandPort = async () => {
-      calls.push("deleteSong");
-      return { fileIds: ["file-orphan", "file-in-folder"] };
-    };
-    const deleteOrphanedFilesCommand = vi.fn<DeleteOrphanedFilesCommandPort>(async () => {
-      calls.push("purge");
-      return [{ id: "file-orphan", s3Key: "org/org-1/file-orphan/a.mp3", mimeType: "audio/mpeg" }];
-    });
+    const deleteSongCommand = vi.fn<DeleteSongCommandPort>(async () => ({
+      deletedFiles: [{ id: "file-1", s3Key: "org/org-1/file-1/a.mp3", mimeType: "audio/mpeg" }],
+    }));
 
     const failures = await deleteSong(
       {
         db,
         deleteSongCommand,
-        deleteOrphanedFilesCommand,
         s3Storage: makeFakeS3Storage({
           deleteObject: async (key) => {
             deletedKeys.push(key);
           },
         }),
       },
-      { id: "song-1", scope },
+      { id: "song-1", deleteFiles: true, scope },
     );
 
-    expect(calls).toEqual(["deleteSong", "purge"]);
-    expect(deleteOrphanedFilesCommand).toHaveBeenCalledWith(db, scope, {
-      fileIds: ["file-orphan", "file-in-folder"],
-    });
-    expect(deletedKeys).toEqual(["org/org-1/file-orphan/a.mp3"]);
+    expect(deleteSongCommand).toHaveBeenCalledWith(db, scope, { id: "song-1", deleteFiles: true });
+    expect(deletedKeys).toEqual(["org/org-1/file-1/a.mp3"]);
     expect(failures).toEqual([]);
   });
 
   it("throws NotFoundError when the song doesn't exist", async () => {
-    const deleteOrphanedFilesCommand = vi.fn<DeleteOrphanedFilesCommandPort>(async () => []);
-
     await expect(
       deleteSong(
         {
           db,
           deleteSongCommand: async () => null,
-          deleteOrphanedFilesCommand,
           s3Storage: makeFakeS3Storage(),
         },
-        { id: "missing", scope },
+        { id: "missing", deleteFiles: false, scope },
       ),
     ).rejects.toBeInstanceOf(NotFoundError);
-
-    expect(deleteOrphanedFilesCommand).not.toHaveBeenCalled();
   });
 
   it("reports S3 delete failures per file", async () => {
@@ -89,18 +73,19 @@ describe("deleteSong", () => {
     const failures = await deleteSong(
       {
         db,
-        deleteSongCommand: async () => ({ fileIds: ["file-ok", "file-failing"] }),
-        deleteOrphanedFilesCommand: async () => [
-          { id: "file-ok", s3Key: "org/org-1/file-ok/a.mp3", mimeType: "audio/mpeg" },
-          { id: "file-failing", s3Key: "org/org-1/file-failing/b.mp3", mimeType: "audio/mpeg" },
-        ],
+        deleteSongCommand: async () => ({
+          deletedFiles: [
+            { id: "file-ok", s3Key: "org/org-1/file-ok/a.mp3", mimeType: "audio/mpeg" },
+            { id: "file-failing", s3Key: "org/org-1/file-failing/b.mp3", mimeType: "audio/mpeg" },
+          ],
+        }),
         s3Storage: makeFakeS3Storage({
           deleteObject: async (key) => {
             if (key.includes("file-failing")) throw error;
           },
         }),
       },
-      { id: "song-1", scope },
+      { id: "song-1", deleteFiles: false, scope },
     );
 
     expect(failures).toEqual([{ fileId: "file-failing", error }]);

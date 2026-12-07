@@ -95,11 +95,11 @@ flowchart TD
 
 ## Delete
 
-A file can have several occurrences: `folder_file`, `event_file` and `song_file` rows (see [ADR-0016](../../../../docs/adr/0016-files-have-many-occurrences-system-folders-derived.md)). Removing one only deletes that row. The file's row and S3 objects go only once it has none left.
+A file has one home (root, a folder, an event or a song) and can be linked to any number of events and songs through `event_file` / `song_file` (see [ADR-0016](../../../../docs/adr/0016-files-have-one-home-events-and-songs-link.md)). `removeFiles` unlinks a shortcut and deletes a file only from its home. Deleting an event or song moves its files to root unless `deleteFiles` is set.
 
 ```mermaid
 flowchart LR
-    A["removeOccurrences / deleteFolder / deleteEvent / deleteSong"] --> B["purgeOrphanedFiles<br/>files with no folder_file / event_file / song_file row"]
+    A["removeFiles / deleteFolder / deleteEvent / deleteSong"] --> B["deleteFileObjects<br/>files whose row was deleted"]
     C["deleteOrganizationFiles"] --> D
     B --> D["fileObjectKeys(file)"]
     D --> E["delete s3Key<br/>+ s3Key.preview.jpg for RAW<br/>+ s3Key.thumbnail.jpg for images and videos"]
