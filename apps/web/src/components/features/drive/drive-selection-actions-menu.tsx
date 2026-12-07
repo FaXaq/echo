@@ -25,7 +25,7 @@ export function SelectionActionsMenu({ actions }: { actions: SelectionActions })
       >
         <MoreVertical />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="w-max max-w-52">
         <SelectionActionItems menu="dropdown" actions={actions} />
       </DropdownMenuContent>
     </DropdownMenu>
