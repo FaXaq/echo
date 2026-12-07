@@ -659,13 +659,13 @@ msgstr "Couldn't delete folder"
 msgid "Couldn't delete repayment"
 msgstr "Couldn't delete repayment"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:78
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:79
 msgid "Couldn't download file"
 msgstr "Couldn't download file"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:111
-#~ msgid "Couldn't download the selected files"
-#~ msgstr "Couldn't download the selected files"
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:107
+msgid "Couldn't download the selected files"
+msgstr "Couldn't download the selected files"
 
 #: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:37
 msgid "Couldn't link the file"
@@ -1038,7 +1038,7 @@ msgstr "Drag and drop files here, or click to select"
 msgid "Drag to reorder"
 msgstr "Drag to reorder"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:43
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:44
 #: apps/web/src/components/features/home/suspended-home-sections.tsx:363
 #: apps/web/src/components/features/home/suspended-home-sections.tsx:377
 #: apps/web/src/components/features/home/suspended-home-sections.tsx:514
@@ -1368,7 +1368,7 @@ msgstr "Folder deleted"
 msgid "Folders"
 msgstr "Folders"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:66
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:67
 msgid "Folders aren't supported yet — drop files only"
 msgstr "Folders aren't supported yet — drop files only"
 
@@ -1906,6 +1906,10 @@ msgstr "No, keep them"
 msgid "None"
 msgstr "None"
 
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:106
+msgid "None of the selected files are available for download"
+msgstr "None of the selected files are available for download"
+
 #: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:32
 msgid "None yet"
 msgstr "None yet"
@@ -1919,7 +1923,7 @@ msgstr "Note"
 msgid "Only a selection of files can be deleted together"
 msgstr "Only a selection of files can be deleted together"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:36
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:37
 msgid "Only a selection of files can be downloaded together"
 msgstr "Only a selection of files can be downloaded together"
 
@@ -2384,7 +2388,7 @@ msgstr "Select all"
 msgid "Selection actions"
 msgstr "Selection actions"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:38
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:39
 msgid "Selections are limited to {DRIVE_BULK_DOWNLOAD_MAX_FILES} files"
 msgstr "Selections are limited to {DRIVE_BULK_DOWNLOAD_MAX_FILES} files"
 
@@ -2446,11 +2450,11 @@ msgstr "Sign up failed"
 msgid "Size"
 msgstr "Size"
 
-#. placeholder {0}: allSkipped.length
-#. placeholder {1}: allSkipped.join(", ")
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:127
-#~ msgid "Skipped {0} file(s) that couldn't be downloaded: {1}"
-#~ msgstr "Skipped {0} file(s) that couldn't be downloaded: {1}"
+#. placeholder {0}: missingFilenames.length
+#. placeholder {1}: missingFilenames.join(", ")
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:98
+msgid "Skipped {0} file(s) that couldn't be downloaded: {1}"
+msgstr "Skipped {0} file(s) that couldn't be downloaded: {1}"
 
 #: apps/web/src/components/features/drive/upload-progress-dialog.tsx:176
 msgid "Some uploaded files could not be deleted"

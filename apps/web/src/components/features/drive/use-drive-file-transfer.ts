@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { toast } from "@/components/ui/toast";
+import { isTrpcErrorCode } from "@/lib/trpc-user-facing-error";
 import { formatUploadDestination, useUploadFile } from "./use-upload-file";
 import { evaluateOsFileDrop, resolveDropTargetFolderId } from "@/lib/drive-drop";
 import { DRIVE_BULK_DOWNLOAD_MAX_FILES } from "@echo/modules/drive/domain";
@@ -79,19 +80,34 @@ export function useDriveFileTransfer({
     }
   };
 
-  const handleBulkDownload = () => {
+  const handleBulkDownload = async () => {
     if (downloadDisabledReason) return;
 
-    downloadOrganizationFilesZip({
-      organizationId,
-      ids: selectedFiles.map((file) => file.id),
-      filename: buildDriveZipFilename({
-        folderName: path.at(-1)?.name ?? null,
-        organizationName,
-        date: new Date(),
-      }),
-    });
-    clearSelection();
+    try {
+      const { missingFilenames } = await downloadOrganizationFilesZip({
+        organizationId,
+        ids: selectedFiles.map((file) => file.id),
+        filename: buildDriveZipFilename({
+          folderName: path.at(-1)?.name ?? null,
+          organizationName,
+          date: new Date(),
+        }),
+      });
+      if (missingFilenames.length > 0) {
+        toast.add({
+          title: t`Skipped ${missingFilenames.length} file(s) that couldn't be downloaded: ${missingFilenames.join(", ")}`,
+          type: "error",
+        });
+      }
+      clearSelection();
+    } catch (error) {
+      toast.add({
+        title: isTrpcErrorCode(error, "NOT_FOUND")
+          ? t`None of the selected files are available for download`
+          : t`Couldn't download the selected files`,
+        type: "error",
+      });
+    }
   };
 
   return {

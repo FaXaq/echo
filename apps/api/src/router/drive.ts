@@ -8,6 +8,7 @@ import {
   deleteFolder,
   getFileDownloadUrl,
   getFilesDownloadUrls,
+  resolveFilesZip,
   getFolder,
   listEventFiles,
   listFolderContents,
@@ -23,7 +24,7 @@ import {
   listRecentFiles,
   listRecentMedia,
 } from "@echo/modules/drive/app";
-import { MAX_THUMBNAIL_BYTES } from "@echo/modules/drive/domain";
+import { DRIVE_BULK_DOWNLOAD_MAX_FILES, MAX_THUMBNAIL_BYTES } from "@echo/modules/drive/domain";
 import {
   deleteFileByIdCommandFactory,
   deleteFolderCascadeCommandFactory,
@@ -298,6 +299,21 @@ export const makeDriveRouter = () =>
           { ids: input.ids, scope: ctx.organizationScope },
         ),
       ),
+
+    checkFilesZip: organizationProcedure
+      .input(z.object({ ids: z.array(z.string()).min(1).max(DRIVE_BULK_DOWNLOAD_MAX_FILES) }))
+      .mutation(async ({ ctx, input }) => {
+        const { missingFilenames } = await resolveFilesZip(
+          {
+            db: ctx.db,
+            s3Storage: ctx.s3Storage,
+            userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
+            findFilesByIdsQuery,
+          },
+          { ids: input.ids, scope: ctx.organizationScope },
+        );
+        return { missingFilenames };
+      }),
 
     moveFile: organizationProcedure
       .input(z.object({ id: z.string(), folderId: z.string().nullable() }))

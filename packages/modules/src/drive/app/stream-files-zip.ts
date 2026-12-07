@@ -24,17 +24,17 @@ export function uniqueZipEntryName(filename: string, usedNames: Set<string>) {
   return uniqueName;
 }
 
-// Files are fetched one at a time, as the zip consumer pulls them, so memory stays constant.
-export async function streamFilesZip(
-  deps: {
-    db: KyselyDB;
-    s3Storage: S3StoragePort;
-    userHasPermissionInOrganization: CheckOrganizationPermission;
-    findFilesByIdsQuery: FindFilesByIdsQueryPort;
-    fetch: typeof fetch;
-  },
-  input: { ids: string[]; scope: OrganizationScope },
-) {
+type ZipDeps = {
+  db: KyselyDB;
+  s3Storage: S3StoragePort;
+  userHasPermissionInOrganization: CheckOrganizationPermission;
+  findFilesByIdsQuery: FindFilesByIdsQueryPort;
+};
+
+type ZipInput = { ids: string[]; scope: OrganizationScope };
+
+// Run before any byte is sent: a missing object mid-stream would abort the whole download.
+export async function resolveFilesZip(deps: ZipDeps, input: ZipInput) {
   const { success } = await deps.userHasPermissionInOrganization({
     organizationId: input.scope.organizationId,
     permissions: { drive: ["read"] },
@@ -42,16 +42,33 @@ export async function streamFilesZip(
   if (!success) throw forbidden({ entity: "File", action: "download" });
 
   const files = await deps.findFilesByIdsQuery(deps.db, input.scope, { ids: input.ids });
+  const objects = await Promise.all(
+    files
+      .filter((file) => file.status === "uploaded")
+      .map(async (file) => ({ file, object: await deps.s3Storage.headObject(file.s3Key) })),
+  );
   const usedNames = new Set<string>();
-  const entries = files
-    .filter((file) => file.status === "uploaded")
-    .map((file) => ({
+  const entries = objects
+    .filter(({ object }) => object.exists)
+    .map(({ file, object }) => ({
       s3Key: file.s3Key,
       name: uniqueZipEntryName(file.filename, usedNames),
-      size: file.sizeBytes,
+      size: object.sizeBytes ?? file.sizeBytes,
       lastModified: file.updatedAt ?? undefined,
     }));
   if (entries.length === 0) throw notFound("File");
+
+  const included = new Set(entries.map((entry) => entry.s3Key));
+  const missingFilenames = files
+    .filter((file) => !included.has(file.s3Key))
+    .map((file) => file.filename);
+
+  return { entries, missingFilenames };
+}
+
+// Files are fetched one at a time, as the zip consumer pulls them, so memory stays constant.
+export async function streamFilesZip(deps: ZipDeps & { fetch: typeof fetch }, input: ZipInput) {
+  const { entries } = await resolveFilesZip(deps, input);
 
   async function* zipInputs() {
     for (const { s3Key, ...entry } of entries) {

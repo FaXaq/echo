@@ -395,13 +395,19 @@ export async function downloadOrganizationFile(input: { id: string; organization
   downloadFile(downloadUrl);
 }
 
-export function downloadOrganizationFilesZip(input: {
+// Checked first so a failure shows in the app instead of navigating to the API's error response.
+export async function downloadOrganizationFilesZip(input: {
   ids: string[];
   organizationId: string;
   filename: string;
 }) {
+  const { missingFilenames } = await apiClient.drive.checkFilesZip.mutate({
+    ids: input.ids,
+    organizationId: input.organizationId,
+  });
   const params = new URLSearchParams({ ...input, ids: input.ids.join(",") });
   downloadFile(`${apiUrl}/api/drive/zip?${params}`);
+  return { missingFilenames };
 }
 
 export function getFilesDownloadUrls(input: { ids: string[]; organizationId: string }) {
