@@ -5,6 +5,7 @@ import { GripVertical, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import type {
   OutreachCard as OutreachCardData,
@@ -63,7 +64,7 @@ export function OutreachColumnView({
     <div
       ref={ref}
       className={cn(
-        "flex w-72 shrink-0 flex-col gap-2 rounded-xl bg-muted/50 p-2 transition-opacity",
+        "flex max-h-full w-72 shrink-0 flex-col gap-2 rounded-xl bg-muted/50 p-2 transition-opacity",
         isDragging && "opacity-40",
       )}
     >
@@ -114,22 +115,24 @@ export function OutreachColumnView({
         </Button>
       </div>
 
-      <div className="flex min-h-2 flex-col gap-2">
-        {cardIds.map((cardId, cardIndex) => {
-          const card = cardsById.get(cardId);
-          if (!card) return null;
-          return (
-            <OutreachCardPreview
-              key={cardId}
-              card={card}
-              columnId={column.id}
-              index={cardIndex}
-              onClick={() => onCardClick(card)}
-              onEdit={() => onCardEdit(card)}
-            />
-          );
-        })}
-      </div>
+      <ScrollArea className="-mx-2 min-h-0">
+        <div className="flex min-h-2 flex-col gap-2 px-2 py-px">
+          {cardIds.map((cardId, cardIndex) => {
+            const card = cardsById.get(cardId);
+            if (!card) return null;
+            return (
+              <OutreachCardPreview
+                key={cardId}
+                card={card}
+                columnId={column.id}
+                index={cardIndex}
+                onClick={() => onCardClick(card)}
+                onEdit={() => onCardEdit(card)}
+              />
+            );
+          })}
+        </div>
+      </ScrollArea>
 
       <Button type="button" variant="ghost" size="sm" className="justify-start" onClick={onAddCard}>
         <Plus />

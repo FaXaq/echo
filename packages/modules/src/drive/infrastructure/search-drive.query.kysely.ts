@@ -45,7 +45,7 @@ export const searchDriveQueryFactory: SearchDriveQueryPortFactory =
     )
     SELECT file.*, "user".name AS uploaded_by_name, COALESCE(folder_path.path, ARRAY[]::text[]) AS path
     FROM file
-    INNER JOIN "user" ON "user".id = file.uploaded_by
+    LEFT JOIN "user" ON "user".id = file.uploaded_by
     LEFT JOIN folder_path ON folder_path.id = file.folder_id
     WHERE file.organization_id = ${scope.organizationId}
       AND file.status = 'uploaded'

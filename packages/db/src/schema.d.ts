@@ -47,7 +47,7 @@ export interface CalendarEvent {
   all_day: Generated<boolean | null>;
   color: Generated<string>;
   created_at: Generated<Timestamp>;
-  created_by: string;
+  created_by: string | null;
   description: string | null;
   end_date: Timestamp;
   id: string;
@@ -117,7 +117,7 @@ export interface File {
   size_bytes: Int8;
   status: Generated<string>;
   updated_at: Generated<Timestamp | null>;
-  uploaded_by: string;
+  uploaded_by: string | null;
   width: number | null;
 }
 
@@ -175,7 +175,7 @@ export interface OutreachCard {
   assignee_id: string | null;
   column_id: string;
   created_at: Generated<Timestamp>;
-  created_by: string;
+  created_by: string | null;
   description: string | null;
   id: string;
   organization_id: string;
@@ -206,7 +206,7 @@ export interface OutreachColumn {
 
 export interface Playlist {
   created_at: Generated<Timestamp>;
-  created_by: string;
+  created_by: string | null;
   description: string | null;
   id: string;
   interval_seconds: number | null;
@@ -265,7 +265,7 @@ export interface Song {
   artist: string | null;
   bpm: number | null;
   created_at: Generated<Timestamp>;
-  created_by: string;
+  created_by: string | null;
   id: string;
   key: string | null;
   lyrics: string | null;
@@ -279,7 +279,7 @@ export interface Song {
 export interface SongFile {
   file_id: string;
   linked_at: Generated<Timestamp>;
-  linked_by: string;
+  linked_by: string | null;
   role: string | null;
   song_id: string;
   version: number | null;

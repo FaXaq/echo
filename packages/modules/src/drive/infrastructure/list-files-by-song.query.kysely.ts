@@ -6,7 +6,7 @@ export const listFilesBySongQueryFactory: ListFilesBySongQueryPortFactory =
     const rows = await db
       .selectFrom("song_file")
       .innerJoin("file", "file.id", "song_file.file_id")
-      .innerJoin("user", "file.uploaded_by", "user.id")
+      .leftJoin("user", "file.uploaded_by", "user.id")
       .selectAll("file")
       .select([
         "user.name as uploaded_by_name",

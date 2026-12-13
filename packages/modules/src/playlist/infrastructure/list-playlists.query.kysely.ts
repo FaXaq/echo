@@ -4,7 +4,7 @@ import { toPlaylist } from "./map-playlist.js";
 export const listPlaylistsQueryFactory: ListPlaylistsQueryPortFactory = () => async (db, scope) => {
   const rows = await db
     .selectFrom("playlist")
-    .innerJoin("user", "user.id", "playlist.created_by")
+    .leftJoin("user", "user.id", "playlist.created_by")
     .innerJoin("organization", "playlist.organization_id", "organization.id")
     .selectAll("playlist")
     .select("user.name as created_by_name")

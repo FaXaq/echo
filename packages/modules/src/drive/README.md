@@ -95,6 +95,8 @@ flowchart TD
 
 ## Delete
 
+Deleting a user keeps everything they added to shared organizations: the author columns become null and the UI shows "Deleted user". Their personal organization and its files are deleted (`purgeAbandonedPersonalOrganizations`).
+
 ```mermaid
 flowchart LR
     A["deleteFile / deleteFolder / deleteOrganizationFiles<br/>deleteEvent / deleteSong"] --> B["fileObjectKeys(file)"]
