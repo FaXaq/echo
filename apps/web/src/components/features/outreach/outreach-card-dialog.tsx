@@ -113,6 +113,10 @@ export function OutreachCardDialog({
   const { data: members } = useQuery(
     listMembersQueryOptions({ organizationId, isPersonal: false, limit: 100, offset: 0 }),
   );
+  const assigneeNameOf = (userId: string) =>
+    members?.members.find((member) => member.userId === userId)?.user.name ??
+    (isEdit && content.card.assigneeId === userId ? content.card.assigneeName : null);
+
   const { data: existingContacts } = useQuery({
     ...listOutreachCardContactsQueryOptions({
       organizationId,
@@ -261,12 +265,7 @@ export function OutreachCardDialog({
                     >
                       <SelectTrigger id="card-assignee" className="w-full">
                         <SelectValue>
-                          {() =>
-                            field.value
-                              ? (members?.members.find((member) => member.userId === field.value)
-                                  ?.user.name ?? field.value)
-                              : t`Unassigned`
-                          }
+                          {() => (field.value ? assigneeNameOf(field.value) : t`Unassigned`)}
                         </SelectValue>
                       </SelectTrigger>
                       <SelectContent>
