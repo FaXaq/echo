@@ -241,11 +241,11 @@ msgstr "Add a description…"
 msgid "Add a new member to your project"
 msgstr "Add a new member to your project"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:136
+#: apps/web/src/components/features/outreach/outreach-column.tsx:139
 msgid "Add card"
 msgstr "Add card"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:205
+#: apps/web/src/components/features/outreach/outreach-board.tsx:207
 msgid "Add column"
 msgstr "Add column"
 
@@ -591,7 +591,7 @@ msgstr "Color"
 msgid "Column"
 msgstr "Column"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:195
+#: apps/web/src/components/features/outreach/outreach-board.tsx:197
 msgid "Column name"
 msgstr "Column name"
 
@@ -629,7 +629,7 @@ msgstr "Couldn't assign the file"
 #~ msgid "Couldn't build the download"
 #~ msgstr "Couldn't build the download"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:86
+#: apps/web/src/components/features/outreach/outreach-board.tsx:87
 msgid "Couldn't create column"
 msgstr "Couldn't create column"
 
@@ -638,7 +638,7 @@ msgstr "Couldn't create column"
 msgid "Couldn't delete card"
 msgstr "Couldn't delete card"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:170
+#: apps/web/src/components/features/outreach/outreach-board.tsx:172
 msgid "Couldn't delete column"
 msgstr "Couldn't delete column"
 
@@ -728,7 +728,7 @@ msgstr "Couldn't load this file"
 msgid "Couldn't load this section"
 msgstr "Couldn't load this section"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:101
+#: apps/web/src/components/features/outreach/outreach-board.tsx:102
 msgid "Couldn't move card"
 msgstr "Couldn't move card"
 
@@ -740,7 +740,7 @@ msgstr "Couldn't move song"
 msgid "Couldn't read more details from this file."
 msgstr "Couldn't read more details from this file."
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:162
+#: apps/web/src/components/features/outreach/outreach-board.tsx:164
 msgid "Couldn't rename column"
 msgstr "Couldn't rename column"
 
@@ -752,7 +752,7 @@ msgstr "Couldn't rename file"
 msgid "Couldn't rename folder"
 msgstr "Couldn't rename folder"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:113
+#: apps/web/src/components/features/outreach/outreach-board.tsx:114
 msgid "Couldn't reorder column"
 msgstr "Couldn't reorder column"
 
@@ -892,7 +892,7 @@ msgstr "Define as"
 #: apps/web/src/components/features/organization/suspended-organization-settings.tsx:208
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:310
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:322
-#: apps/web/src/components/features/outreach/outreach-column.tsx:144
+#: apps/web/src/components/features/outreach/outreach-column.tsx:147
 #: apps/web/src/components/features/song/suspended-song-attachments.tsx:263
 #: apps/web/src/components/ui/attachment-list.tsx:372
 #: apps/web/src/components/ui/attachment-list.tsx:584
@@ -918,11 +918,11 @@ msgstr "Delete"
 msgid "Delete card?"
 msgstr "Delete card?"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:110
+#: apps/web/src/components/features/outreach/outreach-column.tsx:111
 msgid "Delete column"
 msgstr "Delete column"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:142
+#: apps/web/src/components/features/outreach/outreach-column.tsx:145
 msgid "Delete column?"
 msgstr "Delete column?"
 
@@ -1678,7 +1678,7 @@ msgstr "Misc ({0})"
 msgid "Month"
 msgstr "Month"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:110
+#: apps/web/src/components/features/outreach/outreach-column.tsx:111
 msgid "Move or delete this column's cards first"
 msgstr "Move or delete this column's cards first"
 
@@ -1997,7 +1997,7 @@ msgstr "Organizer"
 msgid "Original"
 msgstr "Original"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:120
+#: apps/web/src/components/features/outreach/outreach-board.tsx:121
 #: apps/web/src/hooks/use-navigation.ts:97
 #: apps/web/src/lib/dynamic-messages.ts:57
 msgid "Outreach"
@@ -2249,7 +2249,7 @@ msgstr "Rename file"
 msgid "Rename folder"
 msgstr "Rename folder"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:75
+#: apps/web/src/components/features/outreach/outreach-column.tsx:76
 msgid "Reorder column"
 msgstr "Reorder column"
 
@@ -2643,7 +2643,7 @@ msgid "This song doesn't exist or has been deleted."
 msgstr "This song doesn't exist or has been deleted."
 
 #. placeholder {0}: column.name
-#: apps/web/src/components/features/outreach/outreach-column.tsx:143
+#: apps/web/src/components/features/outreach/outreach-column.tsx:146
 msgid "This will permanently delete \"{0}\". This action cannot be undone."
 msgstr "This will permanently delete \"{0}\". This action cannot be undone."
 

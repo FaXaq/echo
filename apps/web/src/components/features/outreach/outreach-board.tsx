@@ -6,6 +6,7 @@ import { useLingui } from "@lingui/react/macro";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "@/components/ui/toast";
 import {
   listOutreachCardsQueryOptions,
@@ -144,69 +145,73 @@ export function OutreachBoard({
           else if (source.type === "column") persistColumnMove(String(source.id));
         }}
       >
-        <div className="flex flex-1 items-start gap-3 overflow-x-auto pb-2 min-h-0">
-          {columnOrder.map((columnId, index) => {
-            const column = columns.find((c) => c.id === columnId);
-            if (!column) return null;
-            return (
-              <OutreachColumnView
-                key={column.id}
-                column={column}
-                index={index}
-                cardIds={cardOrder[column.id] ?? []}
-                cardsById={cardsById}
-                onRename={(name) =>
-                  renameColumnMutation.mutate(
-                    { organizationId, id: column.id, name },
-                    {
-                      onError: () => toast.add({ title: t`Couldn't rename column`, type: "error" }),
-                    },
-                  )
-                }
-                onDelete={() =>
-                  deleteColumnMutation.mutate(
-                    { organizationId, id: column.id },
-                    {
-                      onError: () => toast.add({ title: t`Couldn't delete column`, type: "error" }),
-                    },
-                  )
-                }
-                onAddCard={() => setDialogState({ mode: "create", columnId: column.id })}
-                onCardClick={onCardClick}
-                onCardEdit={(card) => setDialogState({ mode: "edit", card })}
-              />
-            );
-          })}
-
-          <div className="w-72 shrink-0">
-            {isAddingColumn ? (
-              <Input
-                autoFocus
-                value={newColumnName}
-                onChange={(e) => setNewColumnName(e.target.value)}
-                onBlur={submitNewColumn}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") submitNewColumn();
-                  if (e.key === "Escape") {
-                    setIsAddingColumn(false);
-                    setNewColumnName("");
+        <ScrollArea orientation="horizontal" className="min-h-0 flex-1">
+          <div className="flex h-full items-start gap-3 pb-3">
+            {columnOrder.map((columnId, index) => {
+              const column = columns.find((c) => c.id === columnId);
+              if (!column) return null;
+              return (
+                <OutreachColumnView
+                  key={column.id}
+                  column={column}
+                  index={index}
+                  cardIds={cardOrder[column.id] ?? []}
+                  cardsById={cardsById}
+                  onRename={(name) =>
+                    renameColumnMutation.mutate(
+                      { organizationId, id: column.id, name },
+                      {
+                        onError: () =>
+                          toast.add({ title: t`Couldn't rename column`, type: "error" }),
+                      },
+                    )
                   }
-                }}
-                placeholder={t`Column name`}
-              />
-            ) : (
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full justify-start"
-                onClick={() => setIsAddingColumn(true)}
-              >
-                <Plus />
-                {t`Add column`}
-              </Button>
-            )}
+                  onDelete={() =>
+                    deleteColumnMutation.mutate(
+                      { organizationId, id: column.id },
+                      {
+                        onError: () =>
+                          toast.add({ title: t`Couldn't delete column`, type: "error" }),
+                      },
+                    )
+                  }
+                  onAddCard={() => setDialogState({ mode: "create", columnId: column.id })}
+                  onCardClick={onCardClick}
+                  onCardEdit={(card) => setDialogState({ mode: "edit", card })}
+                />
+              );
+            })}
+
+            <div className="w-72 shrink-0">
+              {isAddingColumn ? (
+                <Input
+                  autoFocus
+                  value={newColumnName}
+                  onChange={(e) => setNewColumnName(e.target.value)}
+                  onBlur={submitNewColumn}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") submitNewColumn();
+                    if (e.key === "Escape") {
+                      setIsAddingColumn(false);
+                      setNewColumnName("");
+                    }
+                  }}
+                  placeholder={t`Column name`}
+                />
+              ) : (
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full justify-start"
+                  onClick={() => setIsAddingColumn(true)}
+                >
+                  <Plus />
+                  {t`Add column`}
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
+        </ScrollArea>
       </DragDropProvider>
 
       <OutreachCardDialog

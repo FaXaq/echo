@@ -53,7 +53,7 @@ function RouteComponent() {
               </div>
             </header>
             <ScrollArea className="min-h-0 flex-1">
-              <div className="relative typeset typeset-notes">
+              <div className="relative min-h-full typeset typeset-notes">
                 <Outlet />
               </div>
             </ScrollArea>
