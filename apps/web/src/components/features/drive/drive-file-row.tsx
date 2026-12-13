@@ -137,7 +137,7 @@ export function FileRow({
                 {getInitials(file.uploadedByName)}
               </AvatarFallback>
             </Avatar>
-            <span className="text-sm">{file.uploadedByName}</span>
+            <span className="text-sm">{file.uploadedByName ?? t`Deleted user`}</span>
           </div>
         </TableCell>
         <TableCell className="text-muted-foreground">{formatDate(file.updatedAt)}</TableCell>

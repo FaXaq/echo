@@ -5,7 +5,7 @@ export const listFilesByEventQueryFactory: ListFilesByEventQueryPortFactory =
   () => async (db, scope, input) => {
     const rows = await db
       .selectFrom("file")
-      .innerJoin("user", "file.uploaded_by", "user.id")
+      .leftJoin("user", "file.uploaded_by", "user.id")
       .selectAll("file")
       .select("user.name as uploaded_by_name")
       .where("event_id", "=", input.eventId)

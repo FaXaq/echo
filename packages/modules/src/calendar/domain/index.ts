@@ -36,8 +36,8 @@ export type CalendarEvent = {
     slug: string;
   };
   createdAt: Date;
-  createdBy: string;
-  createdByName: string;
+  createdBy: string | null;
+  createdByName: string | null;
   updatedBy: string | null;
   place: EventPlace | null;
 };

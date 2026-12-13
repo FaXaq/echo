@@ -74,19 +74,21 @@ export function EventDetail({
       ? `${dayjs(event.startDate).format("LT")} – ${dayjs(event.endDate).format("LT")}`
       : `${dayjs(event.startDate).format("LL, LT")} – ${dayjs(event.endDate).format("LL, LT")}`;
 
+  const organizerName = event.createdByName ?? t`Deleted user`;
+
   const sidebarItems: SidebarItem[] = [
     {
       label: t`Organizer`,
       value: (
         <div className="flex min-w-0 items-center gap-1.5">
-          <Blobatar name={event.createdByName} blobatar={{ animate: "always" }} />
-          <span className="truncate text-[13px] font-medium">{event.createdByName}</span>
+          <Blobatar name={organizerName} blobatar={{ animate: "always" }} />
+          <span className="truncate text-[13px] font-medium">{organizerName}</span>
         </div>
       ),
       badge: (
         <>
           <User data-icon="inline-start" />
-          {event.createdByName}
+          {organizerName}
         </>
       ),
     },

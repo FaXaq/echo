@@ -5,7 +5,7 @@ export const findOrphanedFilesForSongQueryFactory: FindOrphanedFilesForSongQuery
   () => async (db, scope, input) => {
     const rows = await db
       .selectFrom("file")
-      .innerJoin("user", "file.uploaded_by", "user.id")
+      .leftJoin("user", "file.uploaded_by", "user.id")
       .innerJoin("song_file", "song_file.file_id", "file.id")
       .selectAll("file")
       .select("user.name as uploaded_by_name")

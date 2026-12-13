@@ -26,7 +26,7 @@ export const listFolderContentsQueryFactory: ListFolderContentsQueryPortFactory 
 
     let fileQuery = db
       .selectFrom("file")
-      .innerJoin("user", "file.uploaded_by", "user.id")
+      .leftJoin("user", "file.uploaded_by", "user.id")
       .leftJoin("calendar_event", "file.event_id", "calendar_event.id")
       .selectAll("file")
       .select(["user.name as uploaded_by_name", "calendar_event.title as event_title"])
