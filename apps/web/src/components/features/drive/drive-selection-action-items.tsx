@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { CalendarPlus, Download, Trash } from "lucide-react";
+import { Copy, Download, FolderMinus, FolderPlus, Trash } from "lucide-react";
 import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -8,9 +8,12 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 export type SelectionActions = {
   downloadDisabledReason: string | null;
   onDownload: () => void;
-  assignDisabledReason: string | null;
-  onAssignToEvent: () => void;
-  deleteDisabledReason: string | null;
+  /** Set when the selection holds folders, which the actions below don't take. */
+  filesOnlyReason: string | null;
+  onCopy: () => void;
+  onAddToFolder: () => void;
+  /** Absent at the root of the Drive. */
+  onRemoveFromFolder?: () => void;
   onDelete: () => void;
   onClear: () => void;
 };
@@ -57,15 +60,32 @@ export function SelectionActionItems({
         </>,
       )}
       {action(
-        actions.assignDisabledReason,
-        actions.onAssignToEvent,
+        actions.filesOnlyReason,
+        actions.onCopy,
         <>
-          <CalendarPlus />
-          {t`Assign to event`}
+          <Copy />
+          {t`Copy`}
         </>,
       )}
       {action(
-        actions.deleteDisabledReason,
+        actions.filesOnlyReason,
+        actions.onAddToFolder,
+        <>
+          <FolderPlus />
+          {t`Add to a folder`}
+        </>,
+      )}
+      {actions.onRemoveFromFolder &&
+        action(
+          actions.filesOnlyReason,
+          actions.onRemoveFromFolder,
+          <>
+            <FolderMinus />
+            {t`Remove from folder`}
+          </>,
+        )}
+      {action(
+        actions.filesOnlyReason,
         actions.onDelete,
         <>
           <Trash />

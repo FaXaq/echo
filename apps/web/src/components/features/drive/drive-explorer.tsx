@@ -1,11 +1,12 @@
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useTable } from "@tanstack/react-table";
 import { Plural, useLingui } from "@lingui/react/macro";
 import { DragDropProvider } from "@dnd-kit/react";
-import { FolderPlus, Upload } from "lucide-react";
+import { ClipboardPaste, FolderPlus, Upload } from "lucide-react";
+import { tinykeys } from "tinykeys";
 import {
   AttachmentCarouselDialog,
   type CarouselAttachment,
@@ -25,10 +26,10 @@ import {
 } from "@/components/ui/table";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+import { folderDisplayName } from "@/lib/drive-folder-name";
 import {
   getFolderContentsQueryOptions,
   useCreateFolderMutation,
-  useDeleteFileMutation,
   useDeleteFolderMutation,
   useRenameFileMutation,
   useRenameFolderMutation,
@@ -47,7 +48,12 @@ import { DriveBreadcrumbs } from "./drive-breadcrumbs";
 import { DriveExplorerDialogs } from "./drive-explorer-dialogs";
 import { FileRow } from "./drive-file-row";
 import { FileDetailsDialog } from "./file-details-dialog";
-import { LinkFileToEventDialog } from "./link-file-to-event-dialog";
+import { AddToFolderDialog } from "./add-to-folder-dialog";
+import { DeleteFilesDialog } from "./delete-files-dialog";
+import { DeleteFolderDialog } from "./delete-folder-dialog";
+import { useDriveClipboard } from "./drive-clipboard";
+import { useAddFilesToFolder } from "./use-add-files-to-folder";
+import { useRemoveFilesFromFolder } from "./use-remove-files-from-folder";
 import { FolderRow } from "./drive-folder-row";
 import {
   type DriveItemKind,
@@ -86,17 +92,17 @@ function DriveExplorerContent({
     getFolderContentsQueryOptions({ folderId, organizationId, sort, order }),
   );
   const { data: organizations } = useSuspenseQuery(selfListOrganizations());
-  const path = useFolderPath({ folderId, organizationId });
+  const withDisplayName = (folder: Folder) => ({ ...folder, name: folderDisplayName(t, folder) });
+  const path = useFolderPath({ folderId, organizationId }).map(withDisplayName);
   const organizationName = organizations.find((org) => org.id === organizationId)?.name ?? "";
 
   const [creatingFolder, setCreatingFolder] = useState(false);
   const [renamingFolder, setRenamingFolder] = useState<Folder | null>(null);
   const [deletingFolder, setDeletingFolder] = useState<Folder | null>(null);
   const [renamingFile, setRenamingFile] = useState<OrganizationFile | null>(null);
-  const [deletingFile, setDeletingFile] = useState<OrganizationFile | null>(null);
-  const [assigningFiles, setAssigningFiles] = useState<OrganizationFile[]>([]);
+  const [deletingFiles, setDeletingFiles] = useState<OrganizationFile[]>([]);
+  const [addingFiles, setAddingFiles] = useState<OrganizationFile[]>([]);
   const [detailsFile, setDetailsFile] = useState<OrganizationFile | null>(null);
-  const [confirmingBulkDelete, setConfirmingBulkDelete] = useState(false);
   const [carouselFiles, setCarouselFiles] = useState<CarouselAttachment[]>([]);
   const [carouselIndex, setCarouselIndex] = useState<number | null>(null);
   const [documentPreview, setDocumentPreview] = useState<{
@@ -114,9 +120,14 @@ function DriveExplorerContent({
   const renameFolderMutation = useRenameFolderMutation();
   const deleteFolderMutation = useDeleteFolderMutation();
   const renameFileMutation = useRenameFileMutation();
-  const deleteFileMutation = useDeleteFileMutation();
+  const addFilesToFolder = useAddFilesToFolder({ organizationId });
+  const removeFilesFromFolder = useRemoveFilesFromFolder({ organizationId });
+  const clipboard = useDriveClipboard();
+  const copiedFileIds = clipboard.organizationId === organizationId ? clipboard.fileIds : [];
 
-  const visibleFolders = data.folders.filter((folder) => !pendingDeleteIds.has(folder.id));
+  const visibleFolders = data.folders
+    .filter((folder) => !pendingDeleteIds.has(folder.id))
+    .map(withDisplayName);
   const visibleFiles = data.files.filter((file) => !pendingDeleteIds.has(file.id));
   const isEmpty = visibleFolders.length === 0 && visibleFiles.length === 0;
 
@@ -222,38 +233,52 @@ function DriveExplorerContent({
     clearSelection,
   });
 
-  const deleteDisabledReason =
-    selectedFolderCount > 0 ? t`Only a selection of files can be deleted together` : null;
-  const assignDisabledReason =
-    selectedFolderCount > 0 ? t`Only files can be assigned to an event` : null;
+  const currentFolder = path.at(-1);
+  const copyFiles = (files: OrganizationFile[]) => {
+    clipboard.copy(
+      organizationId,
+      files.map((file) => file.id),
+    );
+    toast.add({
+      title: <Plural value={files.length} one="File copied" other="# files copied" />,
+      description: t`Open a folder to paste.`,
+      type: "success",
+    });
+  };
+  const pasteInto = (folder: Folder) => void addFilesToFolder(copiedFileIds, folder);
+
+  useEffect(() => {
+    return tinykeys(window, {
+      "$mod+c": (event) => {
+        if (window.getSelection()?.toString() || selectedFiles.length === 0) return;
+        event.preventDefault();
+        copyFiles(selectedFiles);
+      },
+      "$mod+v": (event) => {
+        if (!currentFolder || copiedFileIds.length === 0) return;
+        event.preventDefault();
+        pasteInto(currentFolder);
+      },
+    });
+  });
 
   const selectionActions: SelectionActions = {
     downloadDisabledReason,
     onDownload: handleBulkDownload,
-    assignDisabledReason,
-    onAssignToEvent: () => setAssigningFiles(selectedFiles),
-    deleteDisabledReason,
-    onDelete: () => setConfirmingBulkDelete(true),
+    filesOnlyReason: selectedFolderCount > 0 ? t`Select only files to do this` : null,
+    onCopy: () => copyFiles(selectedFiles),
+    onAddToFolder: () => setAddingFiles(selectedFiles),
+    onRemoveFromFolder: currentFolder
+      ? () => {
+          void removeFilesFromFolder(
+            selectedFiles.map((file) => file.id),
+            currentFolder.id,
+          );
+          clearSelection();
+        }
+      : undefined,
+    onDelete: () => setDeletingFiles(selectedFiles),
     onClear: clearSelection,
-  };
-
-  const handleBulkDeleteFiles = async () => {
-    const results = await Promise.allSettled(
-      selectedFiles.map((file) => deleteFileMutation.mutateAsync({ id: file.id, organizationId })),
-    );
-    const failedNames = results.flatMap((result, index) =>
-      result.status === "rejected" ? [selectedFiles[index].filename] : [],
-    );
-
-    clearSelection();
-    if (failedNames.length === 0) {
-      toast.add({ title: t`${selectedFiles.length} files deleted`, type: "success" });
-    } else {
-      toast.add({
-        title: t`${selectedFiles.length - failedNames.length} of ${selectedFiles.length} deleted — failed: ${failedNames.join(", ")}`,
-        type: "error",
-      });
-    }
   };
 
   const navigateToFolder = (id: string | null) => {
@@ -275,7 +300,7 @@ function DriveExplorerContent({
           <div className="flex items-center justify-between gap-2 w-full">
             <DriveSearchCombobox
               organizationId={organizationId}
-              onSelectFolder={(id) => navigateToFolder(id)}
+              onSelectFolder={(folder) => navigateToFolder(folder.id)}
               onSelectFile={(file) => navigateToFolder(file.folderId)}
             />
             <div className="flex gap-2 items-center">
@@ -304,6 +329,17 @@ function DriveExplorerContent({
                   event.target.value = "";
                 }}
               />
+              {currentFolder && copiedFileIds.length > 0 && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => pasteInto(currentFolder)}
+                >
+                  <ClipboardPaste />
+                  <Plural value={copiedFileIds.length} one="Paste # file" other="Paste # files" />
+                </Button>
+              )}
               {selectedKeys.size > 0 && <SelectionActionsMenu actions={selectionActions} />}
             </div>
           </div>
@@ -388,6 +424,7 @@ function DriveExplorerContent({
                   onRename={() => setRenamingFolder(original.data)}
                   onDelete={() => setDeletingFolder(original.data)}
                   onDownload={() => handleDownloadFolder(original.data)}
+                  onPaste={copiedFileIds.length > 0 ? () => pasteInto(original.data) : undefined}
                   selectionActions={selectionActions}
                   onOsFilesDropped={(dataTransfer) => handleOsDrop(dataTransfer, original.data)}
                 />
@@ -395,7 +432,6 @@ function DriveExplorerContent({
                 <FileRow
                   key={row.id}
                   file={original.data}
-                  projectSlug={projectSlug}
                   selected={row.getIsSelected()}
                   selectionCount={selectedKeys.size}
                   onToggleSelect={(event) =>
@@ -407,9 +443,15 @@ function DriveExplorerContent({
                     }
                   }}
                   onRename={() => setRenamingFile(original.data)}
-                  onAssignToEvent={() => setAssigningFiles([original.data])}
+                  onCopy={() => copyFiles([original.data])}
+                  onAddToFolder={() => setAddingFiles([original.data])}
+                  onRemoveFromFolder={
+                    currentFolder
+                      ? () => void removeFilesFromFolder([original.data.id], currentFolder.id)
+                      : undefined
+                  }
                   onShowDetails={() => setDetailsFile(original.data)}
-                  onDelete={() => setDeletingFile(original.data)}
+                  onDelete={() => setDeletingFiles([original.data])}
                   onDownload={() => handleDownloadFile(original.data)}
                   onPlay={async () => {
                     const { downloadUrl } = await getFileDownloadUrl({
@@ -420,7 +462,7 @@ function DriveExplorerContent({
                       id: original.data.id,
                       filename: original.data.filename,
                       downloadUrl,
-                      contextLabel: original.data.eventTitle ?? undefined,
+                      contextLabel: currentFolder?.name,
                     });
                   }}
                   onOpen={() =>
@@ -434,7 +476,7 @@ function DriveExplorerContent({
             })}
             {isEmpty && (
               <TableRow>
-                <TableCell colSpan={7} className="text-center text-muted-foreground">
+                <TableCell colSpan={6} className="text-center text-muted-foreground">
                   {folderId === null ? t`No files yet` : t`This folder is empty`}
                 </TableCell>
               </TableRow>
@@ -475,11 +517,28 @@ function DriveExplorerContent({
               { onError: () => toast.add({ title: t`Couldn't rename folder`, type: "error" }) },
             );
         }}
-        deletingFolder={deletingFolder}
-        onDeletingFolderChange={(open) => !open && setDeletingFolder(null)}
-        onConfirmDeleteFolder={() => {
-          if (!deletingFolder) return;
-          const { id } = deletingFolder;
+        renamingFile={renamingFile}
+        onRenamingFileChange={(open) => !open && setRenamingFile(null)}
+        onRenameFile={(filename) => {
+          if (renamingFile)
+            renameFileMutation.mutate(
+              { id: renamingFile.id, organizationId, filename },
+              { onError: () => toast.add({ title: t`Couldn't rename file`, type: "error" }) },
+            );
+        }}
+      />
+
+      <FileDetailsDialog
+        file={detailsFile}
+        organizationId={organizationId}
+        onOpenChange={(open) => !open && setDetailsFile(null)}
+      />
+
+      <DeleteFolderDialog
+        folder={deletingFolder}
+        organizationId={organizationId}
+        onOpenChange={(open) => !open && setDeletingFolder(null)}
+        onConfirm={({ id }) =>
           scheduleDelete(id, t`Folder deleted`, () =>
             deleteFolderMutation.mutate(
               { id, organizationId },
@@ -490,44 +549,22 @@ function DriveExplorerContent({
                 },
               },
             ),
-          );
-        }}
-        renamingFile={renamingFile}
-        onRenamingFileChange={(open) => !open && setRenamingFile(null)}
-        onRenameFile={(filename) => {
-          if (renamingFile)
-            renameFileMutation.mutate(
-              { id: renamingFile.id, organizationId, filename },
-              { onError: () => toast.add({ title: t`Couldn't rename file`, type: "error" }) },
-            );
-        }}
-        deletingFile={deletingFile}
-        onDeletingFileChange={(open) => !open && setDeletingFile(null)}
-        onConfirmDeleteFile={async () => {
-          if (!deletingFile) return;
-          try {
-            await deleteFileMutation.mutateAsync({ id: deletingFile.id, organizationId });
-            toast.add({ title: t`File deleted`, type: "success" });
-          } catch {
-            toast.add({ title: t`Couldn't delete file`, type: "error" });
-          }
-        }}
-        bulkDeleteCount={confirmingBulkDelete ? selectedFiles.length : 0}
-        onBulkDeleteCountChange={(open) => !open && setConfirmingBulkDelete(false)}
-        onConfirmBulkDeleteFiles={handleBulkDeleteFiles}
+          )
+        }
       />
 
-      <FileDetailsDialog
-        file={detailsFile}
+      <DeleteFilesDialog
+        files={deletingFiles}
         organizationId={organizationId}
-        onOpenChange={(open) => !open && setDetailsFile(null)}
+        onOpenChange={(open) => !open && setDeletingFiles([])}
+        onDeleted={clearSelection}
       />
 
-      <LinkFileToEventDialog
-        files={assigningFiles}
+      <AddToFolderDialog
+        files={addingFiles}
         organizationId={organizationId}
-        onOpenChange={(open) => !open && setAssigningFiles([])}
-        onLinked={() => assigningFiles.length > 1 && clearSelection()}
+        onOpenChange={(open) => !open && setAddingFiles([])}
+        onAdded={clearSelection}
       />
 
       <AttachmentCarouselDialog

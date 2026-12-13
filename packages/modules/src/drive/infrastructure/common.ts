@@ -2,31 +2,6 @@ import type { DB, KyselyDB } from "@echo/db";
 import { sql, type ExpressionBuilder } from "kysely";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 
-export function songAndFileBelongToOrganization<TB extends keyof DB>(
-  eb: ExpressionBuilder<DB, TB>,
-  db: KyselyDB,
-  scope: OrganizationScope,
-  songId: string,
-  fileId: string,
-) {
-  return eb.and([
-    eb.exists(
-      db
-        .selectFrom("song")
-        .select("song.id")
-        .where("song.id", "=", songId)
-        .where("song.organization_id", "=", scope.organizationId),
-    ),
-    eb.exists(
-      db
-        .selectFrom("file")
-        .select("file.id")
-        .where("file.id", "=", fileId)
-        .where("file.organization_id", "=", scope.organizationId),
-    ),
-  ]);
-}
-
 export const makeSelectFileByIdQuery = (db: KyselyDB) => (scope: OrganizationScope, id: string) => {
   return db
     .selectFrom("file")
@@ -76,22 +51,64 @@ export const makeSelectFolderByParentAndNameQuery =
     return query.executeTakeFirst();
   };
 
-type FolderIdRow = { id: string };
-
 export const selectFolderAndDescendantIds = async (
   db: KyselyDB,
   scope: OrganizationScope,
-  rootId: string,
+  rootIds: string[],
 ): Promise<string[]> => {
-  const result = await sql<FolderIdRow>`
-    WITH RECURSIVE descendants AS (
-      SELECT id FROM folder WHERE id = ${rootId} AND organization_id = ${scope.organizationId}
-      UNION ALL
-      SELECT f.id FROM folder f
-      INNER JOIN descendants d ON f.parent_folder_id = d.id
-    )
-    SELECT id FROM descendants
-  `.execute(db);
+  if (rootIds.length === 0) return [];
 
-  return result.rows.map((row) => row.id);
+  const rows = await db
+    .withRecursive("descendants(id)", (qb) =>
+      qb
+        .selectFrom("folder")
+        .select("folder.id")
+        .where("folder.id", "in", rootIds)
+        .where("folder.organization_id", "=", scope.organizationId)
+        .union((eb) =>
+          eb
+            .selectFrom("folder as f")
+            .innerJoin("descendants as d", "f.parent_folder_id", "d.id")
+            .select("f.id"),
+        ),
+    )
+    .selectFrom("descendants")
+    .select("descendants.id")
+    .execute();
+
+  return rows.map((row) => row.id);
 };
+
+export const isInNoFolder = (eb: ExpressionBuilder<DB, "file">) =>
+  eb.not(
+    eb.exists(
+      eb
+        .selectFrom("folder_file")
+        .select("folder_file.folder_id")
+        .whereRef("folder_file.file_id", "=", "file.id"),
+    ),
+  );
+
+export const isOnlyInFolders = (eb: ExpressionBuilder<DB, "file">, folderIds: string[]) =>
+  eb.not(
+    eb.exists(
+      eb
+        .selectFrom("folder_file")
+        .select("folder_file.folder_id")
+        .whereRef("folder_file.file_id", "=", "file.id")
+        .where("folder_file.folder_id", "not in", folderIds),
+    ),
+  );
+
+// Every folder's ancestor path (root-first, including itself), to be used as a CTE.
+export const folderPathCte = (scope: OrganizationScope) => sql`
+  folder_path AS (
+    SELECT id, ARRAY[name] AS path, managed AS root_managed
+    FROM folder
+    WHERE organization_id = ${scope.organizationId} AND parent_folder_id IS NULL
+    UNION ALL
+    SELECT f.id, fp.path || f.name, fp.root_managed
+    FROM folder f
+    INNER JOIN folder_path fp ON f.parent_folder_id = fp.id
+  )
+`;

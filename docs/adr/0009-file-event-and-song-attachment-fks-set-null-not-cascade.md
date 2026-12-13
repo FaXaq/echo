@@ -9,3 +9,5 @@ Keeping `cascade` and forbidding dual attachment (a file could only ever belong 
 ## Update
 
 `file.songId` itself is superseded by ADR-0012: a File can now attach to any number of Songs via a `song_file` relation table, not just zero-or-one via FK. The `set null`/orphan-protection reasoning here still holds for `file.eventId`, and generalizes (rather than changes) for the Song side.
+
+Superseded by ADR-0016: Events and Songs own a Drive Folder, `file.eventId` no longer exists, and files are only deleted after a confirmation that says so.

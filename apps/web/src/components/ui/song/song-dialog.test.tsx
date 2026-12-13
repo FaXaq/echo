@@ -8,6 +8,7 @@ import type { Song } from "@/services/resources/song";
 function makeSong(overrides: Partial<Song> = {}): Song {
   return {
     id: "song-1",
+    folderId: "folder-1",
     title: "Empty Road",
     artist: "The Wayfinders",
     bpm: 96,

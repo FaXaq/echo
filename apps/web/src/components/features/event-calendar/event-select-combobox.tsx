@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLingui } from "@lingui/react/macro";
 import {
@@ -8,8 +9,38 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox";
-import { type CalendarEvent, getEventQueryOptions } from "@/services/resources/calendar";
-import { useEventLabel, useEventSearch } from "./event-picker-combobox";
+import { formatEventWhen } from "@/lib/event-format";
+import {
+  type CalendarEvent,
+  getEventQueryOptions,
+  getEventSearchQueryOptions,
+} from "@/services/resources/calendar";
+
+const MIN_QUERY_LENGTH = 2;
+const SEARCH_DEBOUNCE_MS = 300;
+
+function useEventSearch(organizationId: string) {
+  const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+
+  useEffect(() => {
+    const timeout = setTimeout(() => setDebouncedQuery(query.trim()), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timeout);
+  }, [query]);
+
+  const isSearchReady = debouncedQuery.length >= MIN_QUERY_LENGTH;
+  const { data: results } = useQuery({
+    ...getEventSearchQueryOptions({ organizationId, query: debouncedQuery }),
+    enabled: isSearchReady,
+  });
+
+  return { setQuery, isSearchReady, results: isSearchReady ? (results ?? []) : [] };
+}
+
+function useEventLabel() {
+  const { i18n } = useLingui();
+  return (event: CalendarEvent) => `${event.title} — ${formatEventWhen(event, i18n.locale)}`;
+}
 
 export function EventSelectCombobox({
   id,

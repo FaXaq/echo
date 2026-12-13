@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider, useMutation } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@/lib/test-utils";
+import { render, screen, waitFor, within } from "@/lib/test-utils";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -33,6 +33,7 @@ import * as driveResource from "@/services/resources/drive";
 function makeSong(overrides: Partial<songResource.Song> = {}): songResource.Song {
   return {
     id: "song-1",
+    folderId: "folder-1",
     title: "Empty Road",
     artist: "The Wayfinders",
     bpm: 96,
@@ -56,7 +57,8 @@ function renderWithSong(song: songResource.Song) {
     song,
   );
   client.setQueryData(
-    driveResource.getSongFilesQueryOptions({ songId: song.id, organizationId: "org-1" }).queryKey,
+    driveResource.getFolderFilesQueryOptions({ folderId: song.folderId, organizationId: "org-1" })
+      .queryKey,
     [],
   );
   return render(
@@ -89,6 +91,37 @@ describe("SuspendedSongDetail", () => {
 
     expect(screen.getByRole("heading", { name: "Edit song" })).toBeInTheDocument();
     expect(screen.getByLabelText("Title")).toHaveValue("Empty Road");
+  });
+
+  it("can't be deleted before showing what happens to its files", async () => {
+    let showPreview = (_preview: driveResource.FolderDeletionPreview) => {};
+    const { getFolderDeletionPreviewQueryOptions } = driveResource;
+    vi.spyOn(driveResource, "getFolderDeletionPreviewQueryOptions").mockImplementation((opts) => ({
+      ...getFolderDeletionPreviewQueryOptions(opts),
+      queryFn: () => new Promise<driveResource.FolderDeletionPreview>((r) => (showPreview = r)),
+    }));
+    const user = userEvent.setup();
+    renderWithSong(makeSong());
+
+    await user.click(await screen.findByRole("button", { name: "Song actions" }));
+    await user.click(await screen.findByText("Delete"));
+    const dialog = await screen.findByRole("alertdialog");
+    expect(within(dialog).getByRole("button", { name: "Delete" })).toBeDisabled();
+
+    showPreview({
+      subfolders: [{ id: "folder-2", name: "Photos" }],
+      deletedFiles: [{ id: "file-1", filename: "take-1.wav" }],
+      keptFiles: [{ id: "file-2", filename: "chart.pdf" }],
+    });
+
+    const namesUnder = async (title: RegExp) =>
+      within((await within(dialog).findByText(title)).closest("div")!)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent);
+    expect(await namesUnder(/subfolder will be deleted/)).toEqual(["Photos"]);
+    expect(await namesUnder(/file will be permanently deleted/)).toEqual(["take-1.wav"]);
+    expect(await namesUnder(/file will be kept/)).toEqual(["chart.pdf"]);
+    expect(within(dialog).getByRole("button", { name: "Delete" })).toBeEnabled();
   });
 
   it("flushes a pending lyrics autosave with the latest value on unmount", async () => {

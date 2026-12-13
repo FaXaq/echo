@@ -32,7 +32,7 @@ import {
 } from "@/services/resources/calendar";
 import {
   downloadOrganizationFile,
-  getEventFilesQueryOptions,
+  getFolderFilesQueryOptions,
   getRecentFilesQueryOptions,
   getRecentMediaQueryOptions,
   type RecentFile,
@@ -182,8 +182,16 @@ export function SuspendedUpcomingEvents(props: HomeSectionProps & { className?: 
   );
 }
 
-function LastEventFiles({ organizationId, eventId }: { organizationId: string; eventId: string }) {
-  const { data: files } = useSuspenseQuery(getEventFilesQueryOptions({ organizationId, eventId }));
+function LastEventFiles({
+  organizationId,
+  folderId,
+}: {
+  organizationId: string;
+  folderId: string;
+}) {
+  const { data: files } = useSuspenseQuery(
+    getFolderFilesQueryOptions({ organizationId, folderId }),
+  );
   if (files.length === 0) return null;
   const thumbnails = files.filter((file) => file.thumbnailUrl).slice(0, 4);
   const others = files.length - thumbnails.length;
@@ -248,7 +256,7 @@ function LastEventContent({ organizationId, projectSlug }: HomeSectionProps) {
       </div>
       {event.description && <p className="m-0 line-clamp-3 text-sm">{event.description}</p>}
       <Suspense fallback={<Skeleton className="h-12 w-full" />}>
-        <LastEventFiles organizationId={organizationId} eventId={event.id} />
+        <LastEventFiles organizationId={organizationId} folderId={event.folderId} />
       </Suspense>
     </div>
   );

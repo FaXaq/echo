@@ -3,14 +3,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { AttachmentList } from "@/components/ui/attachment-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { EventFile } from "@/services/resources/drive";
+import type { FolderFile } from "@/services/resources/drive";
 
-function makeFile(overrides: Partial<EventFile>): EventFile {
+function makeFile(overrides: Partial<FolderFile>): FolderFile {
   return {
     id: Math.random().toString(36),
-    eventId: "event-1",
-    eventTitle: null,
-    folderId: null,
     organizationId: "org-1",
     uploadedBy: "user-1",
     uploadedByName: "Jane Doe",

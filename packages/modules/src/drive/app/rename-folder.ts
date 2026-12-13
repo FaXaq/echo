@@ -27,6 +27,7 @@ export async function renameFolder(
 
   const folder = await deps.findFolderByIdQuery(deps.db, input.scope, { id: input.id });
   if (!folder) throw notFound("Folder");
+  if (folder.managed) throw conflict("This folder can't be renamed from the Drive");
 
   const existing = await deps.findFolderByParentAndNameQuery(deps.db, input.scope, {
     parentFolderId: folder.parentFolderId,

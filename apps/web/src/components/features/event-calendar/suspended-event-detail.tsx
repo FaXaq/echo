@@ -23,6 +23,7 @@ import {
 } from "@/services/resources/playlist";
 import { fromViewEvent, toViewEvent } from "@/lib/calendar-events";
 import { useSyncPageMeta } from "@/contexts/page-meta";
+import { OwnedFolderDeletion } from "@/components/features/drive/owned-folder-deletion";
 import { SuspendedEventAttachments } from "./suspended-event-attachments";
 import { PlaylistPickerCombobox } from "@/components/features/playlist/playlist-picker-combobox";
 import { SuspendedPlaylistSongs } from "@/components/features/playlist/suspended-playlist-songs";
@@ -50,6 +51,7 @@ function EventDetailContent({
   );
   const viewEvent = toViewEvent(event);
   const [dialogState, setDialogState] = useState<EventDialogState>(null);
+  const [canDelete, setCanDelete] = useState(false);
   const [description, setDescription] = useState(() => viewEvent.description ?? "");
   const descriptionRef = useRef(description);
   descriptionRef.current = description;
@@ -111,8 +113,17 @@ function EventDetailContent({
       : "idle";
 
   const handleDelete = async () => {
-    await deleteEventMutation.mutateAsync({ id: viewEvent.id });
+    await deleteEventMutation
+      .mutateAsync({ id: viewEvent.id })
+      .catch(() => toast.add({ type: "error", title: t`Couldn't delete the event` }));
   };
+  const deleteSummary = (
+    <OwnedFolderDeletion
+      folderId={event.folderId}
+      organizationId={organizationId}
+      onReadyChange={setCanDelete}
+    />
+  );
 
   return (
     <>
@@ -125,9 +136,9 @@ function EventDetailContent({
         onShare={handleShare}
         onEdit={() => setDialogState({ mode: "edit", event: viewEvent })}
         onDelete={handleDelete}
-        attachments={
-          <SuspendedEventAttachments eventId={viewEvent.id} organizationId={organizationId} />
-        }
+        deleteDisabled={!canDelete}
+        deleteSummary={deleteSummary}
+        attachments={<SuspendedEventAttachments event={event} organizationId={organizationId} />}
         playlistsList={
           <>
             {eventPlaylists.length === 0 && (
@@ -189,6 +200,8 @@ function EventDetailContent({
         onOpenChange={(open) => !open && setDialogState(null)}
         onSubmit={handleSubmit}
         onDelete={handleDelete}
+        deleteDisabled={!canDelete}
+        deleteSummary={deleteSummary}
       />
     </>
   );

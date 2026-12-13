@@ -39,6 +39,7 @@ function toEventType(value: string | null): EventType | null {
 export function toCalendarEvent(row: CalendarEventRow): CalendarEvent {
   return {
     id: row.id,
+    folderId: row.folder_id,
     title: row.title,
     description: row.description,
     startDate: row.start_date,

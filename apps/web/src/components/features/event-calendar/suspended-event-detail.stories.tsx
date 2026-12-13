@@ -3,12 +3,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { RouterOutputs } from "@echo/api/router";
 import { SuspendedEventDetail } from "./suspended-event-detail";
 import { getEventQueryOptions } from "@/services/resources/calendar";
-import { getEventFilesQueryOptions } from "@/services/resources/drive";
+import { getFolderFilesQueryOptions } from "@/services/resources/drive";
 
 type ApiEvent = RouterOutputs["calendar"]["getEventById"];
 
 const event: ApiEvent = {
   id: "event-1",
+  folderId: "folder-1",
   title: "Rehearsal",
   description: "Tighten up the bridge section.",
   startDate: "2026-08-03T19:00:00.000Z",
@@ -31,7 +32,7 @@ function withSeededQueryClient() {
     event,
   );
   queryClient.setQueryData(
-    getEventFilesQueryOptions({ eventId: "event-1", organizationId: "org-1" }).queryKey,
+    getFolderFilesQueryOptions({ folderId: "folder-1", organizationId: "org-1" }).queryKey,
     [],
   );
   return queryClient;

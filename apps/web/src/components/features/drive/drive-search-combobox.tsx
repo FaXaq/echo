@@ -11,7 +11,9 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Popover, PopoverContent } from "@/components/ui/popover";
+import { folderDisplayName, folderDisplayPath } from "@/lib/drive-folder-name";
 import { formatDriveSearchLocation } from "@/lib/drive-search";
+import { cn } from "@/lib/utils";
 import { getDriveSearchQueryOptions } from "@/services/resources/drive";
 
 const KIND_ICON = {
@@ -29,12 +31,17 @@ const SEARCH_DEBOUNCE_MS = 300;
 // (non-suspense) useQuery gated by `enabled`, same as any typeahead.
 export function DriveSearchCombobox({
   organizationId,
+  placeholder,
+  className,
   onSelectFolder,
   onSelectFile,
 }: {
   organizationId: string;
-  onSelectFolder: (folderId: string) => void;
-  onSelectFile: (file: { id: string; folderId: string | null }) => void;
+  placeholder?: string;
+  className?: string;
+  onSelectFolder: (folder: { id: string; name: string }) => void;
+  /** Without it, only folders are listed. */
+  onSelectFile?: (file: { id: string; folderId: string | null }) => void;
 }) {
   const { t } = useLingui();
   const anchorRef = useRef<HTMLDivElement>(null);
@@ -58,7 +65,7 @@ export function DriveSearchCombobox({
   });
 
   const folders = isSearchReady ? (data?.folders ?? []) : [];
-  const files = isSearchReady ? (data?.files ?? []) : [];
+  const files = isSearchReady && onSelectFile ? (data?.files ?? []) : [];
   const isSearching = isDebouncePending || (isSearchReady && isFetching);
   const hasNoResults = isSearchReady && !isFetching && folders.length === 0 && files.length === 0;
 
@@ -70,7 +77,10 @@ export function DriveSearchCombobox({
 
   return (
     <Popover open={open && isSearchable} onOpenChange={setOpen}>
-      <Command shouldFilter={false} className="w-64 overflow-visible bg-transparent p-0">
+      <Command
+        shouldFilter={false}
+        className={cn("w-64 overflow-visible bg-transparent p-0", className)}
+      >
         <div ref={anchorRef}>
           <CommandInput
             value={query}
@@ -81,7 +91,7 @@ export function DriveSearchCombobox({
             onKeyDown={(event) => {
               if (event.key === "Escape") closeAndReset();
             }}
-            placeholder={t`Search Drive`}
+            placeholder={placeholder ?? t`Search Drive`}
           />
         </div>
         <PopoverContent
@@ -96,22 +106,25 @@ export function DriveSearchCombobox({
             {hasNoResults && <CommandEmpty>{t`No matches`}</CommandEmpty>}
             {folders.length > 0 && (
               <CommandGroup heading={t`Folders`}>
-                {folders.map((folder) => (
-                  <CommandItem
-                    key={folder.id}
-                    value={`folder:${folder.id}`}
-                    onSelect={() => {
-                      closeAndReset();
-                      onSelectFolder(folder.id);
-                    }}
-                  >
-                    <FolderIcon className="size-4 shrink-0 text-muted-foreground" />
-                    <span className="truncate">{folder.name}</span>
-                    <span className="ml-auto shrink-0 text-xs text-muted-foreground">
-                      {formatDriveSearchLocation(folder.path)}
-                    </span>
-                  </CommandItem>
-                ))}
+                {folders.map((folder) => {
+                  const name = folderDisplayName(t, folder);
+                  return (
+                    <CommandItem
+                      key={folder.id}
+                      value={`folder:${folder.id}`}
+                      onSelect={() => {
+                        closeAndReset();
+                        onSelectFolder({ id: folder.id, name });
+                      }}
+                    >
+                      <FolderIcon className="size-4 shrink-0 text-muted-foreground" />
+                      <span className="truncate">{name}</span>
+                      <span className="ml-auto shrink-0 text-xs text-muted-foreground">
+                        {formatDriveSearchLocation(folderDisplayPath(t, folder))}
+                      </span>
+                    </CommandItem>
+                  );
+                })}
               </CommandGroup>
             )}
             {files.length > 0 && (
@@ -120,17 +133,17 @@ export function DriveSearchCombobox({
                   const Icon = KIND_ICON[file.kind];
                   return (
                     <CommandItem
-                      key={file.id}
-                      value={`file:${file.id}`}
+                      key={`${file.id}:${file.folderId}`}
+                      value={`file:${file.id}:${file.folderId}`}
                       onSelect={() => {
                         closeAndReset();
-                        onSelectFile({ id: file.id, folderId: file.folderId });
+                        onSelectFile?.({ id: file.id, folderId: file.folderId });
                       }}
                     >
                       <Icon className="size-4 shrink-0 text-muted-foreground" />
                       <span className="truncate">{file.filename}</span>
                       <span className="ml-auto shrink-0 text-xs text-muted-foreground">
-                        {formatDriveSearchLocation(file.path)}
+                        {formatDriveSearchLocation(folderDisplayPath(t, file))}
                       </span>
                     </CommandItem>
                   );

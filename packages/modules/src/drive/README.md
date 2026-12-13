@@ -12,6 +12,23 @@ Image formats fall into three groups:
 
 Accepted mime types and the RAW helpers (`isRawImage`, `previewKeyFor`, `fileObjectKeys`, `mimeTypeForFile`) live in [`domain/index.ts`](./domain/index.ts).
 
+## Folders
+
+The Drive is a storage provider (ADR-0016): it knows about files and folders, and nothing about who uses them.
+
+- `folder_file` puts a file in any number of folders. A file with no row there shows at Drive root. That is a normal state: never use it to find orphans.
+- "Remove from folder" deletes one `folder_file` row. "Delete" destroys the file everywhere.
+- Deleting a folder deletes the files that are in no folder outside its subtree. `previewFolderDeletion` lists the subfolders and files that go and the files that stay, for the confirmation.
+
+### Give a domain element a folder
+
+1. Add `folder_id NOT NULL UNIQUE` to its table, with a foreign key to `folder` `ON DELETE RESTRICT`. `RESTRICT` also blocks deleting a parent folder; the Drive turns that error into a conflict.
+2. In the element's own insert, update and delete commands, call `createManagedFolder`, `renameManagedFolder` and `deleteManagedFolder` from [`infrastructure/managed-folder.ts`](./infrastructure/managed-folder.ts) with the same `trx`.
+3. After the transaction commits, pass the files returned by `deleteManagedFolder` to `deleteFileObjects`.
+4. In the web app, render `SuspendedFolderAttachments` with the folder id and a "Remove from …" label.
+
+Nothing in this module changes.
+
 ## Upload
 
 ```mermaid
@@ -73,7 +90,7 @@ The grid renders `thumbnailUrl` as a lazy `<img>` for images and videos. With no
 
 ```mermaid
 flowchart TD
-    A["listEventFiles / listSongFiles / getFilesDownloadUrls"] --> B["downloadUrl = signed URL for s3Key"]
+    A["listFolderFiles / getFilesDownloadUrls"] --> B["downloadUrl = signed URL for s3Key"]
     A --> C["createPreviewUrl:<br/>RAW → signed URL for s3Key.preview.jpg<br/>otherwise null"]
     B & C --> D["PreviewImage src = previewUrl ?? downloadUrl"]
 
@@ -97,8 +114,11 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A["deleteFile / deleteFolder / deleteOrganizationFiles<br/>deleteEvent / deleteSong"] --> B["fileObjectKeys(file)"]
+    A["deleteFile / deleteFolder / deleteOrganizationFiles<br/>or an owner deleting its folder's files"] --> R["delete rows, commit"]
+    R --> B["fileObjectKeys(file)"]
     B --> C["delete s3Key<br/>+ s3Key.preview.jpg for RAW<br/>+ s3Key.thumbnail.jpg for images and videos"]
 ```
+
+Rows go first, so a failed object deletion leaves an unused object instead of a row that points to a missing file. `deleteFileObjects` returns the failures and the routers log them.
 
 The locations of previews and thumbnails are computed from `s3Key` and the mime type. `file.has_thumbnail` only records whether a thumbnail exists, so the grid doesn't request missing objects. Any code that deletes S3 objects must go through `fileObjectKeys` so these files aren't left behind.

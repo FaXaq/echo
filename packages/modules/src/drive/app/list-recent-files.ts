@@ -3,24 +3,14 @@ import { forbidden } from "@echo/errors";
 import type { S3StoragePort } from "@echo/adapters/s3-storage";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type { FileRecord } from "../domain/index.js";
 import type { ListRecentFilesQueryPort } from "../infrastructure/index.js";
-import { createPreviewUrl, createThumbnailUrl } from "./create-preview-url.js";
+import { withFileUrls } from "./with-file-urls.js";
 
 type Deps = {
   db: KyselyDB;
   userHasPermissionInOrganization: CheckOrganizationPermission;
   listRecentFilesQuery: ListRecentFilesQueryPort;
 };
-
-async function withUrls(s3Storage: S3StoragePort, file: FileRecord) {
-  return {
-    ...file,
-    downloadUrl: (await s3Storage.createDownloadUrl(file.s3Key)).url,
-    previewUrl: await createPreviewUrl(s3Storage, file),
-    thumbnailUrl: await createThumbnailUrl(s3Storage, file),
-  };
-}
 
 async function assertCanRead(deps: Deps, scope: OrganizationScope) {
   const { success } = await deps.userHasPermissionInOrganization({
@@ -39,7 +29,7 @@ export async function listRecentFiles(
     kinds: ["audio", "document"],
     limit: input.limit,
   });
-  return Promise.all(files.map((file) => withUrls(deps.s3Storage, file)));
+  return Promise.all(files.map((file) => withFileUrls(deps.s3Storage, file)));
 }
 
 export async function listRecentMedia(
@@ -52,5 +42,5 @@ export async function listRecentMedia(
     limit: input.limit,
   });
 
-  return Promise.all(files.map((file) => withUrls(deps.s3Storage, file)));
+  return Promise.all(files.map((file) => withFileUrls(deps.s3Storage, file)));
 }

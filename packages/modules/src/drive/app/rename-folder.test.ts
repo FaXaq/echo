@@ -111,4 +111,19 @@ describe("renameFolder", () => {
     );
     expect(result.name).toBe("Renamed");
   });
+
+  it("refuses a managed folder", async () => {
+    await expect(
+      renameFolder(
+        {
+          db: makeFakeDb(),
+          findFolderByIdQuery: makeFakeFindFolderById(makeFakeFolderRecord({ managed: true })),
+          findFolderByParentAndNameQuery: makeFakeFindFolderByParentAndName(),
+          renameFolderByIdCommand: async () => makeFakeFolderRecord(),
+          ...makeFakePermissionChecks(),
+        },
+        { id: "folder-1", scope, name: "Renamed" },
+      ),
+    ).rejects.toBeInstanceOf(ConflictError);
+  });
 });

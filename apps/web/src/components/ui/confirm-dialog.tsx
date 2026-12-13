@@ -17,7 +17,9 @@ export interface ConfirmDialogProps {
   onOpenChange: (open: boolean) => void;
   title: ReactNode;
   description: ReactNode;
+  children?: ReactNode;
   confirmLabel: ReactNode;
+  confirmDisabled?: boolean;
   cancelLabel?: ReactNode;
   variant?: "default" | "destructive";
   onConfirm: () => void | Promise<void>;
@@ -28,7 +30,9 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
+  children,
   confirmLabel,
+  confirmDisabled = false,
   cancelLabel,
   variant = "default",
   onConfirm,
@@ -56,11 +60,12 @@ export function ConfirmDialog({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
+        {children}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>{cancelLabel ?? t`Cancel`}</AlertDialogCancel>
           <AlertDialogAction
             variant={variant === "destructive" ? "destructive" : undefined}
-            disabled={isPending}
+            disabled={isPending || confirmDisabled}
             onClick={handleConfirm}
           >
             {isPending ? <Spinner /> : confirmLabel}

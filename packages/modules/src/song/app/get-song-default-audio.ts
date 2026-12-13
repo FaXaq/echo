@@ -3,7 +3,7 @@ import { forbidden } from "@echo/errors";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 import { selectDefaultSongFile } from "../domain/index.js";
-import type { ListSongAudioVersionsQueryPort } from "@echo/modules/drive/infrastructure";
+import type { ListSongAudioVersionsQueryPort } from "../infrastructure/index.js";
 import type { S3StoragePort } from "@echo/adapters/s3-storage";
 import type { SongAudioVersion } from "./list-song-audio-versions.js";
 

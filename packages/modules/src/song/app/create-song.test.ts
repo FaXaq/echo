@@ -18,6 +18,7 @@ const { db } = makeDbAdapter({
 function makeFakeSong(overrides: Partial<Song> = {}): Song {
   return {
     id: "song-1",
+    folderId: "folder-1",
     title: "Yesterday",
     artist: null,
     bpm: null,
