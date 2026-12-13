@@ -97,6 +97,8 @@ flowchart TD
 
 A file has one home (root, a folder, an event or a song) and can be linked to any number of events and songs through `event_file` / `song_file` (see [ADR-0016](../../../../docs/adr/0016-files-have-one-home-events-and-songs-link.md)). `removeFiles` unlinks a shortcut and deletes a file only from its home. Deleting an event or song moves its files to root unless `deleteFiles` is set.
 
+Deleting a user keeps everything they added to shared organizations: the author columns become null and the UI shows "Deleted user". Their personal organization and its files are deleted (`purgeAbandonedPersonalOrganizations`).
+
 ```mermaid
 flowchart LR
     A["removeFiles / deleteFolder / deleteEvent / deleteSong"] --> B["deleteFileObjects<br/>files whose row was deleted"]

@@ -144,7 +144,7 @@ msgstr "{0} of {1} row(s) selected."
 msgid "{count} files linked to the event"
 msgstr "{count} files linked to the event"
 
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:37
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:41
 msgid "{count} files linked to the song"
 msgstr "{count} files linked to the song"
 
@@ -294,9 +294,9 @@ msgstr "Actions for selected files"
 msgid "Add a contact"
 msgstr "Add a contact"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:204
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:209
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:192
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:116
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:118
 msgid "Add a description…"
 msgstr "Add a description…"
 
@@ -321,11 +321,11 @@ msgstr "Add column"
 msgid "Add files"
 msgstr "Add files"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:222
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:227
 msgid "Add playlist"
 msgstr "Add playlist"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:153
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:155
 msgid "Add song"
 msgstr "Add song"
 
@@ -438,7 +438,7 @@ msgstr "Asc"
 #~ msgid "Assign to event"
 #~ msgstr "Assign to event"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:253
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:257
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:60
 msgid "Assignee"
 msgstr "Assignee"
@@ -558,19 +558,19 @@ msgstr "Can't play {filename}"
 #: apps/web/src/components/features/drive/upload-progress-dialog.tsx:254
 #: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:74
 #: apps/web/src/components/features/organization/suspended-organization-settings.tsx:201
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:321
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:335
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:320
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:334
 #: apps/web/src/components/features/song/suspended-song-attachments.tsx:78
 #: apps/web/src/components/ui/confirm-dialog.tsx:62
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:252
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:257
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:389
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:403
 #: apps/web/src/components/ui/expense/expense-dialog.tsx:352
 #: apps/web/src/components/ui/expense/repayment-dialog.tsx:179
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:208
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:174
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:176
 #: apps/web/src/components/ui/playlist/playlist-dialog.tsx:95
-#: apps/web/src/components/ui/song/song-detail.tsx:134
+#: apps/web/src/components/ui/song/song-detail.tsx:137
 #: apps/web/src/components/ui/song/song-dialog.tsx:164
 #: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:166
 msgid "Cancel"
@@ -597,7 +597,7 @@ msgstr "Card deleted"
 msgid "Card not found"
 msgstr "Card not found"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:139
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:141
 msgid "Category"
 msgstr "Category"
 
@@ -671,7 +671,7 @@ msgstr "Concert"
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:286
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:285
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:117
 msgid "Contacts"
 msgstr "Contacts"
@@ -717,7 +717,7 @@ msgstr "Couldn't count the files in this folder. Close this and try again."
 msgid "Couldn't create column"
 msgstr "Couldn't create column"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:211
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:215
 #: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:85
 msgid "Couldn't delete card"
 msgstr "Couldn't delete card"
@@ -752,17 +752,17 @@ msgid "Couldn't download the selected files"
 msgstr "Couldn't download the selected files"
 
 #: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:50
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:45
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:49
 msgid "Couldn't link the file"
 msgstr "Couldn't link the file"
 
 #: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:50
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:45
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:49
 msgid "Couldn't link the files"
 msgstr "Couldn't link the files"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:256
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:276
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:249
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:273
 msgid "Couldn't load attachments"
 msgstr "Couldn't load attachments"
 
@@ -770,7 +770,7 @@ msgstr "Couldn't load attachments"
 msgid "Couldn't load balances"
 msgstr "Couldn't load balances"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:553
+#: apps/web/src/components/features/drive/drive-explorer.tsx:550
 msgid "Couldn't load Drive"
 msgstr "Couldn't load Drive"
 
@@ -859,7 +859,7 @@ msgstr "Couldn't rename folder"
 msgid "Couldn't reorder column"
 msgstr "Couldn't reorder column"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:199
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:203
 msgid "Couldn't save card"
 msgstr "Couldn't save card"
 
@@ -942,7 +942,7 @@ msgstr "Create song"
 msgid "Create your next event"
 msgstr "Create your next event"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:67
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:68
 msgid "Created by"
 msgstr "Created by"
 
@@ -960,7 +960,7 @@ msgstr "Currency updated"
 msgid "Danger zone"
 msgstr "Danger zone"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:99
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:101
 #: apps/web/src/components/ui/expense/expense-dialog.tsx:214
 #: apps/web/src/components/ui/expense/expense-table.tsx:102
 #: apps/web/src/components/ui/expense/repayment-dialog.tsx:165
@@ -993,28 +993,28 @@ msgstr "Define as"
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:169
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:186
 #: apps/web/src/components/features/organization/suspended-organization-settings.tsx:208
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:311
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:323
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:310
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:322
 #: apps/web/src/components/features/outreach/outreach-column.tsx:144
 #: apps/web/src/components/ui/attachment-list.tsx:371
 #: apps/web/src/components/ui/attachment-list.tsx:583
 #: apps/web/src/components/ui/attachment-list.tsx:623
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:189
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:259
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:194
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:264
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:379
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:391
 #: apps/web/src/components/ui/expense/expense-table.tsx:190
 #: apps/web/src/components/ui/expense/repayment-table.tsx:115
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:176
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:215
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:100
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:181
-#: apps/web/src/components/ui/song/song-detail.tsx:102
-#: apps/web/src/components/ui/song/song-detail.tsx:141
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:102
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:183
+#: apps/web/src/components/ui/song/song-detail.tsx:105
+#: apps/web/src/components/ui/song/song-detail.tsx:144
 msgid "Delete"
 msgstr "Delete"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:315
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:314
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:202
 msgid "Delete card?"
 msgstr "Delete card?"
@@ -1027,7 +1027,7 @@ msgstr "Delete column"
 msgid "Delete column?"
 msgstr "Delete column?"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:241
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:246
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:383
 msgid "Delete event?"
 msgstr "Delete event?"
@@ -1042,7 +1042,7 @@ msgstr "Delete expense?"
 #~ msgid "Delete organization"
 #~ msgstr "Delete organization"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:168
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:170
 msgid "Delete playlist?"
 msgstr "Delete playlist?"
 
@@ -1056,7 +1056,7 @@ msgstr "Delete project"
 msgid "Delete repayment?"
 msgstr "Delete repayment?"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:123
+#: apps/web/src/components/ui/song/song-detail.tsx:126
 msgid "Delete song?"
 msgstr "Delete song?"
 
@@ -1070,7 +1070,16 @@ msgstr "Delete song?"
 msgid "Delete this folder?"
 msgstr "Delete this folder?"
 
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:78
+#: apps/web/src/components/features/drive/drive-file-row.tsx:161
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:109
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:58
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:82
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:68
+#: apps/web/src/components/ui/song/song-detail.tsx:65
+msgid "Deleted user"
+msgstr "Deleted user"
+
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:79
 #: apps/web/src/components/ui/attachment-list.tsx:269
 msgid "Demo"
 msgstr "Demo"
@@ -1081,7 +1090,7 @@ msgstr "Desc"
 
 #: apps/web/src/components/ui/expense/expense-dialog.tsx:342
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:187
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:111
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:113
 msgid "Description"
 msgstr "Description"
 
@@ -1161,7 +1170,7 @@ msgstr "Drop files to upload"
 msgid "Duration"
 msgstr "Duration"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:233
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:237
 msgid "e.g. Book a residency"
 msgstr "e.g. Book a residency"
 
@@ -1169,8 +1178,8 @@ msgstr "e.g. Book a residency"
 msgid "Edit"
 msgstr "Edit"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:221
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:223
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:225
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:227
 msgid "Edit card"
 msgstr "Edit card"
 
@@ -1279,7 +1288,7 @@ msgstr "Equally"
 msgid "Event"
 msgstr "Event"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:177
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:179
 msgid "Event actions"
 msgstr "Event actions"
 
@@ -1444,7 +1453,7 @@ msgstr "File deleted"
 msgid "File linked to the event"
 msgstr "File linked to the event"
 
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:37
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:41
 msgid "File linked to the song"
 msgstr "File linked to the song"
 
@@ -1460,7 +1469,7 @@ msgstr "Files still uploading are stopped, and files from this upload that alrea
 msgid "Fill in the details below to get started"
 msgstr "Fill in the details below to get started"
 
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:79
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:80
 #: apps/web/src/components/ui/attachment-list.tsx:269
 msgid "Final"
 msgstr "Final"
@@ -1571,7 +1580,7 @@ msgstr "Hide"
 msgid "Home"
 msgstr "Home"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:124
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:126
 msgid "Interval between songs"
 msgstr "Interval between songs"
 
@@ -1670,13 +1679,13 @@ msgstr "Left to settle"
 msgid "Letters, numbers, _ and - only"
 msgstr "Letters, numbers, _ and - only"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:242
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:246
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:92
 msgid "Lieu"
 msgstr "Lieu"
 
 #. placeholder {0}: files[0]?.filename ?? ""
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:56
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:60
 msgid "Link {0} to a song"
 msgstr "Link {0} to a song"
 
@@ -1685,7 +1694,7 @@ msgstr "Link {0} to a song"
 msgid "Link {0} to an event"
 msgstr "Link {0} to an event"
 
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:57
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:61
 msgid "Link {count} files to a song"
 msgstr "Link {count} files to a song"
 
@@ -1717,7 +1726,7 @@ msgstr "Link to an event"
 #~ msgstr "Linked files"
 
 #: apps/web/src/components/features/drive/file-details-dialog.tsx:98
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:114
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:116
 msgid "Location"
 msgstr "Location"
 
@@ -1821,8 +1830,8 @@ msgstr "My Project"
 msgid "Name"
 msgstr "Name"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:221
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:223
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:225
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:227
 msgid "New card"
 msgstr "New card"
 
@@ -1840,11 +1849,11 @@ msgstr "New event"
 msgid "New expense"
 msgstr "New expense"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:671
+#: apps/web/src/components/features/drive/drive-explorer.tsx:668
 msgid "New folder"
 msgstr "New folder"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:647
+#: apps/web/src/components/features/drive/drive-explorer.tsx:644
 msgid "New Folder"
 msgstr "New Folder"
 
@@ -2091,7 +2100,7 @@ msgstr "Open {0}"
 #~ msgid "Open expenses"
 #~ msgstr "Open expenses"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:125
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:127
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:103
 msgid "Open in Maps"
 msgstr "Open in Maps"
@@ -2129,7 +2138,7 @@ msgstr "Orange"
 msgid "Organize"
 msgstr "Organize"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:84
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:86
 msgid "Organizer"
 msgstr "Organizer"
 
@@ -2255,11 +2264,11 @@ msgstr "Play"
 #~ msgid "Play {0} instead?"
 #~ msgstr "Play {0} instead?"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:79
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:81
 msgid "Play playlist"
 msgstr "Play playlist"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:91
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:93
 msgid "Playlist actions"
 msgstr "Playlist actions"
 
@@ -2275,7 +2284,7 @@ msgstr "Playlist details"
 msgid "Playlist not found"
 msgstr "Playlist not found"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:213
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:218
 #: apps/web/src/hooks/use-navigation.ts:87
 #: apps/web/src/lib/dynamic-messages.ts:55
 msgid "Playlists"
@@ -2495,14 +2504,14 @@ msgstr "Rows per page"
 #: apps/web/src/components/features/drive/folder-name-dialog.tsx:55
 #: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:75
 #: apps/web/src/components/features/organization/suspended-organization-currency.tsx:63
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:338
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:337
 #: apps/web/src/components/features/song/suspended-song-attachments.tsx:79
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:406
 #: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx:67
 msgid "Save"
 msgstr "Save"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:338
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:337
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:406
 #: apps/web/src/components/ui/expense/expense-dialog.tsx:359
 #: apps/web/src/components/ui/expense/repayment-dialog.tsx:186
@@ -2548,7 +2557,7 @@ msgstr "Search songs to add…"
 msgid "Searching…"
 msgstr "Searching…"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:138
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:140
 msgid "seconds"
 msgstr "seconds"
 
@@ -2614,7 +2623,7 @@ msgstr "Settle up"
 #~ msgid "Settled"
 #~ msgstr "Settled"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:165
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:167
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:155
 #: apps/web/src/components/ui/song/song-detail.tsx:78
 msgid "Share"
@@ -2780,7 +2789,7 @@ msgstr "This card doesn't exist or has been deleted."
 msgid "This code has expired, request a new one"
 msgstr "This code has expired, request a new one"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:153
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:150
 msgid "this event"
 msgstr "this event"
 
@@ -2894,12 +2903,12 @@ msgstr "This will permanently delete <0>{0}</0> and all of its data. This action
 #~ msgid "This will permanently delete the selected files. This action cannot be undone."
 #~ msgstr "This will permanently delete the selected files. This action cannot be undone."
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:317
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:316
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:204
 msgid "This will permanently delete this card. This action cannot be undone."
 msgstr "This will permanently delete this card. This action cannot be undone."
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:243
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:248
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:385
 msgid "This will permanently delete this event. This action cannot be undone."
 msgstr "This will permanently delete this event. This action cannot be undone."
@@ -2908,7 +2917,7 @@ msgstr "This will permanently delete this event. This action cannot be undone."
 msgid "This will permanently delete this expense and change everyone's balance. This action cannot be undone."
 msgstr "This will permanently delete this expense and change everyone's balance. This action cannot be undone."
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:170
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:172
 msgid "This will permanently delete this playlist. This action cannot be undone."
 msgstr "This will permanently delete this playlist. This action cannot be undone."
 
@@ -2916,7 +2925,7 @@ msgstr "This will permanently delete this playlist. This action cannot be undone
 msgid "This will permanently delete this repayment and change the balances. This action cannot be undone."
 msgstr "This will permanently delete this repayment and change the balances. This action cannot be undone."
 
-#: apps/web/src/components/ui/song/song-detail.tsx:125
+#: apps/web/src/components/ui/song/song-detail.tsx:128
 msgid "This will permanently delete this song and remove it from any playlists. This action cannot be undone."
 msgstr "This will permanently delete this song and remove it from any playlists. This action cannot be undone."
 
@@ -2924,7 +2933,7 @@ msgstr "This will permanently delete this song and remove it from any playlists.
 #~ msgid "This will permanently delete this song. This action cannot be undone."
 #~ msgstr "This will permanently delete this song. This action cannot be undone."
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:230
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:234
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx:216
 #: apps/web/src/components/ui/expense/expense-dialog.tsx:163
 #: apps/web/src/components/ui/expense/expense-table.tsx:103
@@ -2987,7 +2996,7 @@ msgid "Type to search songs"
 msgstr "Type to search songs"
 
 #: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:268
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:273
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:272
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:67
 msgid "Unassigned"
 msgstr "Unassigned"
@@ -3024,16 +3033,16 @@ msgstr "Up next: {0}"
 msgid "Upcoming events"
 msgstr "Upcoming events"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:184
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx:186
 #: apps/web/src/components/ui/expense/expense-table.tsx:188
 #: apps/web/src/components/ui/expense/repayment-table.tsx:113
 #: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:174
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:98
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx:100
 #: apps/web/src/components/ui/song/song-detail.tsx:97
 msgid "Update"
 msgstr "Update"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:653
+#: apps/web/src/components/features/drive/drive-explorer.tsx:650
 msgid "Upload"
 msgstr "Upload"
 

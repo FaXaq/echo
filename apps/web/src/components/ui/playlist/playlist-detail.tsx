@@ -64,7 +64,9 @@ export function PlaylistDetail({
   const { t } = useLingui();
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
-  const sidebarItems: SidebarItem[] = [{ label: t`Created by`, value: playlist.createdByName }];
+  const sidebarItems: SidebarItem[] = [
+    { label: t`Created by`, value: playlist.createdByName ?? t`Deleted user` },
+  ];
 
   return (
     <>

@@ -1,9 +1,18 @@
 import { makeServerAuth } from "@echo/auth";
+import { makeS3Storage } from "@echo/adapters/s3-storage";
+import { deleteOrganizationFiles } from "@echo/modules/drive/app";
+import { listFilesByOrganizationQueryFactory } from "@echo/modules/drive/infrastructure";
+import { createSystemOrganizationScope } from "@echo/modules/shared/domain";
 import {
   createOrganizationCommandFactory,
+  deleteOrganizationCommand,
+  listAbandonedPersonalOrganizationsQuery,
   markOrganizationPersonal,
 } from "@echo/modules/organization/infrastructure";
-import { createOrganization } from "@echo/modules/organization/app";
+import {
+  createOrganization,
+  purgeAbandonedPersonalOrganizations,
+} from "@echo/modules/organization/app";
 import { db, pool } from "./db";
 import { cliConfig } from "../config/index";
 
@@ -21,6 +30,27 @@ export const auth: ReturnType<typeof makeServerAuth> = makeServerAuth({
       await markOrganizationPersonal(db, organization.id, user.id);
     } catch (error) {
       console.error("Failed to create personal organization for user", user.id, error);
+    }
+  },
+  onUserDeleted: async () => {
+    const s3Storage = makeS3Storage(cliConfig.s3);
+    const listFilesByOrganizationQuery = listFilesByOrganizationQueryFactory();
+    try {
+      const failures = await purgeAbandonedPersonalOrganizations({
+        db,
+        listAbandonedPersonalOrganizationsQuery,
+        deleteOrganizationCommand,
+        deleteOrganizationFiles: (organizationId) =>
+          deleteOrganizationFiles(
+            { db, s3Storage, listFilesByOrganizationQuery },
+            { scope: createSystemOrganizationScope(organizationId) },
+          ),
+      });
+      for (const { fileId, error } of failures) {
+        console.error("Failed to delete S3 object of file", fileId, error);
+      }
+    } catch (error) {
+      console.error("Failed to purge personal organization of deleted user", error);
     }
   },
 });

@@ -62,7 +62,7 @@ export function SongDetail({
     { label: t`BPM`, value: song.bpm ?? "—" },
     { label: t`Key`, value: song.key ?? "—" },
     { label: t`Type`, value: typeLabel },
-    { label: t`Added by`, value: song.createdByName },
+    { label: t`Added by`, value: song.createdByName ?? t`Deleted user` },
   ];
 
   return (

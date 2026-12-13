@@ -123,8 +123,8 @@ export const ROOT_SYSTEM_FOLDERS: Omit<SystemFolderEntry, "sizeBytes">[] = [
 export type FileRecord = {
   id: string;
   organizationId: string;
-  uploadedBy: string;
-  uploadedByName: string;
+  uploadedBy: string | null;
+  uploadedByName: string | null;
   kind: FileKind;
   mimeType: string;
   sizeBytes: number;
@@ -148,7 +148,7 @@ export type SongFileRecord = FileRecord & {
   role: Role | null;
   version: number | null;
   linkedAt: Date;
-  linkedBy: string;
+  linkedBy: string | null;
 };
 
 export type FolderRecord = {

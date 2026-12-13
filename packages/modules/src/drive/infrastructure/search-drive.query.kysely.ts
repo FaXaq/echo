@@ -42,7 +42,7 @@ export const searchDriveQueryFactory: SearchDriveQueryPortFactory =
         .execute(),
       db
         .selectFrom("file")
-        .innerJoin("user", "user.id", "file.uploaded_by")
+        .leftJoin("user", "user.id", "file.uploaded_by")
         .selectAll("file")
         .select("user.name as uploaded_by_name")
         .where("file.organization_id", "=", scope.organizationId)

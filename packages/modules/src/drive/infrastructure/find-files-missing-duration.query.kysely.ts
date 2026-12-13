@@ -5,7 +5,7 @@ export const findFilesMissingDurationQueryFactory: FindFilesMissingDurationQuery
   () => async (db) => {
     const rows = await db
       .selectFrom("file")
-      .innerJoin("user", "file.uploaded_by", "user.id")
+      .leftJoin("user", "file.uploaded_by", "user.id")
       .selectAll("file")
       .select("user.name as uploaded_by_name")
       .where("file.kind", "in", ["audio", "video"])

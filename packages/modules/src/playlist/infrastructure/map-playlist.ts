@@ -3,7 +3,7 @@ import type { Selectable } from "kysely";
 import type { Playlist } from "../domain/index.js";
 
 export type PlaylistRow = Selectable<DB["playlist"]> & {
-  created_by_name: string;
+  created_by_name: string | null;
   organization_name: string;
   organization_slug: string;
 };

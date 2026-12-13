@@ -23,7 +23,7 @@ export type OutreachCard = {
   assigneeId: string | null;
   assigneeName: string | null;
   createdAt: Date;
-  createdBy: string;
+  createdBy: string | null;
   updatedBy: string | null;
   updatedAt: Date | null;
 };

@@ -20,7 +20,7 @@ export type FileDetailsTarget = {
   kind: string | null;
   mimeType: string;
   sizeBytes: number;
-  uploadedByName: string;
+  uploadedByName: string | null;
   createdAt: string | Date | null;
 };
 
@@ -106,7 +106,7 @@ function FileDetailsContent({
             </a>
           </DetailRow>
         )}
-        <DetailRow label={t`Uploaded by`}>{file.uploadedByName}</DetailRow>
+        <DetailRow label={t`Uploaded by`}>{file.uploadedByName ?? t`Deleted user`}</DetailRow>
         {file.createdAt && (
           <DetailRow label={t`Uploaded on`}>{formatDate(file.createdAt)}</DetailRow>
         )}

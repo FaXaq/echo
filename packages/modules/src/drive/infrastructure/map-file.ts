@@ -17,7 +17,7 @@ export type SongFileRow = FileRow & {
   role: string | null;
   version: number | null;
   linked_at: Date;
-  linked_by: string;
+  linked_by: string | null;
 };
 
 function toFileKind(value: string): FileKind {
@@ -49,7 +49,7 @@ export function toFileRecord(row: FileRow): FileRecord {
     id: row.id,
     organizationId: row.organization_id,
     uploadedBy: row.uploaded_by,
-    uploadedByName: row.uploaded_by_name ?? row.uploaded_by,
+    uploadedByName: row.uploaded_by_name,
     kind: toFileKind(row.kind),
     mimeType: row.mime_type,
     sizeBytes: Number(row.size_bytes),
