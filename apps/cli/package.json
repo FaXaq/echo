@@ -37,6 +37,7 @@
     "@echo/db": "workspace:*",
     "@echo/modules": "workspace:*",
     "better-auth": "catalog:",
+    "client-zip": "^2.6.0",
     "commander": "^13.1.0",
     "croner": "^11.0.1",
     "dotenv": "catalog:",
