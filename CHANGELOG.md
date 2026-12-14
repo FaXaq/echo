@@ -1,3 +1,9 @@
+## [0.34.2](https://github.com/FaXaq/echo/compare/v0.34.1...v0.34.2) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **cli:** declare client-zip and build all apps in ci ([#91](https://github.com/FaXaq/echo/issues/91)) ([30d7fe3](https://github.com/FaXaq/echo/commit/30d7fe3f54842edb4254cb25d22c592fd7b57edb))
+
 ## [0.34.1](https://github.com/FaXaq/echo/compare/v0.34.0...v0.34.1) (2026-12-13)
 
 ### 🐛 Bug Fixes
