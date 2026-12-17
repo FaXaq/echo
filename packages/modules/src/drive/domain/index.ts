@@ -104,8 +104,8 @@ export type MediaMetadata = {
 export type FileRecord = {
   id: string;
   organizationId: string;
-  uploadedBy: string;
-  uploadedByName: string;
+  uploadedBy: string | null;
+  uploadedByName: string | null;
   kind: FileKind;
   mimeType: string;
   sizeBytes: number;

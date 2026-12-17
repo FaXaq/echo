@@ -5,7 +5,7 @@ export const getSongByIdQueryFactory: GetSongByIdQueryPortFactory =
   () => async (db, scope, input) => {
     const row = await db
       .selectFrom("song")
-      .innerJoin("user", "user.id", "created_by")
+      .leftJoin("user", "user.id", "created_by")
       .selectAll("song")
       .select("user.name as created_by_name")
       .innerJoin("organization", "song.organization_id", "organization.id")

@@ -55,7 +55,8 @@ function VersionRow({ label, versions }: { label: string; versions: SongAudioVer
                 <li key={version.id} className="flex flex-col text-xs">
                   <span className="truncate font-medium">{`v${version.version} — ${version.filename}`}</span>
                   <span className="text-muted-foreground">
-                    {version.uploadedByName} · {new Date(version.linkedAt).toLocaleDateString()}
+                    {version.uploadedByName ?? t`Deleted user`} ·{" "}
+                    {new Date(version.linkedAt).toLocaleDateString()}
                   </span>
                 </li>
               ))}

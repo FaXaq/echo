@@ -20,6 +20,7 @@ export type ServerAuthConfig = {
   sendOrganizationInvitation?: OrganizationOptions["sendInvitationEmail"];
   getInitialOrganizationId?: (userId: string) => Promise<string | undefined>;
   onUserCreated?: (user: { id: string; name: string }) => Promise<void>;
+  onUserDeleted?: () => Promise<void>;
   sendResetPasswordEmail?: (
     user: { email: string; locale: string },
     token: string,
@@ -43,6 +44,11 @@ export const makeServerAuth = (config: ServerAuthConfig) => {
         create: {
           after: async (user) => {
             await config.onUserCreated?.(user);
+          },
+        },
+        delete: {
+          after: async () => {
+            await config.onUserDeleted?.();
           },
         },
       },

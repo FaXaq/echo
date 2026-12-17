@@ -34,8 +34,8 @@ export interface CalendarEvent {
     slug: string;
   };
   place: EventPlace | null;
-  createdBy: string;
-  createdByName: string;
+  createdBy: string | null;
+  createdByName: string | null;
   createdAt: Date;
 }
 

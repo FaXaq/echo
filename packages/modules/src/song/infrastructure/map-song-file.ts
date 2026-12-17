@@ -5,7 +5,7 @@ export type SongFileRow = FileRow & {
   role: string;
   version: number | null;
   linked_at: Date;
-  linked_by: string;
+  linked_by: string | null;
 };
 
 export function toSongFileRecord(row: SongFileRow): SongFileRecord {

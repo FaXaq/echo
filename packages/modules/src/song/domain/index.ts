@@ -11,7 +11,7 @@ export type SongFileRecord = FileRecord & {
   role: SongFileRole;
   version: number | null;
   linkedAt: Date;
-  linkedBy: string;
+  linkedBy: string | null;
 };
 
 export const SONGS_FOLDER_NAME = "Songs";
@@ -31,8 +31,8 @@ export type Song = {
     slug: string;
   };
   createdAt: Date;
-  createdBy: string;
-  createdByName: string;
+  createdBy: string | null;
+  createdByName: string | null;
   updatedBy: string | null;
   updatedAt: Date | null;
 };

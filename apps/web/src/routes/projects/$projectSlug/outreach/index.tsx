@@ -11,7 +11,7 @@ function RouteComponent() {
   const navigate = useNavigate();
 
   return (
-    <div className="flex h-full min-h-0 flex-col p-6">
+    <div className="absolute inset-0 flex flex-col p-6">
       <SuspendedOutreachBoard
         organizationId={organizationId}
         onCardClick={(card) =>

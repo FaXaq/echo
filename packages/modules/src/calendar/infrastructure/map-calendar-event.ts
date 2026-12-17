@@ -9,7 +9,7 @@ import {
 import type { Selectable } from "kysely";
 
 export type CalendarEventRow = Selectable<DB["calendar_event"]> & {
-  created_by_name: string;
+  created_by_name: string | null;
   organization_name: string;
   organization_slug: string;
 };

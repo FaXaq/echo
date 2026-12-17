@@ -31,7 +31,7 @@ export const searchDriveQueryFactory: SearchDriveQueryPortFactory =
       SELECT file.*, "user".name AS uploaded_by_name,
         folder_file.folder_id, folder_path.path, folder_path.root_managed
       FROM file
-      INNER JOIN "user" ON "user".id = file.uploaded_by
+      LEFT JOIN "user" ON "user".id = file.uploaded_by
       LEFT JOIN folder_file ON folder_file.file_id = file.id
       LEFT JOIN folder_path ON folder_path.id = folder_file.folder_id
       WHERE file.organization_id = ${scope.organizationId}

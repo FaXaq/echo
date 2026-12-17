@@ -5,7 +5,7 @@ export const listFilesByOrganizationQueryFactory: ListFilesByOrganizationQueryPo
   () => async (db, scope) => {
     const rows = await db
       .selectFrom("file")
-      .innerJoin("user", "file.uploaded_by", "user.id")
+      .leftJoin("user", "file.uploaded_by", "user.id")
       .selectAll("file")
       .select("user.name as uploaded_by_name")
       .where("organization_id", "=", scope.organizationId)
