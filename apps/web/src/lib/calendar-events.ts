@@ -29,6 +29,7 @@ export type EventFormValues = {
   type: ViewEvent["type"];
   organizationId: string;
   place: EventPlace | null;
+  timeZone: string;
 };
 
 export function fromViewEvent(event: ViewEvent): EventFormValues {
@@ -42,5 +43,7 @@ export function fromViewEvent(event: ViewEvent): EventFormValues {
     type: event.type,
     organizationId: event.organization.id,
     place: event.place,
+    // Dates the event's folder by the user's calendar day, not the server's.
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   };
 }

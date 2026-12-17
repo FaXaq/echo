@@ -29,7 +29,8 @@ export const findFolderTreeFilesQueryFactory: FindFolderTreeFilesQueryPortFactor
           ),
       )
       .selectFrom("tree")
-      .innerJoin("file", "file.folder_id", "tree.id")
+      .innerJoin("folder_file", "folder_file.folder_id", "tree.id")
+      .innerJoin("file", "file.id", "folder_file.file_id")
       .leftJoin("user", "user.id", "file.uploaded_by")
       .selectAll("file")
       .select(["user.name as uploaded_by_name", "tree.path as folder_path"])

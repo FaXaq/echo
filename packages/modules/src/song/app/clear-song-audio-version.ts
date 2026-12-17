@@ -2,7 +2,7 @@ import type { KyselyDB } from "@echo/db";
 import { forbidden, notFound } from "@echo/errors";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type { ClearSongFileRoleCommandPort } from "@echo/modules/drive/infrastructure";
+import type { ClearSongFileRoleCommandPort } from "../infrastructure/index.js";
 
 export async function clearSongAudioVersion(
   deps: {

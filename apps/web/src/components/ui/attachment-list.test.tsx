@@ -1,11 +1,12 @@
-import { fireEvent, render, screen, waitFor } from "@/lib/test-utils";
+import { fireEvent, render, screen } from "@/lib/test-utils";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AttachmentList } from "./attachment-list";
-import type { EventFile } from "@/services/resources/drive";
+import { makeFolderFile } from "@/components/features/drive/test-fixtures";
+import type { FolderFile } from "@/services/resources/drive";
 
-function makeFile(overrides: Partial<EventFile> = {}): EventFile {
-  return {
+const makeFile = (overrides: Partial<FolderFile> = {}) =>
+  makeFolderFile({
     id: "doc-1",
     kind: "document",
     originalFilename: "setlist.pdf",
@@ -13,10 +14,8 @@ function makeFile(overrides: Partial<EventFile> = {}): EventFile {
     downloadUrl: "https://example.com/setlist.pdf",
     sizeBytes: 2048,
     mimeType: "application/pdf",
-    uploadedByName: "Jane",
     ...overrides,
-  } as EventFile;
-}
+  });
 
 beforeEach(() => {
   vi.stubGlobal(
@@ -361,38 +360,29 @@ describe("AttachmentList", () => {
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "doc-1" }));
   });
 
-  it("shows a bulk actions menu that deletes the selection with a loader until it completes", async () => {
+  it("removes or deletes the selection from the bulk actions menu", async () => {
     const user = userEvent.setup();
-    let resolveDelete: () => void = () => {};
-    const onDeleteSelected = vi.fn(
-      () =>
-        new Promise<void>((resolve) => {
-          resolveDelete = resolve;
-        }),
-    );
-
+    const onRemoveSelected = vi.fn();
+    const onDeleteSelected = vi.fn();
+    const files = [makeFile(), makeFile({ id: "doc-2", filename: "notes.pdf" })];
     render(
       <AttachmentList
-        files={[makeFile(), makeFile({ id: "doc-2", filename: "chart.pdf" })]}
+        files={files}
         selectedIds={new Set(["doc-1", "doc-2"])}
+        removeLabel="Remove from song"
+        onRemoveSelected={onRemoveSelected}
         onDeleteSelected={onDeleteSelected}
       />,
     );
 
     await user.click(screen.getByRole("button", { name: "Actions for selected files" }));
+    await user.click(await screen.findByText("Remove from song"));
+    expect(onRemoveSelected).toHaveBeenCalledWith(files);
+    expect(onDeleteSelected).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Actions for selected files" }));
     await user.click(await screen.findByText("Delete"));
-
-    expect(await screen.findByText("Delete 2 files?")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Delete" }));
-    expect(onDeleteSelected).toHaveBeenCalledWith([
-      expect.objectContaining({ id: "doc-1" }),
-      expect.objectContaining({ id: "doc-2" }),
-    ]);
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
-
-    resolveDelete();
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(onDeleteSelected).toHaveBeenCalledWith(files);
   });
 
   it("shows duration next to file size when known, and just the size when it isn't", () => {

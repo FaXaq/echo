@@ -4,7 +4,6 @@ import type { FileKind, FileRecord, MediaMetadata } from "../domain/index.js";
 
 export type InsertPendingFileInput = MediaMetadata & {
   id: string;
-  eventId: string | null;
   folderId: string | null;
   uploadedBy: string;
   kind: FileKind;

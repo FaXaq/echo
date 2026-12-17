@@ -15,6 +15,7 @@ function toSongType(value: string | null): SongType | null {
 export function toSong(row: SongRow): Song {
   return {
     id: row.id,
+    folderId: row.folder_id,
     title: row.title,
     artist: row.artist,
     bpm: row.bpm,

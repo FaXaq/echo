@@ -1,8 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { ForbiddenError, NotFoundError } from "@echo/errors";
+import { describe, expect, it, vi } from "vitest";
+import { ConflictError, ForbiddenError, NotFoundError } from "@echo/errors";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
 import { deleteFolder } from "./delete-folder.js";
-import { makeFakeDb, makeFakePermissionChecks, makeFakeS3Storage } from "./test-fixtures.js";
+import {
+  makeFakeDb,
+  makeFakeFindFolderById,
+  makeFakeFolderRecord,
+  makeFakePermissionChecks,
+  makeFakeS3Storage,
+} from "./test-fixtures.js";
 import type { DeleteFolderCascadeCommandPort } from "../infrastructure/index.js";
 
 const scope = createOrganizationScope("org-1");
@@ -18,6 +24,7 @@ describe("deleteFolder", () => {
         {
           db: makeFakeDb(),
           s3Storage: makeFakeS3Storage(),
+          findFolderByIdQuery: makeFakeFindFolderById(),
           deleteFolderCascadeCommand,
           ...makeFakePermissionChecks({
             userHasPermissionInOrganization: async () => ({
@@ -40,12 +47,31 @@ describe("deleteFolder", () => {
         {
           db: makeFakeDb(),
           s3Storage: makeFakeS3Storage(),
+          findFolderByIdQuery: makeFakeFindFolderById(),
           deleteFolderCascadeCommand,
           ...makeFakePermissionChecks(),
         },
         { id: "missing", scope },
       ),
     ).rejects.toBeInstanceOf(NotFoundError);
+  });
+
+  it("refuses to delete a managed folder", async () => {
+    const deleteFolderCascadeCommand = vi.fn(async () => ({ deletedFiles: [] }));
+
+    await expect(
+      deleteFolder(
+        {
+          db: makeFakeDb(),
+          s3Storage: makeFakeS3Storage(),
+          findFolderByIdQuery: makeFakeFindFolderById(makeFakeFolderRecord({ managed: true })),
+          deleteFolderCascadeCommand,
+          ...makeFakePermissionChecks(),
+        },
+        { id: "folder-1", scope },
+      ),
+    ).rejects.toBeInstanceOf(ConflictError);
+    expect(deleteFolderCascadeCommand).not.toHaveBeenCalled();
   });
 
   it("deletes the S3 objects for every hard-deleted file and reports none failed", async () => {
@@ -61,6 +87,7 @@ describe("deleteFolder", () => {
       {
         db: makeFakeDb(),
         s3Storage,
+        findFolderByIdQuery: makeFakeFindFolderById(),
         deleteFolderCascadeCommand,
         ...makeFakePermissionChecks(),
       },
@@ -86,6 +113,7 @@ describe("deleteFolder", () => {
       {
         db: makeFakeDb(),
         s3Storage: failingS3Storage,
+        findFolderByIdQuery: makeFakeFindFolderById(),
         deleteFolderCascadeCommand,
         ...makeFakePermissionChecks(),
       },

@@ -2,11 +2,9 @@ import type { KyselyDB } from "@echo/db";
 import { conflict, forbidden, notFound } from "@echo/errors";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type {
-  FindFileByIdQueryPort,
-  SetSongFileRoleCommandPort,
-} from "@echo/modules/drive/infrastructure";
-import type { Role } from "@echo/modules/drive/domain";
+import type { FindFileByIdQueryPort } from "@echo/modules/drive/infrastructure";
+import type { SongFileRole } from "../domain/index.js";
+import type { SetSongFileRoleCommandPort } from "../infrastructure/index.js";
 
 export async function setSongAudioVersion(
   deps: {
@@ -18,7 +16,7 @@ export async function setSongAudioVersion(
   input: {
     songId: string;
     fileId: string;
-    role: Role;
+    role: SongFileRole;
     userId: string;
     scope: OrganizationScope;
   },

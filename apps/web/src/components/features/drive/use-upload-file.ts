@@ -24,17 +24,16 @@ export function useUploadFile() {
         description: input.destinationLabel,
       });
 
-      if (!input.songId || !input.songAudioRole) return;
+      if (!input.songAudio) return;
       try {
         await setSongAudioVersion(queryClient, {
-          songId: input.songId,
+          ...input.songAudio,
           organizationId: input.organizationId,
           fileId: uploaded.id,
-          role: input.songAudioRole,
         });
         toast.add({
           type: "success",
-          title: input.songAudioRole === "demo" ? t`Set as latest demo` : t`Set as latest final`,
+          title: input.songAudio.role === "demo" ? t`Set as latest demo` : t`Set as latest final`,
         });
       } catch {
         toast.add({ type: "error", title: t`Failed to set audio version` });

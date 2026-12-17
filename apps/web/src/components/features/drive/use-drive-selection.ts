@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { tinykeys } from "tinykeys";
 import {
-  useMoveFileMutation,
+  useMoveFilesMutation,
   useMoveFolderMutation,
   type Folder,
   type OrganizationFile,
@@ -50,7 +50,7 @@ export function useDriveSelection({
   }, []);
 
   const moveFolderMutation = useMoveFolderMutation();
-  const moveFileMutation = useMoveFileMutation();
+  const moveFilesMutation = useMoveFilesMutation();
 
   const toggleSelection = (kind: DriveItemKind, id: string, options: { shiftKey?: boolean }) => {
     const key = selectionKey(kind, id);
@@ -106,61 +106,55 @@ export function useDriveSelection({
 
     if (movingItems.length === 0) return;
 
-    if (movingItems.length === 1) {
-      const item = movingItems[0];
-      if (item.kind === "file") {
-        moveFileMutation.mutate({ id: item.id, organizationId, folderId: target.id });
-      } else {
-        moveFolderMutation.mutate({ id: item.id, organizationId, parentFolderId: target.id });
-      }
-      setSelectedKeys((prev) => {
-        const next = new Set(prev);
-        next.delete(item.key);
-        return next;
+    const files = movingItems.filter((item) => item.kind === "file");
+    const folders = movingItems.filter((item) => item.kind === "folder");
+    const moves: { items: typeof movingItems; result: Promise<unknown> }[] = folders.map(
+      (folder) => ({
+        items: [folder],
+        result: moveFolderMutation.mutateAsync({
+          id: folder.id,
+          organizationId,
+          parentFolderId: target.id,
+        }),
+      }),
+    );
+    if (files.length > 0) {
+      moves.push({
+        items: files,
+        result: moveFilesMutation.mutateAsync({
+          ids: files.map((file) => file.id),
+          fromFolderId: folderId,
+          toFolderId: target.id,
+          organizationId,
+        }),
       });
-      return;
     }
 
-    Promise.allSettled(
-      movingItems.map((item) =>
-        item.kind === "file"
-          ? moveFileMutation.mutateAsync({ id: item.id, organizationId, folderId: target.id })
-          : moveFolderMutation.mutateAsync({
-              id: item.id,
-              organizationId,
-              parentFolderId: target.id,
-            }),
-      ),
-    ).then((results) => {
-      const failedNames: string[] = [];
-      const succeededKeys: SelectionKey[] = [];
-
-      results.forEach((result, index) => {
-        const item = movingItems[index];
-        if (result.status === "fulfilled") {
-          succeededKeys.push(item.key);
-        } else {
-          const name =
-            item.kind === "file"
-              ? visibleFiles.find((file) => file.id === item.id)?.filename
-              : visibleFolders.find((folder) => folder.id === item.id)?.name;
-          failedNames.push(name ?? item.id);
-        }
-      });
+    void Promise.allSettled(moves.map((move) => move.result)).then((results) => {
+      const isMoved = (_: unknown, index: number) => results[index].status === "fulfilled";
+      const moved = moves.filter(isMoved).flatMap((move) => move.items);
+      const failedNames = moves
+        .filter((move, index) => !isMoved(move, index))
+        .flatMap((move) => move.items)
+        .map((item) =>
+          item.kind === "file"
+            ? visibleFiles.find((file) => file.id === item.id)?.filename
+            : visibleFolders.find((folder) => folder.id === item.id)?.name,
+        );
 
       setSelectedKeys((prev) => {
         const next = new Set(prev);
-        succeededKeys.forEach((key) => next.delete(key));
+        moved.forEach((item) => next.delete(item.key));
         return next;
       });
 
-      if (failedNames.length === 0) {
-        toast.add({ title: t`${movingItems.length} items moved`, type: "success" });
-      } else {
+      if (failedNames.length > 0) {
         toast.add({
-          title: t`${succeededKeys.length} of ${movingItems.length} moved — failed: ${failedNames.join(", ")}`,
+          title: t`${moved.length} of ${movingItems.length} moved — failed: ${failedNames.join(", ")}`,
           type: "error",
         });
+      } else if (moved.length > 1) {
+        toast.add({ title: t`${moved.length} items moved`, type: "success" });
       }
     });
   };

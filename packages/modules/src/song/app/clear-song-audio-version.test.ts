@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeDbAdapter } from "@echo/db";
 import { ForbiddenError, NotFoundError } from "@echo/errors";
-import type { ClearSongFileRoleCommandPort } from "@echo/modules/drive/infrastructure";
+import type { ClearSongFileRoleCommandPort } from "../infrastructure/index.js";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
 import { clearSongAudioVersion } from "./clear-song-audio-version.js";
 

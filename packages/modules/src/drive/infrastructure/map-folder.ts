@@ -10,6 +10,7 @@ export function toFolderRecord(row: FolderRow): FolderRecord {
     organizationId: row.organization_id,
     parentFolderId: row.parent_folder_id,
     name: row.name,
+    managed: row.managed,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

@@ -1,14 +1,22 @@
 import type { InsertCalendarEventCommandPortFactory } from "./insert-calendar-event.command.port.js";
+import { createManagedFolder } from "@echo/modules/drive/infrastructure";
+import { eventFolderName, EVENTS_FOLDER_NAME } from "../domain/index.js";
 import { makeSelectCalendarEventByIdQuery } from "./common.js";
 import { toCalendarEvent } from "./map-calendar-event.js";
 
 export const insertCalendarEventCommandFactory: InsertCalendarEventCommandPortFactory =
   () => async (db, scope, input) => {
     return db.transaction().execute(async (trx) => {
+      const folderId = await createManagedFolder(trx, scope, {
+        rootName: EVENTS_FOLDER_NAME,
+        name: eventFolderName(input),
+      });
+
       const { id } = await trx
         .insertInto("calendar_event")
         .values({
           id: input.id,
+          folder_id: folderId,
           title: input.title,
           description: input.description,
           start_date: input.startDate,

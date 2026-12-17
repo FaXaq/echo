@@ -4,6 +4,7 @@ import { toCalendarEvent, type CalendarEventRow } from "./map-calendar-event.js"
 function makeRow(overrides: Partial<CalendarEventRow> = {}): CalendarEventRow {
   return {
     id: "1",
+    folder_id: "folder-1",
     title: "Standup",
     description: null,
     start_date: new Date("2026-08-05T09:00:00Z"),

@@ -32,6 +32,7 @@ describe("updateSong", () => {
     const updateSongCommand: UpdateSongCommandPort = async (_db, _scope, input) => {
       received.push(input);
       return {
+        folderId: "folder-1",
         id: input.id,
         title: input.title,
         artist: input.artist,

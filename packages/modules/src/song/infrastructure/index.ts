@@ -27,3 +27,21 @@ export type {
   ListRecentSongsQueryPort,
 } from "./list-recent-songs.query.port.js";
 export { listRecentSongsQueryFactory } from "./list-recent-songs.query.kysely.js";
+
+export type {
+  ListSongAudioVersionsQueryInput,
+  ListSongAudioVersionsQueryPort,
+} from "./list-song-audio-versions.query.port.js";
+export { listSongAudioVersionsQueryFactory } from "./list-song-audio-versions.query.kysely.js";
+
+export type {
+  SetSongFileRoleInput,
+  SetSongFileRoleCommandPort,
+} from "./set-song-file-role.command.port.js";
+export { setSongFileRoleCommandFactory } from "./set-song-file-role.command.kysely.js";
+
+export type {
+  ClearSongFileRoleInput,
+  ClearSongFileRoleCommandPort,
+} from "./clear-song-file-role.command.port.js";
+export { clearSongFileRoleCommandFactory } from "./clear-song-file-role.command.kysely.js";

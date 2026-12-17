@@ -29,66 +29,6 @@ export type {
 } from "./find-folder-tree-files.query.port.js";
 export { findFolderTreeFilesQueryFactory } from "./find-folder-tree-files.query.kysely.js";
 
-export type {
-  ListFilesByEventQueryInput,
-  ListFilesByEventQueryPort,
-} from "./list-files-by-event.query.port.js";
-export { listFilesByEventQueryFactory } from "./list-files-by-event.query.kysely.js";
-
-export type {
-  ListFilesBySongQueryInput,
-  ListFilesBySongQueryPort,
-} from "./list-files-by-song.query.port.js";
-export { listFilesBySongQueryFactory } from "./list-files-by-song.query.kysely.js";
-
-export type {
-  FindOrphanedFilesForEventQueryInput,
-  FindOrphanedFilesForEventQueryPort,
-} from "./find-orphaned-files-for-event.query.port.js";
-export { findOrphanedFilesForEventQueryFactory } from "./find-orphaned-files-for-event.query.kysely.js";
-
-export type {
-  FindOrphanedFilesForSongQueryInput,
-  FindOrphanedFilesForSongQueryPort,
-} from "./find-orphaned-files-for-song.query.port.js";
-export { findOrphanedFilesForSongQueryFactory } from "./find-orphaned-files-for-song.query.kysely.js";
-
-export type {
-  ListSongAudioVersionsQueryInput,
-  ListSongAudioVersionsQueryPort,
-} from "./list-song-audio-versions.query.port.js";
-export { listSongAudioVersionsQueryFactory } from "./list-song-audio-versions.query.kysely.js";
-
-export type {
-  LinkFileToSongInput,
-  LinkFileToSongCommandPort,
-} from "./link-file-to-song.command.port.js";
-export { linkFileToSongCommandFactory } from "./link-file-to-song.command.kysely.js";
-
-export type {
-  LinkFileToEventInput,
-  LinkFileToEventCommandPort,
-} from "./link-file-to-event.command.port.js";
-export { linkFileToEventCommandFactory } from "./link-file-to-event.command.kysely.js";
-
-export type {
-  SongExistsInOrganizationInput,
-  SongExistsInOrganizationQueryPort,
-} from "./song-exists-in-organization.query.port.js";
-export { songExistsInOrganizationQueryFactory } from "./song-exists-in-organization.query.kysely.js";
-
-export type {
-  SetSongFileRoleInput,
-  SetSongFileRoleCommandPort,
-} from "./set-song-file-role.command.port.js";
-export { setSongFileRoleCommandFactory } from "./set-song-file-role.command.kysely.js";
-
-export type {
-  ClearSongFileRoleInput,
-  ClearSongFileRoleCommandPort,
-} from "./clear-song-file-role.command.port.js";
-export { clearSongFileRoleCommandFactory } from "./clear-song-file-role.command.kysely.js";
-
 export type { ListFilesByOrganizationQueryPort } from "./list-files-by-organization.query.port.js";
 export { listFilesByOrganizationQueryFactory } from "./list-files-by-organization.query.kysely.js";
 
@@ -103,12 +43,6 @@ export type {
   RenameFileByIdCommandPort,
 } from "./rename-file-by-id.command.port.js";
 export { renameFileByIdCommandFactory } from "./rename-file-by-id.command.kysely.js";
-
-export type {
-  MoveFileToFolderInput,
-  MoveFileToFolderCommandPort,
-} from "./move-file-to-folder.command.port.js";
-export { moveFileToFolderCommandFactory } from "./move-file-to-folder.command.kysely.js";
 
 export type { InsertFolderInput, InsertFolderCommandPort } from "./insert-folder.command.port.js";
 export { insertFolderCommandFactory } from "./insert-folder.command.kysely.js";
@@ -191,3 +125,33 @@ export type {
   ListRecentFilesQueryPort,
 } from "./list-recent-files.query.port.js";
 export { listRecentFilesQueryFactory } from "./list-recent-files.query.kysely.js";
+
+export type {
+  AddFilesToFolderInput,
+  AddFilesToFolderCommandPort,
+} from "./add-files-to-folder.command.port.js";
+export { addFilesToFolderCommandFactory } from "./add-files-to-folder.command.kysely.js";
+
+export type {
+  MoveFilesInput,
+  MoveFilesResult,
+  MoveFilesCommandPort,
+} from "./move-files.command.port.js";
+export { moveFilesCommandFactory } from "./move-files.command.kysely.js";
+
+export type {
+  FileFolder,
+  ListFoldersOfFilesQueryInput,
+  ListFoldersOfFilesQueryPort,
+} from "./list-folders-of-files.query.port.js";
+export { listFoldersOfFilesQueryFactory } from "./list-folders-of-files.query.kysely.js";
+
+export type {
+  FolderDeletionPreview,
+  PreviewFolderDeletionQueryInput,
+  PreviewFolderDeletionQueryPort,
+} from "./preview-folder-deletion.query.port.js";
+export { previewFolderDeletionQueryFactory } from "./preview-folder-deletion.query.kysely.js";
+
+export { toFileRecord, type FileRow } from "./map-file.js";
+export { createManagedFolder, deleteManagedFolder, renameManagedFolder } from "./managed-folder.js";

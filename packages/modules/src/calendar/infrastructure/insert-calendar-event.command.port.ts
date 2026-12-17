@@ -9,6 +9,7 @@ export type InsertCalendarEventInput = {
   description: string | null;
   startDate: Date;
   endDate: Date;
+  timeZone: string;
   allDay: boolean;
   color: EventColor;
   type: EventType | null;

@@ -19,6 +19,7 @@ const { db } = makeDbAdapter({
 function makeFakeSong(lyrics: string | null): Song {
   return {
     id: "song-1",
+    folderId: "folder-1",
     title: "Yesterday",
     artist: null,
     bpm: null,

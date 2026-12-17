@@ -1,11 +1,7 @@
-import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import type { RouterOutputs } from "@echo/api/router";
-import {
-  isRawImage,
-  MAX_THUMBNAIL_BYTES,
-  mimeTypeForFile,
-  type Role,
-} from "@echo/modules/drive/domain";
+import { isRawImage, MAX_THUMBNAIL_BYTES, mimeTypeForFile } from "@echo/modules/drive/domain";
+import type { SongFileRole } from "@echo/modules/song/domain";
 import { z } from "zod";
 import { apiClient } from "@/services/api-client";
 import { apiUrl } from "@/lib/api-url";
@@ -21,7 +17,7 @@ import { setUploadDuration, setUploadProgress, startUpload } from "@/lib/upload-
 import { initResourceKey } from "./init-resource-key";
 import { getStorageQuotaQueryOptions } from "./plan";
 
-export const driveSortFieldSchema = z.enum(["name", "event", "updatedAt", "sizeBytes"]);
+export const driveSortFieldSchema = z.enum(["name", "updatedAt", "sizeBytes"]);
 export const driveSortOrderSchema = z.enum(["asc", "desc"]);
 export type DriveSortField = z.infer<typeof driveSortFieldSchema>;
 export type DriveSortOrder = z.infer<typeof driveSortOrderSchema>;
@@ -30,13 +26,23 @@ const { key, getResourceKey } = initResourceKey("drive");
 
 export { key };
 
+const { key: songKey } = initResourceKey("song");
+
+// A song's versions come from the files in its folder, so they go stale with the Drive.
+function invalidateDrive(queryClient: QueryClient) {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: key }),
+    queryClient.invalidateQueries({ queryKey: songKey }),
+  ]);
+}
+
 export const uploadFileMutationKey = ["drive", "uploadFile"] as const;
 
-export type EventFile = RouterOutputs["drive"]["listEventFiles"][number];
-export type SongFile = RouterOutputs["drive"]["listSongFiles"][number];
+export type FolderFile = RouterOutputs["drive"]["listFolderFiles"][number];
 export type OrganizationFile = RouterOutputs["drive"]["listOrganizationFiles"][number];
 export type RecentFile = RouterOutputs["drive"]["listRecentFiles"][number];
 export type Folder = RouterOutputs["drive"]["getFolder"];
+export type FolderDeletionPreview = RouterOutputs["drive"]["previewFolderDeletion"];
 export type FolderContents = RouterOutputs["drive"]["listFolderContents"];
 
 export function getFolderContentsQueryOptions(opts: {
@@ -125,7 +131,7 @@ export function useDeleteFolderMutation({ onSuccess }: { onSuccess?: () => void 
       apiClient.drive.deleteFolder.mutate(input),
     onSuccess: async (_result, input) => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: key }),
+        invalidateDrive(queryClient),
         queryClient.invalidateQueries({
           queryKey: getStorageQuotaQueryOptions({ organizationId: input.organizationId }).queryKey,
         }),
@@ -135,51 +141,46 @@ export function useDeleteFolderMutation({ onSuccess }: { onSuccess?: () => void 
   });
 }
 
-export function useLinkFileToSongMutation({ onSuccess }: { onSuccess?: () => void } = {}) {
+export function useAddFilesToFolderMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: { fileId: string; songId: string; organizationId: string }) =>
-      apiClient.drive.linkFileToSong.mutate(input),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: key });
-      onSuccess?.();
-    },
+    mutationFn: (input: { ids: string[]; folderId: string; organizationId: string }) =>
+      apiClient.drive.addFilesToFolder.mutate(input),
+    onSuccess: () => invalidateDrive(queryClient),
   });
 }
 
-export function useLinkFileToEventMutation({ onSuccess }: { onSuccess?: () => void } = {}) {
+export function useRemoveFilesFromFolderMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: { fileId: string; eventId: string; organizationId: string }) =>
-      apiClient.drive.linkFileToEvent.mutate(input),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: key });
-      onSuccess?.();
-    },
+    mutationFn: (input: { ids: string[]; folderId: string; organizationId: string }) =>
+      apiClient.drive.removeFilesFromFolder.mutate(input),
+    onSuccess: () => invalidateDrive(queryClient),
   });
 }
 
-export function useMoveFileMutation({ onSuccess }: { onSuccess?: () => void } = {}) {
+export function useMoveFilesMutation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: { id: string; organizationId: string; folderId: string | null }) =>
-      apiClient.drive.moveFile.mutate(input),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: key });
-      onSuccess?.();
-    },
+    mutationFn: (input: {
+      ids: string[];
+      fromFolderId: string | null;
+      toFolderId: string | null;
+      organizationId: string;
+    }) => apiClient.drive.moveFiles.mutate(input),
+    onSuccess: () => invalidateDrive(queryClient),
   });
 }
 
-export function getEventFilesQueryOptions(opts: { eventId: string; organizationId: string }) {
+export function getFolderFilesQueryOptions(opts: { folderId: string; organizationId: string }) {
   return queryOptions({
-    queryKey: getResourceKey("listEventFiles", opts),
+    queryKey: getResourceKey("listFolderFiles", opts),
     queryFn: async ({ queryKey, signal }) => {
       const [{ params }] = queryKey;
-      return apiClient.drive.listEventFiles.query(params, { signal });
+      return apiClient.drive.listFolderFiles.query(params, { signal });
     },
     // Presigned download URLs are re-signed on every server call and expire
     // after an hour; keeping this fresh for a few minutes avoids re-fetching
@@ -189,16 +190,26 @@ export function getEventFilesQueryOptions(opts: { eventId: string; organizationI
   });
 }
 
-export function getSongFilesQueryOptions(opts: { songId: string; organizationId: string }) {
+export function getFoldersOfFilesQueryOptions(opts: { ids: string[]; organizationId: string }) {
   return queryOptions({
-    queryKey: getResourceKey("listSongFiles", opts),
+    queryKey: getResourceKey("listFoldersOfFiles", opts),
     queryFn: async ({ queryKey, signal }) => {
       const [{ params }] = queryKey;
-      return apiClient.drive.listSongFiles.query(params, { signal });
+      return apiClient.drive.listFoldersOfFiles.mutate(params, { signal });
     },
-    // Same rationale as getEventFilesQueryOptions: presigned URLs are
-    // re-signed per call and expire after an hour.
-    staleTime: 5 * 60 * 1000,
+  });
+}
+
+export function getFolderDeletionPreviewQueryOptions(opts: {
+  ids: string[];
+  organizationId: string;
+}) {
+  return queryOptions({
+    queryKey: getResourceKey("previewFolderDeletion", opts),
+    queryFn: async ({ queryKey, signal }) => {
+      const [{ params }] = queryKey;
+      return apiClient.drive.previewFolderDeletion.mutate(params, { signal });
+    },
   });
 }
 
@@ -226,13 +237,11 @@ export function getDriveSearchQueryOptions(opts: { organizationId: string; query
 }
 
 export interface UploadFileInput {
-  eventId?: string;
-  songId?: string;
-  folderId?: string | null;
+  folderId: string | null;
   organizationId: string;
   file: File;
   destinationLabel: string;
-  songAudioRole?: Role;
+  songAudio?: { songId: string; role: SongFileRole };
 }
 
 // Best effort: the original still uploads without its derived images.
@@ -267,8 +276,6 @@ export function useUploadFileMutation({
 
       const { fileId, uploadUrl, multipart, previewUploadUrl, thumbnailUploadUrl } =
         await apiClient.drive.createUpload.mutate({
-          eventId: input.eventId,
-          songId: input.songId,
           folderId: input.folderId,
           organizationId: input.organizationId,
           mimeType,
@@ -359,7 +366,7 @@ export function useDeleteFileMutation({ onSuccess }: { onSuccess?: () => void } 
       apiClient.drive.deleteFile.mutate(input),
     onSuccess: async (_result, input) => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: key }),
+        invalidateDrive(queryClient),
         queryClient.invalidateQueries({
           queryKey: getStorageQuotaQueryOptions({ organizationId: input.organizationId }).queryKey,
         }),
