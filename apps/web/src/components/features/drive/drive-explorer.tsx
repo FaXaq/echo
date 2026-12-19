@@ -288,15 +288,17 @@ function DriveExplorerContent({
               onSelectFile={(file) => navigateToFolder(file.folderId)}
             />
             <div className="flex gap-2 items-center">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setCreatingFolder(true)}
-              >
-                <FolderPlus />
-                <span className="hidden md:inline">{t`New Folder`}</span>
-              </Button>
+              {!currentFolder?.managed && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCreatingFolder(true)}
+                >
+                  <FolderPlus />
+                  <span className="hidden md:inline">{t`New Folder`}</span>
+                </Button>
+              )}
               <Button type="button" size="sm" onClick={() => fileInputRef.current?.click()}>
                 <Upload />
                 <span className="hidden md:inline">{t`Upload`}</span>

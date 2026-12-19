@@ -37,12 +37,12 @@ msgstr "{0, plural, one {# file will be permanently deleted:} other {# files wil
 #~ msgstr "{0, plural, one {# file} other {# files}}"
 
 #. placeholder {0}: selectedKeys.size
-#: apps/web/src/components/features/drive/drive-explorer.tsx:482
+#: apps/web/src/components/features/drive/drive-explorer.tsx:484
 msgid "{0, plural, one {# item selected} other {# items selected}}"
 msgstr "{0, plural, one {# item selected} other {# items selected}}"
 
 #. placeholder {0}: visibleFolders.length + visibleFiles.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:474
+#: apps/web/src/components/features/drive/drive-explorer.tsx:476
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# item} other {# items}}"
 
@@ -92,7 +92,7 @@ msgid "{0, plural, one {It will disappear from:} other {They will disappear from
 msgstr "{0, plural, one {It will disappear from:} other {They will disappear from:}}"
 
 #. placeholder {0}: copiedFileIds.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:324
+#: apps/web/src/components/features/drive/drive-explorer.tsx:326
 msgid "{0, plural, one {Paste # file} other {Paste # files}}"
 msgstr "{0, plural, one {Paste # file} other {Paste # files}}"
 
@@ -736,7 +736,7 @@ msgstr "Couldn't delete expense"
 msgid "Couldn't delete file"
 msgstr "Couldn't delete file"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:532
+#: apps/web/src/components/features/drive/drive-explorer.tsx:534
 msgid "Couldn't delete folder"
 msgstr "Couldn't delete folder"
 
@@ -772,7 +772,7 @@ msgstr "Couldn't load attachments"
 msgid "Couldn't load balances"
 msgstr "Couldn't load balances"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:579
+#: apps/web/src/components/features/drive/drive-explorer.tsx:581
 msgid "Couldn't load Drive"
 msgstr "Couldn't load Drive"
 
@@ -841,11 +841,11 @@ msgstr "Couldn't remove from the folder"
 msgid "Couldn't rename column"
 msgstr "Couldn't rename column"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:510
+#: apps/web/src/components/features/drive/drive-explorer.tsx:512
 msgid "Couldn't rename file"
 msgstr "Couldn't rename file"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:501
+#: apps/web/src/components/features/drive/drive-explorer.tsx:503
 msgid "Couldn't rename folder"
 msgstr "Couldn't rename folder"
 
@@ -1461,7 +1461,7 @@ msgstr "Finishing…"
 msgid "Focal length"
 msgstr "Focal length"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:526
+#: apps/web/src/components/features/drive/drive-explorer.tsx:528
 msgid "Folder deleted"
 msgstr "Folder deleted"
 
@@ -1812,7 +1812,7 @@ msgstr "New expense"
 msgid "New folder"
 msgstr "New folder"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:298
+#: apps/web/src/components/features/drive/drive-explorer.tsx:299
 msgid "New Folder"
 msgstr "New Folder"
 
@@ -1902,7 +1902,7 @@ msgstr "No expenses yet"
 msgid "No files will be deleted."
 msgstr "No files will be deleted."
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:464
+#: apps/web/src/components/features/drive/drive-explorer.tsx:466
 #: apps/web/src/components/features/home/suspended-home-sections.tsx:330
 #: apps/web/src/components/ui/attachment-list.tsx:290
 #: apps/web/src/components/ui/attachment-list.tsx:457
@@ -2507,7 +2507,7 @@ msgstr "Select"
 msgid "Select {0}"
 msgstr "Select {0}"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:377
+#: apps/web/src/components/features/drive/drive-explorer.tsx:379
 msgid "Select all"
 msgstr "Select all"
 
@@ -2706,7 +2706,7 @@ msgstr "This file is too large for your plan."
 msgid "This file type can't be previewed here."
 msgstr "This file type can't be previewed here."
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:464
+#: apps/web/src/components/features/drive/drive-explorer.tsx:466
 msgid "This folder is empty"
 msgstr "This folder is empty"
 
@@ -2932,7 +2932,7 @@ msgstr "Upcoming events"
 msgid "Update"
 msgstr "Update"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:302
+#: apps/web/src/components/features/drive/drive-explorer.tsx:304
 msgid "Upload"
 msgstr "Upload"
 
@@ -2947,7 +2947,7 @@ msgstr "Upload a file"
 msgid "Upload failed"
 msgstr "Upload failed"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:309
+#: apps/web/src/components/features/drive/drive-explorer.tsx:311
 #: apps/web/src/components/features/home/suspended-home-sections.tsx:334
 msgid "Upload files"
 msgstr "Upload files"

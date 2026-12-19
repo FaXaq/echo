@@ -40,6 +40,7 @@ export async function moveFolder(
       id: input.parentFolderId,
     });
     if (!targetParent) throw notFound("Folder");
+    if (targetParent.managed) throw conflict("Folders can't be moved here");
 
     const descendantIds = await deps.findFolderDescendantIdsQuery(deps.db, input.scope, {
       id: input.id,
