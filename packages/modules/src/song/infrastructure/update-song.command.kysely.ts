@@ -11,7 +11,6 @@ export const updateSongCommandFactory: UpdateSongCommandPortFactory =
         .select(["title", "folder_id"])
         .where("id", "=", input.id)
         .where("organization_id", "=", scope.organizationId)
-        .forNoKeyUpdate()
         .executeTakeFirst();
       if (!song) return null;
 

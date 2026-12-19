@@ -3,13 +3,11 @@ import type { SetSongFileRoleCommandPortFactory } from "./set-song-file-role.com
 export const setSongFileRoleCommandFactory: SetSongFileRoleCommandPortFactory =
   () => async (db, scope, input) => {
     return db.transaction().execute(async (trx) => {
-      // Locks the song so that two files can't be given the same version.
       const song = await trx
         .selectFrom("song")
         .select("folder_id")
         .where("id", "=", input.songId)
         .where("organization_id", "=", scope.organizationId)
-        .forNoKeyUpdate()
         .executeTakeFirst();
       if (!song) return false;
 

@@ -12,7 +12,6 @@ export const updateCalendarEventCommandFactory: UpdateCalendarEventCommandPortFa
         .select(["title", "start_date", "folder_id"])
         .where("id", "=", input.id)
         .where("organization_id", "=", scope.organizationId)
-        .forNoKeyUpdate()
         .executeTakeFirst();
       if (!event) return null;
 

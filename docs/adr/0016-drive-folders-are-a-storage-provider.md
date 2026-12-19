@@ -17,7 +17,7 @@ This supersedes ADR-0009, and ADR-0012's rule that a file is deleted once nothin
 7. Folder names are stored. Changing a Song's title, or an Event's title or start date, renames its Folder in the same transaction.
 8. A name already taken gets a suffix, `Untitled (2)`, so creating a Song never fails because of its Folder.
 
-A Song or Event and its Folder are created, renamed and deleted in one transaction, opened in the owner's infrastructure command, which calls the helpers of `drive/infrastructure/managed-folder.ts` with `trx`. Those helpers lock the organization's row while they pick a name, because folder names are only kept unique by app code. Rows are deleted before S3 objects: a failed object deletion is logged and leaves an unused object, never a row that points to a missing file.
+A Song or Event and its Folder are created, renamed and deleted in one transaction, opened in the owner's infrastructure command, which calls the helpers of `drive/infrastructure/managed-folder.ts` with `trx`. Rows are deleted before S3 objects: a failed object deletion is logged and leaves an unused object, never a row that points to a missing file.
 
 ## Considered Options
 

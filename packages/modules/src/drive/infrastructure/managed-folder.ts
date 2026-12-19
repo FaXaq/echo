@@ -9,15 +9,6 @@ import { deleteFolderTree } from "./delete-folder-tree.js";
  * that writes the owner, so they are infrastructure-only and have no port.
  */
 
-// Serializes naming per organization: folder names are only kept unique by app code.
-const lockFolderNames = (trx: KyselyDB, scope: OrganizationScope) =>
-  trx
-    .selectFrom("organization")
-    .select("id")
-    .where("id", "=", scope.organizationId)
-    .forNoKeyUpdate()
-    .execute();
-
 async function selectSiblingNames(trx: KyselyDB, parentFolderId: string, exceptId?: string) {
   const rows = await trx
     .selectFrom("folder")
@@ -53,7 +44,6 @@ export async function createManagedFolder(
   scope: OrganizationScope,
   input: { rootName: string; name: string },
 ) {
-  await lockFolderNames(trx, scope);
   const parentFolderId = await findOrCreateManagedRoot(trx, scope, input.rootName);
 
   const id = crypto.randomUUID();
@@ -75,7 +65,6 @@ export async function renameManagedFolder(
   scope: OrganizationScope,
   input: { id: string; name: string },
 ) {
-  await lockFolderNames(trx, scope);
   const folder = await trx
     .selectFrom("folder")
     .select("parent_folder_id")

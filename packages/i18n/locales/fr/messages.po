@@ -62,7 +62,7 @@ msgid "{0, plural, one {Add # file to a folder} other {Add # files to a folder}}
 msgstr "{0, plural, one {Ajouter # fichier à un dossier} other {Ajouter # fichiers à un dossier}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:115
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:119
 msgid "{0, plural, one {Delete # file?} other {Delete # files?}}"
 msgstr "{0, plural, one {Supprimer # fichier ?} other {Supprimer # fichiers ?}}"
 
@@ -77,7 +77,7 @@ msgid "{0, plural, one {File copied} other {# files copied}}"
 msgstr "{0, plural, one {Fichier copié} other {# fichiers copiés}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:91
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:95
 msgid "{0, plural, one {File deleted} other {# files deleted}}"
 msgstr "{0, plural, one {Fichier supprimé} other {# fichiers supprimés}}"
 
@@ -97,7 +97,7 @@ msgid "{0, plural, one {Paste # file} other {Paste # files}}"
 msgstr "{0, plural, one {Coller # fichier} other {Coller # fichiers}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:119
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:123
 msgid "{0, plural, one {This permanently deletes the file. This action cannot be undone.} other {This permanently deletes the files. This action cannot be undone.}}"
 msgstr "{0, plural, one {Cela supprime définitivement le fichier. Cette action est irréversible.} other {Cela supprime définitivement les fichiers. Cette action est irréversible.}}"
 
@@ -127,7 +127,7 @@ msgstr "{0} éléments déplacés"
 #. placeholder {0}: files.length - failedNames.length
 #. placeholder {1}: files.length
 #. placeholder {2}: failedNames.join(", ")
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:99
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:103
 msgid "{0} of {1} deleted — failed: {2}"
 msgstr "{0} sur {1} supprimés — échec : {2}"
 
@@ -711,7 +711,7 @@ msgstr "Impossible d'ajouter au dossier"
 msgid "Couldn't check the files in this folder. Close and try again."
 msgstr "Impossible de vérifier les fichiers de ce dossier. Fermez et réessayez."
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:43
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:47
 msgid "Couldn't check which folders use this. Close and try again."
 msgstr "Impossible de vérifier les dossiers concernés. Fermez et réessayez."
 
@@ -732,7 +732,7 @@ msgstr "Impossible de supprimer la colonne"
 msgid "Couldn't delete expense"
 msgstr "Impossible de supprimer la dépense"
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:98
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:102
 msgid "Couldn't delete file"
 msgstr "Impossible de supprimer le fichier"
 
@@ -975,7 +975,7 @@ msgstr "Jour"
 msgid "Define as"
 msgstr "Définir comme"
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:125
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:129
 #: apps/web/src/components/features/drive/delete-folder-dialog.tsx:32
 #: apps/web/src/components/features/drive/drive-file-row.tsx:80
 #: apps/web/src/components/features/drive/drive-folder-row.tsx:75
@@ -1005,7 +1005,7 @@ msgstr "Supprimer"
 
 #. placeholder {0}: files[0].filename
 #. placeholder {0}: folder?.name ?? ""
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:113
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:117
 #: apps/web/src/components/features/drive/delete-folder-dialog.tsx:30
 msgid "Delete {0}?"
 msgstr "Supprimer {0} ?"
