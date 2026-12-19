@@ -11,8 +11,9 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { formatDuration, formatSize } from "@/lib/file";
+import { folderDisplayPath } from "@/lib/drive-folder-name";
 import { FileUnavailableError, readFileDetails } from "@/lib/file-details";
-import { getFileDownloadUrl } from "@/services/resources/drive";
+import { getFileDownloadUrl, getFoldersOfFilesQueryOptions } from "@/services/resources/drive";
 
 export type FileDetailsTarget = {
   id: string;
@@ -70,6 +71,9 @@ function FileDetailsContent({
       !(queryError instanceof FileUnavailableError) && failureCount < 2,
   });
   const photo = details?.photo;
+  const { data: folders } = useQuery(
+    getFoldersOfFilesQueryOptions({ ids: [file.id], organizationId }),
+  );
 
   return (
     <div className="flex flex-col gap-3">
@@ -104,6 +108,19 @@ function FileDetailsContent({
             >
               {`${photo.latitude.toFixed(5)}, ${photo.longitude.toFixed(5)}`}
             </a>
+          </DetailRow>
+        )}
+        {folders && (
+          <DetailRow label={t`Folders`}>
+            {folders.length === 0 ? (
+              <span className="text-muted-foreground">{t`In no folder`}</span>
+            ) : (
+              <ul className="m-0 list-none p-0">
+                {folders.map((folder) => (
+                  <li key={folder.id}>{folderDisplayPath(t, folder).join(" / ")}</li>
+                ))}
+              </ul>
+            )}
           </DetailRow>
         )}
         <DetailRow label={t`Uploaded by`}>{file.uploadedByName ?? t`Deleted user`}</DetailRow>
