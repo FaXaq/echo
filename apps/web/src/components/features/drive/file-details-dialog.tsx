@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLingui } from "@lingui/react/macro";
+import { Link, useParams } from "@tanstack/react-router";
 import { FileWarning } from "lucide-react";
 import {
   Dialog,
@@ -46,11 +47,14 @@ function DetailRow({ label, children }: { label: string; children: ReactNode }) 
 function FileDetailsContent({
   file,
   organizationId,
+  onNavigate,
 }: {
   file: FileDetailsTarget;
   organizationId: string;
+  onNavigate: () => void;
 }) {
   const { t, i18n } = useLingui();
+  const { projectSlug } = useParams({ from: "/projects/$projectSlug" });
   const formatDate = (date: string | Date) =>
     new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium", timeStyle: "short" }).format(
       new Date(date),
@@ -117,7 +121,16 @@ function FileDetailsContent({
             ) : (
               <ul className="m-0 list-none p-0">
                 {folders.map((folder) => (
-                  <li key={folder.id}>{folderDisplayPath(t, folder).join(" / ")}</li>
+                  <li key={folder.id}>
+                    <Link
+                      to="/projects/$projectSlug/drive/$folderId"
+                      params={{ projectSlug, folderId: folder.id }}
+                      onClick={onNavigate}
+                      className="underline-offset-2 hover:underline"
+                    >
+                      {folderDisplayPath(t, folder).join(" / ")}
+                    </Link>
+                  </li>
                 ))}
               </ul>
             )}
@@ -164,7 +177,13 @@ export function FileDetailsDialog({
           <DialogTitle className="break-all">{file?.filename}</DialogTitle>
           <DialogDescription className="sr-only">{file?.filename}</DialogDescription>
         </DialogHeader>
-        {file && <FileDetailsContent file={file} organizationId={organizationId} />}
+        {file && (
+          <FileDetailsContent
+            file={file}
+            organizationId={organizationId}
+            onNavigate={() => onOpenChange(false)}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

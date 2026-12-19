@@ -430,7 +430,7 @@ msgstr "An unexpected error occurred. An error report has been sent to the techn
 #~ msgid "An unexpected error occurred. Reloading the page usually fixes it."
 #~ msgstr "An unexpected error occurred. Reloading the page usually fixes it."
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:91
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:95
 msgid "Aperture"
 msgstr "Aperture"
 
@@ -579,7 +579,7 @@ msgstr "By exact amounts"
 msgid "Calendar"
 msgstr "Calendar"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:89
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:93
 msgid "Camera"
 msgstr "Camera"
 
@@ -863,7 +863,7 @@ msgstr "Couldn't move card"
 msgid "Couldn't move song"
 msgstr "Couldn't move song"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:144
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:157
 msgid "Couldn't read more details from this file."
 msgstr "Couldn't read more details from this file."
 
@@ -1101,7 +1101,7 @@ msgstr "Delete song?"
 #~ msgstr "Delete this folder?"
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:135
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:126
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:139
 #: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:58
 #: apps/web/src/components/ui/event-calendar/event-detail.tsx:81
 #: apps/web/src/components/ui/playlist/playlist-detail.tsx:68
@@ -1188,7 +1188,7 @@ msgstr "Drop an audio file"
 msgid "Drop files to upload"
 msgstr "Drop files to upload"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:84
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:88
 msgid "Duration"
 msgstr "Duration"
 
@@ -1491,7 +1491,7 @@ msgstr "Final"
 msgid "Finishing…"
 msgstr "Finishing…"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:98
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:102
 msgid "Focal length"
 msgstr "Focal length"
 
@@ -1500,7 +1500,7 @@ msgstr "Focal length"
 #~ msgstr "Folder deleted"
 
 #: apps/web/src/components/features/drive/drive-search-combobox.tsx:108
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:114
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:118
 msgid "Folders"
 msgstr "Folders"
 
@@ -1518,7 +1518,7 @@ msgstr "Forgot password"
 msgid "Forgot your password?"
 msgstr "Forgot your password?"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:81
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:85
 msgid "Format"
 msgstr "Format"
 
@@ -1594,7 +1594,7 @@ msgstr "Hide"
 msgid "Home"
 msgstr "Home"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:116
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:120
 msgid "In no folder"
 msgstr "In no folder"
 
@@ -1723,7 +1723,7 @@ msgstr "Link copied to clipboard"
 #~ msgid "Linked files"
 #~ msgstr "Linked files"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:102
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:106
 #: apps/web/src/components/ui/event-calendar/event-detail.tsx:115
 msgid "Location"
 msgstr "Location"
@@ -2337,7 +2337,7 @@ msgstr "Purple"
 msgid "Reach"
 msgstr "Reach"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:134
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:147
 msgid "Reading file details…"
 msgstr "Reading file details…"
 
@@ -2443,7 +2443,7 @@ msgstr "Resend code"
 msgid "Reset password"
 msgstr "Reset password"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:87
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:91
 msgid "Resolution"
 msgstr "Resolution"
 
@@ -2613,7 +2613,7 @@ msgstr "Settle up"
 msgid "Share"
 msgstr "Share"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:94
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:98
 msgid "Shutter speed"
 msgstr "Shutter speed"
 
@@ -2626,7 +2626,7 @@ msgid "Sign up failed"
 msgstr "Sign up failed"
 
 #: apps/web/src/components/features/drive/drive-table-columns.tsx:50
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:82
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:86
 msgid "Size"
 msgstr "Size"
 
@@ -2709,7 +2709,7 @@ msgstr "Storage"
 msgid "Summary"
 msgstr "Summary"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:100
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:104
 msgid "Taken on"
 msgstr "Taken on"
 
@@ -2741,7 +2741,7 @@ msgstr "This code has expired, request a new one"
 msgid "This event doesn't exist or has been deleted."
 msgstr "This event doesn't exist or has been deleted."
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:140
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:153
 msgid "This file couldn't be loaded. It may be missing from storage."
 msgstr "This file couldn't be loaded. It may be missing from storage."
 
@@ -3029,11 +3029,11 @@ msgid "Uploaded"
 msgstr "Uploaded"
 
 #: apps/web/src/components/features/drive/drive-table-columns.tsx:33
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:126
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:139
 msgid "Uploaded by"
 msgstr "Uploaded by"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:128
+#: apps/web/src/components/features/drive/file-details-dialog.tsx:141
 msgid "Uploaded on"
 msgstr "Uploaded on"
 
