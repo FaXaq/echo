@@ -736,7 +736,7 @@ msgstr "Couldn't delete expense"
 msgid "Couldn't delete file"
 msgstr "Couldn't delete file"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:534
+#: apps/web/src/components/features/drive/drive-explorer.tsx:539
 msgid "Couldn't delete folder"
 msgstr "Couldn't delete folder"
 
@@ -772,7 +772,7 @@ msgstr "Couldn't load attachments"
 msgid "Couldn't load balances"
 msgstr "Couldn't load balances"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:581
+#: apps/web/src/components/features/drive/drive-explorer.tsx:586
 msgid "Couldn't load Drive"
 msgstr "Couldn't load Drive"
 
@@ -1461,7 +1461,7 @@ msgstr "Finishing…"
 msgid "Focal length"
 msgstr "Focal length"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:528
+#: apps/web/src/components/features/drive/drive-explorer.tsx:533
 msgid "Folder deleted"
 msgstr "Folder deleted"
 

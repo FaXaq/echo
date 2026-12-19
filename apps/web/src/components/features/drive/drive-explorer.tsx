@@ -524,7 +524,12 @@ function DriveExplorerContent({
         folder={deletingFolder}
         organizationId={organizationId}
         onOpenChange={(open) => !open && setDeletingFolder(null)}
-        onConfirm={({ id }) =>
+        onConfirm={({ id }) => {
+          setSelectedKeys((prev) => {
+            const next = new Set(prev);
+            next.delete(selectionKey("folder", id));
+            return next;
+          });
           scheduleDelete(id, t`Folder deleted`, () =>
             deleteFolderMutation.mutate(
               { id, organizationId },
@@ -535,8 +540,8 @@ function DriveExplorerContent({
                 },
               },
             ),
-          )
-        }
+          );
+        }}
       />
 
       <DeleteFilesDialog
