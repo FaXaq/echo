@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -6,7 +6,6 @@ import { useTable } from "@tanstack/react-table";
 import { Plural, useLingui } from "@lingui/react/macro";
 import { DragDropProvider } from "@dnd-kit/react";
 import { ClipboardPaste, FolderPlus, Upload } from "lucide-react";
-import { tinykeys } from "tinykeys";
 import {
   AttachmentCarouselDialog,
   type CarouselAttachment,
@@ -246,21 +245,6 @@ function DriveExplorerContent({
     });
   };
   const pasteInto = (folder: Folder) => void addFilesToFolder(copiedFileIds, folder);
-
-  useEffect(() => {
-    return tinykeys(window, {
-      "$mod+c": (event) => {
-        if (window.getSelection()?.toString() || selectedFiles.length === 0) return;
-        event.preventDefault();
-        copyFiles(selectedFiles);
-      },
-      "$mod+v": (event) => {
-        if (!currentFolder || copiedFileIds.length === 0) return;
-        event.preventDefault();
-        pasteInto(currentFolder);
-      },
-    });
-  });
 
   const selectionActions: SelectionActions = {
     downloadDisabledReason,
