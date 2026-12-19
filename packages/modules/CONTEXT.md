@@ -28,7 +28,7 @@ The storage provider of an Organization: its Files, arranged into Folders. It kn
 _Avoid_: File browser
 
 **Folder**:
-A named container for Files and other Folders, nestable arbitrarily deep, scoped only to the Organization. The hierarchy root is implicit: a `null` parent on a Folder, or no Folder at all for a File. Names are unique per parent, ignoring case. A Folder is **managed** when a domain element owns it (a Song's or an Event's Folder, and the "Songs" and "Events" Folders that hold them): it can't be renamed, moved or deleted through the Drive, but users can add files and subfolders to it.
+A named container for Files and other Folders, nestable arbitrarily deep, scoped only to the Organization. The hierarchy root is implicit: a `null` parent on a Folder, or no Folder at all for a File. Names are unique per parent, ignoring case. A Folder is **managed** when a domain element owns it (a Song's or an Event's Folder, and the "Songs" and "Events" Folders that hold them, created with the Organization): it can't be renamed, moved or deleted through the Drive, but users can add files and subfolders to it.
 _Avoid_: Directory
 
 **Duration**:

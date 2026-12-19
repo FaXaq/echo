@@ -22,10 +22,11 @@ The Drive is a storage provider (ADR-0016): it knows about files and folders, an
 
 ### Give a domain element a folder
 
-1. Add `folder_id NOT NULL UNIQUE` to its table, with a foreign key to `folder` `ON DELETE RESTRICT`. `RESTRICT` also blocks deleting a parent folder; the Drive turns that error into a conflict.
-2. In the element's own insert, update and delete commands, call `createManagedFolder`, `renameManagedFolder` and `deleteManagedFolder` from [`infrastructure/managed-folder.ts`](./infrastructure/managed-folder.ts) with the same `trx`.
-3. After the transaction commits, pass the files returned by `deleteManagedFolder` to `deleteFileObjects`.
-4. In the web app, render `SuspendedFolderAttachments` with the folder id and a "Remove from …" label.
+1. Give it a root folder: add its name to `onOrganizationCreated` in `apps/api/src/adapters/auth/auth.ts` and `apps/cli/src/adapters/auth.ts`, which create the roots with every new organization, and create the root for existing organizations in the migration.
+2. Add `folder_id NOT NULL UNIQUE` to its table, with a foreign key to `folder` `ON DELETE RESTRICT`. `RESTRICT` also blocks deleting a parent folder; the Drive turns that error into a conflict.
+3. In the element's own insert, update and delete commands, call `createManagedFolder`, `renameManagedFolder` and `deleteManagedFolder` from [`infrastructure/managed-folder.ts`](./infrastructure/managed-folder.ts) with the same `trx`.
+4. After the transaction commits, pass the files returned by `deleteManagedFolder` to `deleteFileObjects`.
+5. In the web app, render `SuspendedFolderAttachments` with the folder id and a "Remove from …" label.
 
 Nothing in this module changes.
 

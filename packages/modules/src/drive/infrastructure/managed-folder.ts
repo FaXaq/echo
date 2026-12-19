@@ -1,7 +1,6 @@
 import type { KyselyDB } from "@echo/db";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 import { uniqueFolderName } from "../domain/index.js";
-import { makeSelectFolderByParentAndNameQuery } from "./common.js";
 import { deleteFolderTree } from "./delete-folder-tree.js";
 
 /*
@@ -18,25 +17,34 @@ async function selectSiblingNames(trx: KyselyDB, parentFolderId: string, exceptI
   return rows.filter((row) => row.id !== exceptId).map((row) => row.name);
 }
 
-async function findOrCreateManagedRoot(trx: KyselyDB, scope: OrganizationScope, name: string) {
-  const existing = await makeSelectFolderByParentAndNameQuery(trx)(scope, null, name);
-  if (existing) {
-    if (!existing.managed) {
-      await trx
-        .updateTable("folder")
-        .set({ managed: true })
-        .where("id", "=", existing.id)
-        .execute();
-    }
-    return existing.id;
-  }
-
-  const id = crypto.randomUUID();
-  await trx
+export async function createManagedRoots(
+  db: KyselyDB,
+  scope: OrganizationScope,
+  input: { names: string[] },
+) {
+  await db
     .insertInto("folder")
-    .values({ id, organization_id: scope.organizationId, name, managed: true })
+    .values(
+      input.names.map((name) => ({
+        id: crypto.randomUUID(),
+        organization_id: scope.organizationId,
+        name,
+        managed: true,
+      })),
+    )
     .execute();
-  return id;
+}
+
+async function selectManagedRootId(trx: KyselyDB, scope: OrganizationScope, name: string) {
+  const root = await trx
+    .selectFrom("folder")
+    .select("id")
+    .where("organization_id", "=", scope.organizationId)
+    .where("parent_folder_id", "is", null)
+    .where("managed", "=", true)
+    .where("name", "=", name)
+    .executeTakeFirstOrThrow();
+  return root.id;
 }
 
 export async function createManagedFolder(
@@ -44,7 +52,7 @@ export async function createManagedFolder(
   scope: OrganizationScope,
   input: { rootName: string; name: string },
 ) {
-  const parentFolderId = await findOrCreateManagedRoot(trx, scope, input.rootName);
+  const parentFolderId = await selectManagedRootId(trx, scope, input.rootName);
 
   const id = crypto.randomUUID();
   await trx

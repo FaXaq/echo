@@ -154,4 +154,9 @@ export type {
 export { previewFolderDeletionQueryFactory } from "./preview-folder-deletion.query.kysely.js";
 
 export { toFileRecord, type FileRow } from "./map-file.js";
-export { createManagedFolder, deleteManagedFolder, renameManagedFolder } from "./managed-folder.js";
+export {
+  createManagedFolder,
+  createManagedRoots,
+  deleteManagedFolder,
+  renameManagedFolder,
+} from "./managed-folder.js";
