@@ -160,9 +160,9 @@ export function FolderRow({
             )}
           </div>
         </TableCell>
-        <TableCell />
+        <TableCell className="text-muted-foreground">—</TableCell>
         <TableCell className="text-muted-foreground">{formatDate(folder.updatedAt)}</TableCell>
-        <TableCell />
+        <TableCell className="text-muted-foreground">—</TableCell>
         <TableCell>
           <DropdownMenu>
             <DropdownMenuTrigger
