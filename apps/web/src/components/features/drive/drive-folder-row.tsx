@@ -64,16 +64,17 @@ export function FolderRow({
   });
   const showDragBadge = isDragging && selected && selectionCount > 1;
   const isBulkSelected = selected && selectionCount > 1;
+  // Its song or event renames and deletes a managed folder.
+  const editActions: RowAction[] = folder.managed
+    ? []
+    : [
+        { icon: Pen, label: t`Rename`, onClick: onRename },
+        { icon: Trash, label: t`Delete`, onClick: onDelete, variant: "destructive" },
+      ];
   const actions: RowAction[] = [
     { icon: Download, label: t`Download`, onClick: onDownload },
     ...(onPaste ? [{ icon: ClipboardPaste, label: t`Paste here`, onClick: onPaste }] : []),
-    // Its song or event renames and deletes a managed folder.
-    ...(folder.managed
-      ? []
-      : [
-          { icon: Pen, label: t`Rename`, onClick: onRename },
-          { icon: Trash, label: t`Delete`, onClick: onDelete, variant: "destructive" as const },
-        ]),
+    ...editActions,
   ];
   const [isOsDropTarget, setIsOsDropTarget] = useState(false);
   const osDragDepthRef = useRef(0);
