@@ -64,7 +64,6 @@ export function FolderRow({
   });
   const showDragBadge = isDragging && selected && selectionCount > 1;
   const isBulkSelected = selected && selectionCount > 1;
-  // Its song or event renames and deletes a managed folder.
   const editActions: RowAction[] = folder.managed
     ? []
     : [

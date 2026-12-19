@@ -19,7 +19,6 @@ export const listFolderContentsQueryFactory: ListFolderContentsQueryPortFactory 
       input.folderId === null
         ? folderQuery.where("parent_folder_id", "is", null)
         : folderQuery.where("parent_folder_id", "=", input.folderId);
-    // Folders have no size, so sorting by size falls back to their name.
     const folderSortColumn = input.sort.field === "updatedAt" ? "updated_at" : "name";
     folderQuery = folderQuery.orderBy(folderSortColumn, input.sort.order);
 

@@ -1,7 +1,6 @@
 import type { KyselyDB } from "@echo/db";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 
-// null is the Drive root, which holds the files that are in no folder.
 export type MoveFilesInput = {
   ids: string[];
   fromFolderId: string | null;
