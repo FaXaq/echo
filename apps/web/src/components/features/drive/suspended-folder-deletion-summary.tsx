@@ -8,21 +8,24 @@ import { NameList } from "./name-list";
 
 interface FolderDeletionSummaryProps {
   folderIds: string[];
+  /** Files deleted alongside the folders, listed with the files the folders take with them. */
+  alsoDeletedFiles?: { id: string; filename: string }[];
   organizationId: string;
   onReadyChange: (ready: boolean) => void;
 }
 
 function FolderDeletionSummaryContent({
   folderIds,
+  alsoDeletedFiles = [],
   organizationId,
   onReadyChange,
 }: FolderDeletionSummaryProps) {
-  const {
-    data: { subfolders, deletedFiles, keptFiles },
-  } = useSuspenseQuery({
+  const { data } = useSuspenseQuery({
     ...getFolderDeletionPreviewQueryOptions({ ids: folderIds, organizationId }),
     gcTime: 0,
   });
+  const { subfolders, keptFiles } = data;
+  const deletedFiles = [...alsoDeletedFiles, ...data.deletedFiles];
 
   useEffect(() => {
     onReadyChange(true);

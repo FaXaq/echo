@@ -49,7 +49,7 @@ function FileFoldersError() {
   );
 }
 
-function SuspendedFileFolders(props: FileFoldersProps) {
+export function SuspendedFileFolders(props: FileFoldersProps) {
   return (
     <ErrorBoundary FallbackComponent={FileFoldersError}>
       <Suspense fallback={<Skeleton className="h-10 w-full" />}>
