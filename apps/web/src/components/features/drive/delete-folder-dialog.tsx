@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useLingui } from "@lingui/react/macro";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { getFolderDeletionPreviewQueryOptions, type Folder } from "@/services/resources/drive";
-import { FolderDeletionSummary } from "./folder-deletion-summary";
+import type { Folder } from "@/services/resources/drive";
+import { SuspendedFolderDeletionSummary } from "./suspended-folder-deletion-summary";
 
 export function DeleteFolderDialog({
   folder: requestedFolder,
@@ -18,20 +17,10 @@ export function DeleteFolderDialog({
 }) {
   const { t } = useLingui();
   const [folder, setFolder] = useState(requestedFolder);
+  const [isReady, setIsReady] = useState(false);
   useEffect(() => {
     if (requestedFolder) setFolder(requestedFolder);
   }, [requestedFolder]);
-
-  const {
-    data: preview,
-    isFetching,
-    isError,
-  } = useQuery({
-    ...getFolderDeletionPreviewQueryOptions({ ids: folder ? [folder.id] : [], organizationId }),
-    enabled: requestedFolder !== null && folder !== null,
-    staleTime: 0,
-  });
-  const upToDatePreview = isFetching ? undefined : preview;
 
   return (
     <ConfirmDialog
@@ -41,12 +30,19 @@ export function DeleteFolderDialog({
       title={t`Delete ${folder?.name ?? ""}?`}
       description={t`This permanently deletes the folder. This action cannot be undone.`}
       confirmLabel={t`Delete`}
-      confirmDisabled={!upToDatePreview || isError}
+      confirmDisabled={!isReady}
       onConfirm={() => {
         if (folder) onConfirm(folder);
       }}
     >
-      <FolderDeletionSummary preview={upToDatePreview} isError={isError} />
+      {folder && (
+        <SuspendedFolderDeletionSummary
+          key={folder.id}
+          folderId={folder.id}
+          organizationId={organizationId}
+          onReadyChange={setIsReady}
+        />
+      )}
     </ConfirmDialog>
   );
 }

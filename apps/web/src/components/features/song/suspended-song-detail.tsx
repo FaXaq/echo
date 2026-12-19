@@ -21,7 +21,7 @@ import {
   useUpdateSongMutation,
 } from "@/services/resources/song";
 import { useSyncPageMeta } from "@/contexts/page-meta";
-import { OwnedFolderDeletion } from "@/components/features/drive/owned-folder-deletion";
+import { SuspendedFolderDeletionSummary } from "@/components/features/drive/suspended-folder-deletion-summary";
 import { SuspendedSongAttachments } from "./suspended-song-attachments";
 import { SuspendedSongAudioVersions } from "./suspended-song-audio-versions";
 
@@ -118,7 +118,7 @@ function SongDetailContent({ songId, organizationId, pathname, onBack }: Suspend
         onDelete={handleDelete}
         deleteDisabled={!canDelete}
         deleteSummary={
-          <OwnedFolderDeletion
+          <SuspendedFolderDeletionSummary
             folderId={song.folderId}
             organizationId={organizationId}
             onReadyChange={setCanDelete}

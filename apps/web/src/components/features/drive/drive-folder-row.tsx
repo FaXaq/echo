@@ -48,7 +48,6 @@ export function FolderRow({
   onRename: () => void;
   onDelete: () => void;
   onDownload: () => void;
-  /** Absent while no files are copied. */
   onPaste?: () => void;
   selectionActions: SelectionActions;
   onOsFilesDropped: (dataTransfer: DataTransfer) => void;

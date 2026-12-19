@@ -52,7 +52,6 @@ export function FileRow({
   onRename: () => void;
   onCopy: () => void;
   onAddToFolder: () => void;
-  /** Absent at the root of the Drive, where a file is in no folder. */
   onRemoveFromFolder?: () => void;
   onShowDetails: () => void;
   onDelete: () => void;

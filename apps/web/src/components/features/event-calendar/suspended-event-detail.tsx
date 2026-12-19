@@ -23,7 +23,7 @@ import {
 } from "@/services/resources/playlist";
 import { fromViewEvent, toViewEvent } from "@/lib/calendar-events";
 import { useSyncPageMeta } from "@/contexts/page-meta";
-import { OwnedFolderDeletion } from "@/components/features/drive/owned-folder-deletion";
+import { SuspendedFolderDeletionSummary } from "@/components/features/drive/suspended-folder-deletion-summary";
 import { SuspendedEventAttachments } from "./suspended-event-attachments";
 import { PlaylistPickerCombobox } from "@/components/features/playlist/playlist-picker-combobox";
 import { SuspendedPlaylistSongs } from "@/components/features/playlist/suspended-playlist-songs";
@@ -118,7 +118,7 @@ function EventDetailContent({
       .catch(() => toast.add({ type: "error", title: t`Couldn't delete the event` }));
   };
   const deleteSummary = (
-    <OwnedFolderDeletion
+    <SuspendedFolderDeletionSummary
       folderId={event.folderId}
       organizationId={organizationId}
       onReadyChange={setCanDelete}

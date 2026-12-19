@@ -137,7 +137,6 @@ export type FolderPath = { path: string[]; rootManaged: boolean };
 
 export type DeletedFile = { id: string; s3Key: string; mimeType: string };
 
-/* Folder names are unique per parent, ignoring case */
 export function uniqueFolderName(name: string, takenNames: string[]) {
   const taken = new Set(takenNames.map((takenName) => takenName.toLowerCase()));
   const base = name.trim() || "Untitled";

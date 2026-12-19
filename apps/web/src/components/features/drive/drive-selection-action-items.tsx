@@ -12,7 +12,6 @@ export type SelectionActions = {
   filesOnlyReason: string | null;
   onCopy: () => void;
   onAddToFolder: () => void;
-  /** Absent at the root of the Drive. */
   onRemoveFromFolder?: () => void;
   onDelete: () => void;
   onClear: () => void;

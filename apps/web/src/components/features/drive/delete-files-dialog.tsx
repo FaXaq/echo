@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { Suspense, useEffect, useState } from "react";
+import { ErrorBoundary } from "react-error-boundary";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -7,6 +8,56 @@ import { toast } from "@/components/ui/toast";
 import { folderDisplayPath } from "@/lib/drive-folder-name";
 import { getFoldersOfFilesQueryOptions, useDeleteFileMutation } from "@/services/resources/drive";
 import { NameList } from "./name-list";
+
+interface FileFoldersProps {
+  files: { id: string; filename: string }[];
+  organizationId: string;
+  onReadyChange: (ready: boolean) => void;
+}
+
+function FileFoldersContent({ files, organizationId, onReadyChange }: FileFoldersProps) {
+  const { t } = useLingui();
+  const { data: folders } = useSuspenseQuery({
+    ...getFoldersOfFilesQueryOptions({ ids: files.map((file) => file.id), organizationId }),
+    gcTime: 0,
+  });
+
+  useEffect(() => {
+    onReadyChange(true);
+    return () => onReadyChange(false);
+  }, [onReadyChange]);
+
+  return (
+    <NameList
+      title={
+        <Plural
+          value={files.length}
+          one="It will disappear from:"
+          other="They will disappear from:"
+        />
+      }
+      items={folders.map((folder) => [folder.id, folderDisplayPath(t, folder).join(" / ")])}
+    />
+  );
+}
+
+function FileFoldersError() {
+  return (
+    <p role="alert" className="m-0 text-sm text-destructive">
+      <Trans>Couldn't check which folders use this. Close and try again.</Trans>
+    </p>
+  );
+}
+
+function SuspendedFileFolders(props: FileFoldersProps) {
+  return (
+    <ErrorBoundary FallbackComponent={FileFoldersError}>
+      <Suspense fallback={<Skeleton className="h-10 w-full" />}>
+        <FileFoldersContent {...props} />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
 
 export function DeleteFilesDialog({
   files: requestedFiles,
@@ -29,15 +80,7 @@ export function DeleteFilesDialog({
     if (requestedFiles.length > 0) setFiles(requestedFiles);
   }, [requestedFiles]);
 
-  const {
-    data: folders,
-    isFetching,
-    isError,
-  } = useQuery({
-    ...getFoldersOfFilesQueryOptions({ ids: files.map((file) => file.id), organizationId }),
-    enabled: open && files.length > 0,
-    staleTime: 0,
-  });
+  const [isReady, setIsReady] = useState(false);
 
   const deleteAll = async () => {
     const results = await Promise.allSettled(
@@ -84,25 +127,15 @@ export function DeleteFilesDialog({
         />
       }
       confirmLabel={t`Delete`}
-      confirmDisabled={!folders || isFetching || isError}
+      confirmDisabled={!isReady}
       onConfirm={deleteAll}
     >
-      {isError ? (
-        <p role="alert" className="m-0 text-sm text-destructive">
-          <Trans>Couldn't check which folders use this. Close and try again.</Trans>
-        </p>
-      ) : !folders || isFetching ? (
-        <Skeleton className="h-10 w-full" />
-      ) : (
-        <NameList
-          title={
-            <Plural
-              value={files.length}
-              one="It will disappear from:"
-              other="They will disappear from:"
-            />
-          }
-          items={folders.map((folder) => [folder.id, folderDisplayPath(t, folder).join(" / ")])}
+      {files.length > 0 && (
+        <SuspendedFileFolders
+          key={files.map((file) => file.id).join()}
+          files={files}
+          organizationId={organizationId}
+          onReadyChange={setIsReady}
         />
       )}
     </ConfirmDialog>

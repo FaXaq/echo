@@ -22,12 +22,12 @@ msgid "- {amount}"
 msgstr "- {amount}"
 
 #. placeholder {0}: keptFiles.length
-#: apps/web/src/components/features/drive/folder-deletion-summary.tsx:51
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:61
 msgid "{0, plural, one {# file will be kept, because it's also in another folder:} other {# files will be kept, because they're also in other folders:}}"
 msgstr "{0, plural, one {# fichier sera conservé, car il est aussi dans un autre dossier :} other {# fichiers seront conservés, car ils sont aussi dans d'autres dossiers :}}"
 
 #. placeholder {0}: deletedFiles.length
-#: apps/web/src/components/features/drive/folder-deletion-summary.tsx:41
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:51
 msgid "{0, plural, one {# file will be permanently deleted:} other {# files will be permanently deleted:}}"
 msgstr "{0, plural, one {# fichier sera supprimé définitivement :} other {# fichiers seront supprimés définitivement :}}"
 
@@ -52,7 +52,7 @@ msgid "{0, plural, one {# song} other {# songs}}"
 msgstr "{0, plural, one {# morceau} other {# morceaux}}"
 
 #. placeholder {0}: subfolders.length
-#: apps/web/src/components/features/drive/folder-deletion-summary.tsx:26
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:36
 msgid "{0, plural, one {# subfolder will be deleted:} other {# subfolders will be deleted:}}"
 msgstr "{0, plural, one {# sous-dossier sera supprimé :} other {# sous-dossiers seront supprimés :}}"
 
@@ -62,7 +62,7 @@ msgid "{0, plural, one {Add # file to a folder} other {Add # files to a folder}}
 msgstr "{0, plural, one {Ajouter # fichier à un dossier} other {Ajouter # fichiers à un dossier}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:76
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:115
 msgid "{0, plural, one {Delete # file?} other {Delete # files?}}"
 msgstr "{0, plural, one {Supprimer # fichier ?} other {Supprimer # fichiers ?}}"
 
@@ -77,7 +77,7 @@ msgid "{0, plural, one {File copied} other {# files copied}}"
 msgstr "{0, plural, one {Fichier copié} other {# fichiers copiés}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:52
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:91
 msgid "{0, plural, one {File deleted} other {# files deleted}}"
 msgstr "{0, plural, one {Fichier supprimé} other {# fichiers supprimés}}"
 
@@ -87,7 +87,7 @@ msgid "{0, plural, one {File removed} other {# files removed}}"
 msgstr "{0, plural, one {Fichier retiré} other {# fichiers retirés}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:99
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:33
 msgid "{0, plural, one {It will disappear from:} other {They will disappear from:}}"
 msgstr "{0, plural, one {Il disparaîtra de :} other {Ils disparaîtront de :}}"
 
@@ -97,7 +97,7 @@ msgid "{0, plural, one {Paste # file} other {Paste # files}}"
 msgstr "{0, plural, one {Coller # fichier} other {Coller # fichiers}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:80
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:119
 msgid "{0, plural, one {This permanently deletes the file. This action cannot be undone.} other {This permanently deletes the files. This action cannot be undone.}}"
 msgstr "{0, plural, one {Cela supprime définitivement le fichier. Cette action est irréversible.} other {Cela supprime définitivement les fichiers. Cette action est irréversible.}}"
 
@@ -127,7 +127,7 @@ msgstr "{0} éléments déplacés"
 #. placeholder {0}: files.length - failedNames.length
 #. placeholder {1}: files.length
 #. placeholder {2}: failedNames.join(", ")
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:60
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:99
 msgid "{0} of {1} deleted — failed: {2}"
 msgstr "{0} sur {1} supprimés — échec : {2}"
 
@@ -271,8 +271,8 @@ msgstr "Actions"
 
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
-#: apps/web/src/components/features/drive/drive-file-row.tsx:150
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:176
+#: apps/web/src/components/features/drive/drive-file-row.tsx:149
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:175
 #: apps/web/src/components/ui/attachment-list.tsx:393
 #: apps/web/src/components/ui/attachment-list.tsx:558
 msgid "Actions for {0}"
@@ -334,8 +334,8 @@ msgstr "Ajoutez des chansons avec le bouton +."
 msgid "Add the setlist you'll play with the + button."
 msgstr "Ajoutez la setlist que vous jouerez avec le bouton +."
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:76
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:75
+#: apps/web/src/components/features/drive/drive-file-row.tsx:75
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:74
 #: apps/web/src/components/ui/attachment-list.tsx:207
 msgid "Add to a folder"
 msgstr "Ajouter à un dossier"
@@ -643,7 +643,7 @@ msgstr "Cours"
 msgid "Clear place"
 msgstr "Effacer le lieu"
 
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:97
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:96
 msgid "Clear selection"
 msgstr "Effacer la sélection"
 
@@ -678,8 +678,8 @@ msgstr "Confirmer le mot de passe"
 msgid "Contacts"
 msgstr "Contacts"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:75
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:67
+#: apps/web/src/components/features/drive/drive-file-row.tsx:74
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:66
 msgid "Copy"
 msgstr "Copier"
 
@@ -707,11 +707,11 @@ msgstr "Impossible d'ajouter au dossier"
 #~ msgid "Couldn't build the download"
 #~ msgstr "Impossible de préparer le téléchargement"
 
-#: apps/web/src/components/features/drive/folder-deletion-summary.tsx:16
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:76
 msgid "Couldn't check the files in this folder. Close and try again."
 msgstr "Impossible de vérifier les fichiers de ce dossier. Fermez et réessayez."
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:92
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:43
 msgid "Couldn't check which folders use this. Close and try again."
 msgstr "Impossible de vérifier les dossiers concernés. Fermez et réessayez."
 
@@ -732,7 +732,7 @@ msgstr "Impossible de supprimer la colonne"
 msgid "Couldn't delete expense"
 msgstr "Impossible de supprimer la dépense"
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:59
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:98
 msgid "Couldn't delete file"
 msgstr "Impossible de supprimer le fichier"
 
@@ -975,11 +975,11 @@ msgstr "Jour"
 msgid "Define as"
 msgstr "Définir comme"
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:86
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:43
-#: apps/web/src/components/features/drive/drive-file-row.tsx:81
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:76
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:92
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:125
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:32
+#: apps/web/src/components/features/drive/drive-file-row.tsx:80
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:75
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:91
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:169
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:186
 #: apps/web/src/components/features/organization/suspended-organization-settings.tsx:208
@@ -1005,8 +1005,8 @@ msgstr "Supprimer"
 
 #. placeholder {0}: files[0].filename
 #. placeholder {0}: folder?.name ?? ""
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:74
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:41
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx:113
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:30
 msgid "Delete {0}?"
 msgstr "Supprimer {0} ?"
 
@@ -1066,7 +1066,7 @@ msgstr "Supprimer la chanson ?"
 #~ msgid "Delete this folder?"
 #~ msgstr "Supprimer ce dossier ?"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:136
+#: apps/web/src/components/features/drive/drive-file-row.tsx:135
 #: apps/web/src/components/features/drive/file-details-dialog.tsx:109
 #: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:58
 #: apps/web/src/components/ui/event-calendar/event-detail.tsx:81
@@ -1094,7 +1094,7 @@ msgstr "Description"
 msgid "Deselect"
 msgstr "Désélectionner"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:77
+#: apps/web/src/components/features/drive/drive-file-row.tsx:76
 #: apps/web/src/components/features/drive/upload-progress-dialog.tsx:131
 #: apps/web/src/components/ui/attachment-list.tsx:219
 msgid "Details"
@@ -1116,9 +1116,9 @@ msgstr "Ignorer"
 #~ msgid "Don't have an account? <0>Sign up</0>"
 #~ msgstr "Pas encore de compte ? <0>S’inscrire</0>"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:73
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:69
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:59
+#: apps/web/src/components/features/drive/drive-file-row.tsx:72
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:68
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:58
 #: apps/web/src/components/ui/attachment-list.tsx:213
 #: apps/web/src/components/ui/file-preview-dialog.tsx:69
 msgid "Download"
@@ -1898,7 +1898,7 @@ msgstr "Aucune dépense pour le moment"
 #~ msgid "No files linked yet."
 #~ msgstr "Aucun fichier lié pour le moment."
 
-#: apps/web/src/components/features/drive/folder-deletion-summary.tsx:36
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:46
 msgid "No files will be deleted."
 msgstr "Aucun fichier ne sera supprimé."
 
@@ -2152,7 +2152,7 @@ msgstr "Échec de la réinitialisation du mot de passe"
 msgid "Passwords do not match"
 msgstr "Les mots de passe ne correspondent pas"
 
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:70
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:69
 msgid "Paste here"
 msgstr "Coller ici"
 
@@ -2331,8 +2331,8 @@ msgstr "Retirer {0}"
 msgid "Remove from event"
 msgstr "Retirer de l'événement"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:79
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:84
+#: apps/web/src/components/features/drive/drive-file-row.tsx:78
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:83
 msgid "Remove from folder"
 msgstr "Retirer du dossier"
 
@@ -2352,8 +2352,8 @@ msgstr "Supprimer le rôle"
 msgid "Remove song"
 msgstr "Retirer la chanson"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:74
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:75
+#: apps/web/src/components/features/drive/drive-file-row.tsx:73
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:74
 #: apps/web/src/components/ui/attachment-list.tsx:201
 msgid "Rename"
 msgstr "Renommer"
@@ -2502,8 +2502,8 @@ msgstr "Sélectionner"
 
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
-#: apps/web/src/components/features/drive/drive-file-row.tsx:114
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:143
+#: apps/web/src/components/features/drive/drive-file-row.tsx:113
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:142
 msgid "Select {0}"
 msgstr "Sélectionner {0}"
 
@@ -2748,7 +2748,7 @@ msgstr "Cette invitation ne vous est pas destinée"
 #~ msgid "This permanently deletes the folder and any files inside it that aren't attached to an event or song. Files still attached elsewhere are kept and simply removed from this folder. This action cannot be undone."
 #~ msgstr "Cette action supprime définitivement le dossier ainsi que les fichiers qu'il contient et qui ne sont rattachés à aucun événement ou morceau. Les fichiers encore rattachés ailleurs sont conservés et simplement retirés de ce dossier. Cette action est irréversible."
 
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:42
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:31
 msgid "This permanently deletes the folder. This action cannot be undone."
 msgstr "Cela supprime définitivement le dossier. Cette action est irréversible."
 
