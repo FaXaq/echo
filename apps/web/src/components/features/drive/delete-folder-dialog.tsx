@@ -1,44 +1,54 @@
 import { useEffect, useState } from "react";
-import { useLingui } from "@lingui/react/macro";
+import { Plural, useLingui } from "@lingui/react/macro";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { Folder } from "@/services/resources/drive";
 import { SuspendedFolderDeletionSummary } from "./suspended-folder-deletion-summary";
 
 export function DeleteFolderDialog({
-  folder: requestedFolder,
+  folders: requestedFolders,
   organizationId,
   onOpenChange,
   onConfirm,
 }: {
-  folder: Folder | null;
+  folders: Folder[];
   organizationId: string;
   onOpenChange: (open: boolean) => void;
-  onConfirm: (folder: Folder) => void;
+  onConfirm: (folders: Folder[]) => void;
 }) {
   const { t } = useLingui();
-  const [folder, setFolder] = useState(requestedFolder);
+  const [folders, setFolders] = useState(requestedFolders);
   const [isReady, setIsReady] = useState(false);
   useEffect(() => {
-    if (requestedFolder) setFolder(requestedFolder);
-  }, [requestedFolder]);
+    if (requestedFolders.length > 0) setFolders(requestedFolders);
+  }, [requestedFolders]);
 
   return (
     <ConfirmDialog
-      open={requestedFolder !== null}
+      open={requestedFolders.length > 0}
       onOpenChange={onOpenChange}
       variant="destructive"
-      title={t`Delete ${folder?.name ?? ""}?`}
-      description={t`This permanently deletes the folder. This action cannot be undone.`}
+      title={
+        folders.length === 1 ? (
+          t`Delete ${folders[0].name}?`
+        ) : (
+          <Plural value={folders.length} one="Delete # folder?" other="Delete # folders?" />
+        )
+      }
+      description={
+        <Plural
+          value={folders.length}
+          one="This permanently deletes the folder. This action cannot be undone."
+          other="This permanently deletes the folders. This action cannot be undone."
+        />
+      }
       confirmLabel={t`Delete`}
       confirmDisabled={!isReady}
-      onConfirm={() => {
-        if (folder) onConfirm(folder);
-      }}
+      onConfirm={() => onConfirm(folders)}
     >
-      {folder && (
+      {folders.length > 0 && (
         <SuspendedFolderDeletionSummary
-          key={folder.id}
-          folderId={folder.id}
+          key={folders.map((folder) => folder.id).join()}
+          folderIds={folders.map((folder) => folder.id)}
           organizationId={organizationId}
           onReadyChange={setIsReady}
         />

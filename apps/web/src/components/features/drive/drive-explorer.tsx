@@ -97,7 +97,7 @@ function DriveExplorerContent({
 
   const [creatingFolder, setCreatingFolder] = useState(false);
   const [renamingFolder, setRenamingFolder] = useState<Folder | null>(null);
-  const [deletingFolder, setDeletingFolder] = useState<Folder | null>(null);
+  const [deletingFolders, setDeletingFolders] = useState<Folder[]>([]);
   const [renamingFile, setRenamingFile] = useState<OrganizationFile | null>(null);
   const [deletingFiles, setDeletingFiles] = useState<OrganizationFile[]>([]);
   const [addingFiles, setAddingFiles] = useState<OrganizationFile[]>([]);
@@ -261,7 +261,16 @@ function DriveExplorerContent({
           clearSelection();
         }
       : undefined,
-    onDelete: () => setDeletingFiles(selectedFiles),
+    deleteDisabledReason:
+      selectedFolderCount > 0 && selectedFiles.length > 0
+        ? t`Select only files or only folders to delete them`
+        : selectedFolders.some((folder) => folder.managed)
+          ? t`Managed folders can't be deleted from the Drive`
+          : null,
+    onDelete: () =>
+      selectedFolderCount > 0
+        ? setDeletingFolders(selectedFolders)
+        : setDeletingFiles(selectedFiles),
     onClear: clearSelection,
   };
 
@@ -408,7 +417,7 @@ function DriveExplorerContent({
                     }
                   }}
                   onRename={() => setRenamingFolder(original.data)}
-                  onDelete={() => setDeletingFolder(original.data)}
+                  onDelete={() => setDeletingFolders([original.data])}
                   onDownload={() => handleDownloadFolder(original.data)}
                   onPaste={copiedFileIds.length > 0 ? () => pasteInto(original.data) : undefined}
                   selectionActions={selectionActions}
@@ -521,25 +530,31 @@ function DriveExplorerContent({
       />
 
       <DeleteFolderDialog
-        folder={deletingFolder}
+        folders={deletingFolders}
         organizationId={organizationId}
-        onOpenChange={(open) => !open && setDeletingFolder(null)}
-        onConfirm={({ id }) => {
+        onOpenChange={(open) => !open && setDeletingFolders([])}
+        onConfirm={(folders) => {
+          const ids = folders.map((folder) => folder.id);
           setSelectedKeys((prev) => {
             const next = new Set(prev);
-            next.delete(selectionKey("folder", id));
+            ids.forEach((id) => next.delete(selectionKey("folder", id)));
             return next;
           });
-          scheduleDelete(id, t`Folder deleted`, () =>
-            deleteFolderMutation.mutate(
-              { id, organizationId },
-              {
-                onError: () => {
-                  clearPendingDelete(id);
-                  toast.add({ title: t`Couldn't delete folder`, type: "error" });
-                },
-              },
-            ),
+          scheduleDelete(
+            ids,
+            <Plural value={ids.length} one="Folder deleted" other="# folders deleted" />,
+            () =>
+              folders.forEach((folder) =>
+                deleteFolderMutation.mutate(
+                  { id: folder.id, organizationId },
+                  {
+                    onError: () => {
+                      clearPendingDelete([folder.id]);
+                      toast.add({ title: t`Couldn't delete ${folder.name}`, type: "error" });
+                    },
+                  },
+                ),
+              ),
           );
         }}
       />

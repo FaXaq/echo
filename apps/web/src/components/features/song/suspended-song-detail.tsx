@@ -119,7 +119,7 @@ function SongDetailContent({ songId, organizationId, pathname, onBack }: Suspend
         deleteDisabled={!canDelete}
         deleteSummary={
           <SuspendedFolderDeletionSummary
-            folderId={song.folderId}
+            folderIds={[song.folderId]}
             organizationId={organizationId}
             onReadyChange={setCanDelete}
           />

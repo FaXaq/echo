@@ -13,6 +13,7 @@ export type SelectionActions = {
   onCopy: () => void;
   onAddToFolder: () => void;
   onRemoveFromFolder?: () => void;
+  deleteDisabledReason: string | null;
   onDelete: () => void;
   onClear: () => void;
 };
@@ -83,7 +84,7 @@ export function SelectionActionItems({
           </>,
         )}
       {action(
-        actions.filesOnlyReason,
+        actions.deleteDisabledReason,
         actions.onDelete,
         <>
           <Trash />

@@ -119,7 +119,7 @@ function EventDetailContent({
   };
   const deleteSummary = (
     <SuspendedFolderDeletionSummary
-      folderId={event.folderId}
+      folderIds={[event.folderId]}
       organizationId={organizationId}
       onReadyChange={setCanDelete}
     />

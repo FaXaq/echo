@@ -7,20 +7,20 @@ import { getFolderDeletionPreviewQueryOptions } from "@/services/resources/drive
 import { NameList } from "./name-list";
 
 interface FolderDeletionSummaryProps {
-  folderId: string;
+  folderIds: string[];
   organizationId: string;
   onReadyChange: (ready: boolean) => void;
 }
 
 function FolderDeletionSummaryContent({
-  folderId,
+  folderIds,
   organizationId,
   onReadyChange,
 }: FolderDeletionSummaryProps) {
   const {
     data: { subfolders, deletedFiles, keptFiles },
   } = useSuspenseQuery({
-    ...getFolderDeletionPreviewQueryOptions({ ids: [folderId], organizationId }),
+    ...getFolderDeletionPreviewQueryOptions({ ids: folderIds, organizationId }),
     gcTime: 0,
   });
 
