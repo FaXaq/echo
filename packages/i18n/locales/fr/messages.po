@@ -202,7 +202,7 @@ msgstr "{expenseCount, plural, one {# dépense} other {# dépenses}}"
 msgid "{failedCount, plural, one {# file failed — retry it or close this window.} other {# files failed — retry them or close this window.}}"
 msgstr "{failedCount, plural, one {# fichier n'a pas pu être envoyé — réessayez ou fermez cette fenêtre.} other {# fichiers n'ont pas pu être envoyés — réessayez ou fermez cette fenêtre.}}"
 
-#: apps/web/src/components/features/drive/use-upload-file.ts:23
+#: apps/web/src/components/features/drive/use-upload-file.ts:24
 msgid "{fileName} uploaded"
 msgstr "{fileName} envoyé"
 
@@ -272,7 +272,7 @@ msgstr "Actions"
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
 #: apps/web/src/components/features/drive/drive-file-row.tsx:149
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:176
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:175
 #: apps/web/src/components/ui/attachment-list.tsx:393
 #: apps/web/src/components/ui/attachment-list.tsx:558
 msgid "Actions for {0}"
@@ -543,7 +543,7 @@ msgid "By exact amounts"
 msgstr "Par montants exacts"
 
 #: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:19
-#: apps/web/src/components/features/event-calendar/use-event-upload-destination.ts:15
+#: apps/web/src/components/features/event-calendar/use-event-upload-destination.ts:14
 #: apps/web/src/components/features/home/suspended-home-sections.tsx:176
 #: apps/web/src/hooks/use-navigation.ts:62
 #: apps/web/src/lib/dynamic-messages.ts:49
@@ -643,7 +643,7 @@ msgstr "Cours"
 msgid "Clear place"
 msgstr "Effacer le lieu"
 
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:95
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:96
 msgid "Clear selection"
 msgstr "Effacer la sélection"
 
@@ -764,7 +764,7 @@ msgstr "Impossible de télécharger les fichiers sélectionnés"
 #~ msgid "Couldn't link the file"
 #~ msgstr "Impossible de lier le fichier"
 
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:220
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:224
 msgid "Couldn't load attachments"
 msgstr "Impossible de charger les pièces jointes"
 
@@ -978,7 +978,7 @@ msgstr "Définir comme"
 #: apps/web/src/components/features/drive/delete-files-dialog.tsx:129
 #: apps/web/src/components/features/drive/delete-folder-dialog.tsx:32
 #: apps/web/src/components/features/drive/drive-file-row.tsx:80
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:72
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:71
 #: apps/web/src/components/features/drive/drive-selection-action-items.tsx:90
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:169
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:186
@@ -1117,7 +1117,7 @@ msgstr "Ignorer"
 #~ msgstr "Pas encore de compte ? <0>S’inscrire</0>"
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:72
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:75
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:74
 #: apps/web/src/components/features/drive/drive-selection-action-items.tsx:57
 #: apps/web/src/components/ui/attachment-list.tsx:213
 #: apps/web/src/components/ui/file-preview-dialog.tsx:69
@@ -1150,7 +1150,7 @@ msgstr "Drive"
 msgid "Drop an audio file"
 msgstr "Déposez un fichier audio"
 
-#: apps/web/src/components/features/drive/folder-drop-zone.tsx:44
+#: apps/web/src/components/features/drive/folder-drop-zone.tsx:45
 msgid "Drop files to upload"
 msgstr "Déposez des fichiers pour les envoyer"
 
@@ -1367,7 +1367,7 @@ msgstr "Échec de l'invitation"
 #~ msgid "Failed to load audio"
 #~ msgstr "Échec du chargement de l'audio"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:32
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:33
 msgid "Failed to remove role"
 msgstr "Échec de la suppression du rôle"
 
@@ -1401,8 +1401,8 @@ msgstr "Échec de l'envoi de l'email de réinitialisation"
 msgid "Failed to send verification code"
 msgstr "Échec de l'envoi du code de vérification"
 
-#: apps/web/src/components/features/drive/use-upload-file.ts:39
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:27
+#: apps/web/src/components/features/drive/use-upload-file.ts:40
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:28
 msgid "Failed to set audio version"
 msgstr "Échec de la définition de la version audio"
 
@@ -2050,7 +2050,7 @@ msgstr "Ouvrez un dossier pour coller."
 #~ msgstr "Voir les dépenses"
 
 #: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:130
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:133
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:134
 msgid "Open in Drive"
 msgstr "Ouvrir dans le Drive"
 
@@ -2152,7 +2152,7 @@ msgstr "Échec de la réinitialisation du mot de passe"
 msgid "Passwords do not match"
 msgstr "Les mots de passe ne correspondent pas"
 
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:76
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:75
 msgid "Paste here"
 msgstr "Coller ici"
 
@@ -2336,7 +2336,7 @@ msgstr "Retirer de l'événement"
 msgid "Remove from folder"
 msgstr "Retirer du dossier"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:41
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:42
 msgid "Remove from song"
 msgstr "Retirer du morceau"
 
@@ -2353,13 +2353,13 @@ msgid "Remove song"
 msgstr "Retirer la chanson"
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:73
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:71
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:70
 #: apps/web/src/components/ui/attachment-list.tsx:201
 msgid "Rename"
 msgstr "Renommer"
 
 #: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:48
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:208
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:210
 msgid "Rename file"
 msgstr "Renommer le fichier"
 
@@ -2422,7 +2422,7 @@ msgstr "Révoquer l’adhésion"
 msgid "Role"
 msgstr "Rôle"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:60
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:61
 msgid "Role removed"
 msgstr "Rôle supprimé"
 
@@ -2503,7 +2503,7 @@ msgstr "Sélectionner"
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
 #: apps/web/src/components/features/drive/drive-file-row.tsx:113
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:143
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:142
 msgid "Select {0}"
 msgstr "Sélectionner {0}"
 
@@ -2540,13 +2540,11 @@ msgstr "Envoyer le lien"
 msgid "Set a new password"
 msgstr "Définir un nouveau mot de passe"
 
-#: apps/web/src/components/features/drive/use-upload-file.ts:36
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:51
+#: apps/web/src/components/features/song/audio-version-set-labels.ts:6
 msgid "Set as latest demo"
 msgstr "Défini comme dernière démo"
 
-#: apps/web/src/components/features/drive/use-upload-file.ts:36
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:51
+#: apps/web/src/components/features/song/audio-version-set-labels.ts:7
 msgid "Set as latest final"
 msgstr "Défini comme dernière version finale"
 
@@ -2621,8 +2619,8 @@ msgstr "Détails de la chanson"
 msgid "Song not found"
 msgstr "Chanson introuvable"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:39
-#: apps/web/src/components/features/song/use-song-upload-destination.ts:15
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx:40
+#: apps/web/src/components/features/song/use-song-upload-destination.ts:14
 #: apps/web/src/hooks/use-navigation.ts:82
 #: apps/web/src/lib/dynamic-messages.ts:50
 msgid "Songs"

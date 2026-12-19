@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLingui } from "@lingui/react/macro";
 import { SuspendedFolderAttachments } from "@/components/features/drive/suspended-folder-attachments";
 import { formatUploadDestination } from "@/components/features/drive/use-upload-file";
+import { AUDIO_VERSION_SET_LABELS } from "./audio-version-set-labels";
 import { toast } from "@/components/ui/toast";
 import {
   getSongAudioVersionsQueryOptions,
@@ -48,7 +49,7 @@ export function SuspendedSongAttachments({
           {
             onSuccess: () =>
               toast.add({
-                title: role === "demo" ? t`Set as latest demo` : t`Set as latest final`,
+                title: t(AUDIO_VERSION_SET_LABELS[role]),
                 type: "success",
               }),
           },
