@@ -1,7 +1,6 @@
 import type { KyselyDB } from "@echo/db";
 import { conflict } from "@echo/errors";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type { DeletedFile } from "../domain/index.js";
 import { isOnlyInFolders, selectFolderAndDescendantIds } from "./common.js";
 
 const isForeignKeyViolation = (error: unknown) =>
@@ -12,7 +11,7 @@ export async function deleteFolderTree(
   trx: KyselyDB,
   scope: OrganizationScope,
   input: { id: string },
-): Promise<DeletedFile[] | null> {
+) {
   const folderIds = await selectFolderAndDescendantIds(trx, scope, [input.id]);
   if (folderIds.length === 0) return null;
 

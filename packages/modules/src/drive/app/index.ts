@@ -10,7 +10,6 @@ export { getFilesDownloadUrls } from "./get-files-download-urls.js";
 export { resolveFilesZip, streamFilesZip } from "./stream-files-zip.js";
 export { deleteOrganizationFiles } from "./delete-organization-files.js";
 export { deleteFileObjects } from "./delete-file-objects.js";
-export type { DeleteFileObjectsFailure } from "./delete-file-objects.js";
 export { renameFile } from "./rename-file.js";
 export { addFilesToFolder } from "./add-files-to-folder.js";
 export { moveFiles } from "./move-files.js";
