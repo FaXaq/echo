@@ -272,7 +272,7 @@ msgstr "Actions"
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
 #: apps/web/src/components/features/drive/drive-file-row.tsx:149
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:175
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:176
 #: apps/web/src/components/ui/attachment-list.tsx:393
 #: apps/web/src/components/ui/attachment-list.tsx:558
 msgid "Actions for {0}"
@@ -335,7 +335,7 @@ msgid "Add the setlist you'll play with the + button."
 msgstr "Add the setlist you'll play with the + button."
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:75
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:74
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:73
 #: apps/web/src/components/ui/attachment-list.tsx:207
 msgid "Add to a folder"
 msgstr "Add to a folder"
@@ -643,7 +643,7 @@ msgstr "Class"
 msgid "Clear place"
 msgstr "Clear place"
 
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:96
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:95
 msgid "Clear selection"
 msgstr "Clear selection"
 
@@ -679,7 +679,7 @@ msgid "Contacts"
 msgstr "Contacts"
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:74
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:66
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:65
 msgid "Copy"
 msgstr "Copy"
 
@@ -764,7 +764,7 @@ msgstr "Couldn't download the selected files"
 #~ msgid "Couldn't link the file"
 #~ msgstr "Couldn't link the file"
 
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:221
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:220
 msgid "Couldn't load attachments"
 msgstr "Couldn't load attachments"
 
@@ -978,8 +978,8 @@ msgstr "Define as"
 #: apps/web/src/components/features/drive/delete-files-dialog.tsx:129
 #: apps/web/src/components/features/drive/delete-folder-dialog.tsx:32
 #: apps/web/src/components/features/drive/drive-file-row.tsx:80
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:75
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:91
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:72
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:90
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:169
 #: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:186
 #: apps/web/src/components/features/organization/suspended-organization-settings.tsx:208
@@ -1117,8 +1117,8 @@ msgstr "Dismiss"
 #~ msgstr "Don't have an account? <0>Sign up</0>"
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:72
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:68
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:58
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:75
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:57
 #: apps/web/src/components/ui/attachment-list.tsx:213
 #: apps/web/src/components/ui/file-preview-dialog.tsx:69
 msgid "Download"
@@ -2152,7 +2152,7 @@ msgstr "Password reset failed"
 msgid "Passwords do not match"
 msgstr "Passwords do not match"
 
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:69
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:76
 msgid "Paste here"
 msgstr "Paste here"
 
@@ -2332,7 +2332,7 @@ msgid "Remove from event"
 msgstr "Remove from event"
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:78
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:83
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:82
 msgid "Remove from folder"
 msgstr "Remove from folder"
 
@@ -2353,7 +2353,7 @@ msgid "Remove song"
 msgstr "Remove song"
 
 #: apps/web/src/components/features/drive/drive-file-row.tsx:73
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:74
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:71
 #: apps/web/src/components/ui/attachment-list.tsx:201
 msgid "Rename"
 msgstr "Rename"
@@ -2503,7 +2503,7 @@ msgstr "Select"
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
 #: apps/web/src/components/features/drive/drive-file-row.tsx:113
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:142
+#: apps/web/src/components/features/drive/drive-folder-row.tsx:143
 msgid "Select {0}"
 msgstr "Select {0}"
 

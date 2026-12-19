@@ -130,7 +130,9 @@ function FolderAttachmentsContent({
               title={t`Open in Drive`}
             >
               <FolderOpen aria-hidden />
-              <span className="sr-only">{t`Open in Drive`}</span>
+              <span className="sr-only">
+                <Trans>Open in Drive</Trans>
+              </span>
             </Link>
             <FileUpload
               onFilesSelected={(selected) =>
@@ -217,8 +219,11 @@ function FolderAttachmentsContent({
 }
 
 function FolderAttachmentsError() {
-  const { t } = useLingui();
-  return <p className="text-xs text-destructive">{t`Couldn't load attachments`}</p>;
+  return (
+    <p className="text-xs text-destructive">
+      <Trans>Couldn't load attachments</Trans>
+    </p>
+  );
 }
 
 function FolderAttachmentsLoader() {

@@ -1,5 +1,5 @@
 import { useState, type DragEvent, type ReactNode } from "react";
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { UploadCloud } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { useFolderUploadMutation, type UploadDestination } from "./folder-upload-context";
@@ -41,7 +41,9 @@ export function FolderDropZone({
       {isDragging && (
         <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-primary bg-background/90">
           <UploadCloud className="size-8 text-primary" />
-          <p className="text-sm font-medium text-primary">{t`Drop files to upload`}</p>
+          <p className="text-sm font-medium text-primary">
+            <Trans>Drop files to upload</Trans>
+          </p>
         </div>
       )}
     </div>

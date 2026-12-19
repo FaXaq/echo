@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { Copy, Download, FolderMinus, FolderPlus, Trash } from "lucide-react";
 import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
@@ -25,7 +25,6 @@ export function SelectionActionItems({
   menu: "dropdown" | "context";
   actions: SelectionActions;
 }) {
-  const { t } = useLingui();
   const Item = menu === "context" ? ContextMenuItem : DropdownMenuItem;
   const Separator = menu === "context" ? ContextMenuSeparator : DropdownMenuSeparator;
 
@@ -55,7 +54,7 @@ export function SelectionActionItems({
         actions.onDownload,
         <>
           <Download />
-          {t`Download`}
+          <Trans>Download</Trans>
         </>,
       )}
       {action(
@@ -63,7 +62,7 @@ export function SelectionActionItems({
         actions.onCopy,
         <>
           <Copy />
-          {t`Copy`}
+          <Trans>Copy</Trans>
         </>,
       )}
       {action(
@@ -71,7 +70,7 @@ export function SelectionActionItems({
         actions.onAddToFolder,
         <>
           <FolderPlus />
-          {t`Add to a folder`}
+          <Trans>Add to a folder</Trans>
         </>,
       )}
       {actions.onRemoveFromFolder &&
@@ -80,7 +79,7 @@ export function SelectionActionItems({
           actions.onRemoveFromFolder,
           <>
             <FolderMinus />
-            {t`Remove from folder`}
+            <Trans>Remove from folder</Trans>
           </>,
         )}
       {action(
@@ -88,12 +87,14 @@ export function SelectionActionItems({
         actions.onDelete,
         <>
           <Trash />
-          {t`Delete`}
+          <Trans>Delete</Trans>
         </>,
         "destructive",
       )}
       <Separator />
-      <Item onClick={actions.onClear}>{t`Clear selection`}</Item>
+      <Item onClick={actions.onClear}>
+        <Trans>Clear selection</Trans>
+      </Item>
     </>
   );
 }
