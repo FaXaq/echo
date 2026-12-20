@@ -1,3 +1,9 @@
+## [0.35.0](https://github.com/FaXaq/echo/compare/v0.34.2...v0.35.0) (2026-12-20)
+
+### ✨ Features
+
+* **drive:** make folders the storage provider for songs and events + create system folders ([#89](https://github.com/FaXaq/echo/issues/89)) ([537232d](https://github.com/FaXaq/echo/commit/537232d8b59e1a89dda41bf4fe0a93c1be7d09a8))
+
 ## [0.34.2](https://github.com/FaXaq/echo/compare/v0.34.1...v0.34.2) (2026-12-14)
 
 ### 🐛 Bug Fixes
