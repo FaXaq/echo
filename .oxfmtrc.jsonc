@@ -7,5 +7,6 @@
     "**/*.md",
     "**/schema.d.ts",
     "**/routeTree.gen.ts",
+    "apps/web/src/components/echo-gradient.js",
   ],
 }
