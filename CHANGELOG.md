@@ -1,3 +1,9 @@
+## [0.36.1](https://github.com/FaXaq/echo/compare/v0.36.0...v0.36.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **song:** gate song CRUD on a song permission ([#93](https://github.com/FaXaq/echo/issues/93)) ([0e56994](https://github.com/FaXaq/echo/commit/0e569943b0186db7e3229ad839abee21a71dafac))
+
 ## [0.36.0](https://github.com/FaXaq/echo/compare/v0.35.0...v0.36.0) (2026-12-20)
 
 ### ✨ Features
