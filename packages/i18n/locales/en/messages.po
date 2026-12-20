@@ -287,7 +287,7 @@ msgid "A new code has been sent"
 msgstr "A new code has been sent"
 
 #: apps/web/src/lib/dynamic-messages.ts:68
-#: apps/web/src/routes/accept-invitation.tsx:117
+#: apps/web/src/routes/accept-invitation.tsx:114
 msgid "Accept invitation"
 msgstr "Accept invitation"
 
@@ -508,7 +508,7 @@ msgstr "Audio and documents you upload to the drive show up here."
 msgid "Back to calendar"
 msgstr "Back to calendar"
 
-#: apps/web/src/routes/accept-invitation.tsx:119
+#: apps/web/src/routes/accept-invitation.tsx:116
 msgid "Back to home"
 msgstr "Back to home"
 
@@ -3119,7 +3119,7 @@ msgstr "You are owed"
 msgid "You are settled up"
 msgstr "You are settled up"
 
-#: apps/web/src/routes/accept-invitation.tsx:112
+#: apps/web/src/routes/accept-invitation.tsx:109
 msgid "You have been invited to join"
 msgstr "You have been invited to join"
 
