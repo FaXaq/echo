@@ -50,7 +50,7 @@ export function VerifyEmailForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={cn("flex flex-col gap-6", className)}>
       <FieldGroup>
-        <div className="flex flex-col items-center gap-1 text-center">
+        <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold">
             <Trans>Verify your email</Trans>
           </h1>
