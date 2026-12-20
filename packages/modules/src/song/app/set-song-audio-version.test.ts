@@ -47,7 +47,7 @@ function makeFakeFindFileById(file: FileRecord | null): FindFileByIdQueryPort {
 const baseInput = { songId: "song-1", fileId: "file-1", role: "demo" as const, userId: "user-1" };
 
 describe("setSongAudioVersion", () => {
-  it("throws ForbiddenError when the user lacks drive:update", async () => {
+  it("throws ForbiddenError when the user lacks drive:update or song:update", async () => {
     await expect(
       setSongAudioVersion(
         {

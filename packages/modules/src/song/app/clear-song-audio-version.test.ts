@@ -18,7 +18,7 @@ const { db } = makeDbAdapter({
 const baseInput = { songId: "song-1", fileId: "file-1" };
 
 describe("clearSongAudioVersion", () => {
-  it("throws ForbiddenError when the user lacks drive:update", async () => {
+  it("throws ForbiddenError when the user lacks drive:update or song:update", async () => {
     await expect(
       clearSongAudioVersion(
         {
