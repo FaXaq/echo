@@ -8,6 +8,7 @@ const driveActions = ["create", "read", "delete", "update", "export"] as const;
 const planActions = ["create", "read", "delete", "update"] as const;
 const quotaActions = ["create", "read", "delete", "update"] as const;
 const playlistActions = ["create", "read", "delete", "update"] as const;
+const songActions = ["create", "read", "delete", "update"] as const;
 const outreachActions = ["create", "read", "delete", "update"] as const;
 const contactActions = ["create", "read", "delete", "update"] as const;
 const expenseActions = ["create", "read", "delete", "update"] as const;
@@ -19,6 +20,7 @@ export const statement = {
   plan: [...planActions],
   quota: [...quotaActions],
   playlist: [...playlistActions],
+  song: [...songActions],
   outreach: [...outreachActions],
   contact: [...contactActions],
   expense: [...expenseActions],
@@ -31,6 +33,7 @@ const member = ac.newRole({
   drive: [...driveActions],
   quota: [...quotaActions],
   playlist: [...playlistActions],
+  song: [...songActions],
   outreach: [...outreachActions],
   contact: [...contactActions],
   expense: [...expenseActions],
@@ -44,6 +47,7 @@ const owner = ac.newRole({
   plan: [...planActions],
   quota: [...quotaActions],
   playlist: [...playlistActions],
+  song: [...songActions],
   outreach: [...outreachActions],
   contact: [...contactActions],
   expense: [...expenseActions],
@@ -57,6 +61,7 @@ const admin = ac.newRole({
   plan: [...planActions],
   quota: [...quotaActions],
   playlist: [...playlistActions],
+  song: [...songActions],
   outreach: [...outreachActions],
   contact: [...contactActions],
   expense: [...expenseActions],
