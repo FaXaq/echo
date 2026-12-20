@@ -30,7 +30,7 @@ export function DynamicTitle() {
   const title = rawTitle ? translateDynamic(t, rawTitle) : undefined;
 
   useEffect(() => {
-    document.title = title ? `${title} · ${PRODUCT_NAME}` : PRODUCT_NAME;
+    document.title = title ?? PRODUCT_NAME;
   }, [title]);
 
   return null;
