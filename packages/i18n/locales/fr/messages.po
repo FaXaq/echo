@@ -13,3145 +13,3088 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: apps/web/src/components/ui/expense/balance-list.tsx:26
+#: apps/web/src/components/ui/expense/balance-list.tsx
 msgid "-"
 msgstr "-"
 
-#: apps/web/src/components/ui/expense/balance-list.tsx:26
+#: apps/web/src/components/ui/expense/balance-list.tsx
 msgid "- {amount}"
 msgstr "- {amount}"
 
 #. placeholder {0}: keptFiles.length
-#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:64
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx
 msgid "{0, plural, one {# file will be kept, because it's also in another folder:} other {# files will be kept, because they're also in other folders:}}"
 msgstr "{0, plural, one {# fichier sera conservé, car il est aussi dans un autre dossier :} other {# fichiers seront conservés, car ils sont aussi dans d'autres dossiers :}}"
 
 #. placeholder {0}: deletedFiles.length
-#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:54
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx
 msgid "{0, plural, one {# file will be permanently deleted:} other {# files will be permanently deleted:}}"
 msgstr "{0, plural, one {# fichier sera supprimé définitivement :} other {# fichiers seront supprimés définitivement :}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:163
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 #~ msgid "{0, plural, one {# file} other {# files}}"
 #~ msgstr "{0, plural, one {# fichier} other {# fichiers}}"
 
 #. placeholder {0}: selectedKeys.size
-#: apps/web/src/components/features/drive/drive-explorer.tsx:492
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "{0, plural, one {# item selected} other {# items selected}}"
 msgstr "{0, plural, one {# élément sélectionné} other {# éléments sélectionnés}}"
 
 #. placeholder {0}: visibleFolders.length + visibleFiles.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:484
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "{0, plural, one {# item} other {# items}}"
 msgstr "{0, plural, one {# élément} other {# éléments}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:74
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
 #~ msgid "{0, plural, one {# selected file will be permanently deleted:} other {# selected files will be permanently deleted:}}"
 #~ msgstr "{0, plural, one {# fichier sélectionné sera définitivement supprimé :} other {# fichiers sélectionnés seront définitivement supprimés :}}"
 
 #. placeholder {0}: playlist.songCount
-#: apps/web/src/components/ui/playlist/playlist-list-item.tsx:34
+#: apps/web/src/components/ui/playlist/playlist-list-item.tsx
 msgid "{0, plural, one {# song} other {# songs}}"
 msgstr "{0, plural, one {# morceau} other {# morceaux}}"
 
 #. placeholder {0}: subfolders.length
-#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:39
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx
 msgid "{0, plural, one {# subfolder will be deleted:} other {# subfolders will be deleted:}}"
 msgstr "{0, plural, one {# sous-dossier sera supprimé :} other {# sous-dossiers seront supprimés :}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/add-to-folder-dialog.tsx:34
+#: apps/web/src/components/features/drive/add-to-folder-dialog.tsx
 msgid "{0, plural, one {Add # file to a folder} other {Add # files to a folder}}"
 msgstr "{0, plural, one {Ajouter # fichier à un dossier} other {Ajouter # fichiers à un dossier}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:119
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
 msgid "{0, plural, one {Delete # file?} other {Delete # files?}}"
 msgstr "{0, plural, one {Supprimer # fichier ?} other {Supprimer # fichiers ?}}"
 
 #. placeholder {0}: folders.length
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:43
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
 msgid "{0, plural, one {Delete # folder?} other {Delete # folders?}}"
 msgstr "{0, plural, one {Supprimer # dossier ?} other {Supprimer # dossiers ?}}"
 
 #. placeholder {0}: ids.length
-#: apps/web/src/components/features/drive/use-add-files-to-folder.tsx:14
+#: apps/web/src/components/features/drive/use-add-files-to-folder.tsx
 msgid "{0, plural, one {File added} other {# files added}}"
 msgstr "{0, plural, one {Fichier ajouté} other {# fichiers ajoutés}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:244
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "{0, plural, one {File copied} other {# files copied}}"
 msgstr "{0, plural, one {Fichier copié} other {# fichiers copiés}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:95
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
 msgid "{0, plural, one {File deleted} other {# files deleted}}"
 msgstr "{0, plural, one {Fichier supprimé} other {# fichiers supprimés}}"
 
 #. placeholder {0}: ids.length
-#: apps/web/src/components/features/drive/use-remove-files-from-folder.tsx:14
+#: apps/web/src/components/features/drive/use-remove-files-from-folder.tsx
 msgid "{0, plural, one {File removed} other {# files removed}}"
 msgstr "{0, plural, one {Fichier retiré} other {# fichiers retirés}}"
 
 #. placeholder {0}: items.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:554
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "{0, plural, one {Folder deleted} other {# folders deleted}}"
 msgstr "{0, plural, one {Dossier supprimé} other {# dossiers supprimés}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:33
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
 msgid "{0, plural, one {It will disappear from:} other {They will disappear from:}}"
 msgstr "{0, plural, one {Il disparaîtra de :} other {Ils disparaîtront de :}}"
 
 #. placeholder {0}: items.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:552
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "{0, plural, one {Item deleted} other {# items deleted}}"
 msgstr "{0, plural, one {Élément supprimé} other {# éléments supprimés}}"
 
 #. placeholder {0}: copiedFileIds.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:334
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "{0, plural, one {Paste # file} other {Paste # files}}"
 msgstr "{0, plural, one {Coller # fichier} other {Coller # fichiers}}"
 
 #. placeholder {0}: files.length
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:123
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
 msgid "{0, plural, one {This permanently deletes the file. This action cannot be undone.} other {This permanently deletes the files. This action cannot be undone.}}"
 msgstr "{0, plural, one {Cela supprime définitivement le fichier. Cette action est irréversible.} other {Cela supprime définitivement les fichiers. Cette action est irréversible.}}"
 
 #. placeholder {0}: folders.length
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:50
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
 msgid "{0, plural, one {This permanently deletes the folder. This action cannot be undone.} other {This permanently deletes the folders. This action cannot be undone.}}"
 msgstr "{0, plural, one {Cela supprime définitivement le dossier. Cette action est irréversible.} other {Cela supprime définitivement les dossiers. Cette action est irréversible.}}"
 
 #. placeholder {0}: rows.length
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:102
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 #~ msgid "{0, plural, one {Uploading # file} other {Uploading # files}}"
 #~ msgstr "{0, plural, one {Envoi de # fichier} other {Envoi de # fichiers}}"
 
 #. placeholder {0}: filesToDelete.length
 #. placeholder {0}: selectedFiles.length
-#: apps/web/src/components/features/drive/drive-explorer.tsx:250
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:176
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:188
+#: apps/web/src/components/features/drive/drive-explorer.tsx
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 #~ msgid "{0} files deleted"
 #~ msgstr "{0} fichiers supprimés"
 
 #. placeholder {0}: file?.filename ?? "This file"
-#: apps/web/src/components/features/audio-player/audio-player-dock-container.tsx:50
+#: apps/web/src/components/features/audio-player/audio-player-dock-container.tsx
 #~ msgid "{0} is currently playing."
 #~ msgstr "{0} est en cours de lecture."
 
 #. placeholder {0}: moved.length
-#: apps/web/src/components/features/drive/use-drive-selection.ts:157
+#: apps/web/src/components/features/drive/use-drive-selection.ts
 msgid "{0} items moved"
 msgstr "{0} éléments déplacés"
 
 #. placeholder {0}: files.length - failedNames.length
 #. placeholder {1}: files.length
 #. placeholder {2}: failedNames.join(", ")
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:103
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
 msgid "{0} of {1} deleted — failed: {2}"
 msgstr "{0} sur {1} supprimés — échec : {2}"
 
 #. placeholder {0}: moved.length
 #. placeholder {1}: movingItems.length
 #. placeholder {2}: failedNames.join(", ")
-#: apps/web/src/components/features/drive/use-drive-selection.ts:153
+#: apps/web/src/components/features/drive/use-drive-selection.ts
 msgid "{0} of {1} moved — failed: {2}"
 msgstr "{0} sur {1} déplacés — échec : {2}"
 
 #. placeholder {0}: table.getFilteredSelectedRowModel().rows.length
 #. placeholder {1}: table.getFilteredRowModel().rows.length
-#: apps/web/src/components/ui/data-table-pagination.tsx:25
+#: apps/web/src/components/ui/data-table-pagination.tsx
 msgid "{0} of {1} row(s) selected."
 msgstr "{0} sur {1} ligne(s) sélectionnée(s)."
 
 #. placeholder {0}: count - failedNames.length
 #. placeholder {1}: failedNames.join(", ")
-#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:51
+#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "{0} of {count} assigned — failed: {1}"
 #~ msgstr "{0} sur {count} associés — échecs : {1}"
 
 #. placeholder {0}: playlist.songCount
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:478
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 #~ msgid "{0} songs"
 #~ msgstr "{0} titres"
 
 #. placeholder {0}: input.file.name
-#: apps/web/src/services/resources/drive.ts:281
+#: apps/web/src/services/resources/drive.ts
 #~ msgid "{0} uploaded"
 #~ msgstr "{0} envoyé"
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:96
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
 #~ msgid "{bulkDeleteCount, plural, one {Delete # file?} other {Delete # files?}}"
 #~ msgstr "{bulkDeleteCount, plural, one {Supprimer # fichier ?} other {Supprimer # fichiers ?}}"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:461
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "{count, plural, one {# item selected} other {# items selected}}"
 #~ msgstr "{count, plural, one {# élément sélectionné} other {# éléments sélectionnés}}"
 
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:39
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
 msgid "{count, plural, one {Delete # item?} other {Delete # items?}}"
 msgstr "{count, plural, one {Supprimer # élément ?} other {Supprimer # éléments ?}}"
 
-#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:42
+#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "{count} files assigned to the event"
 #~ msgstr "{count} fichiers associés à l'événement"
 
 #. placeholder {0}: rows.length
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:111
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 #~ msgid "{doneCount} of {0} done · {totalPercent}%"
 #~ msgstr "{doneCount} sur {0} terminés · {totalPercent} %"
 
 #. placeholder {0}: rows.length
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:104
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 #~ msgid "{doneCount} of {0} files uploaded"
 #~ msgstr "{doneCount} fichiers sur {0} envoyés"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:130
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "{doneCount} of {total} done"
 msgstr "{doneCount} sur {total} terminé(s)"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:225
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "{doneCount} of {total} done · {totalPercent}%"
 msgstr "{doneCount} sur {total} terminés · {totalPercent} %"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:218
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "{doneCount} of {total} files uploaded"
 msgstr "{doneCount} fichiers sur {total} envoyés"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:44
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "{expenseCount, plural, one {# expense} other {# expenses}}"
 msgstr "{expenseCount, plural, one {# dépense} other {# dépenses}}"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:229
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "{failedCount, plural, one {# file failed — retry it or close this window.} other {# files failed — retry them or close this window.}}"
 msgstr "{failedCount, plural, one {# fichier n'a pas pu être envoyé — réessayez ou fermez cette fenêtre.} other {# fichiers n'ont pas pu être envoyés — réessayez ou fermez cette fenêtre.}}"
 
-#: apps/web/src/components/features/drive/use-upload-file.ts:24
+#: apps/web/src/components/features/drive/use-upload-file.ts
 msgid "{fileName} uploaded"
 msgstr "{fileName} envoyé"
 
-#: apps/web/src/components/features/drive/use-remove-files-from-folder.tsx:16
+#: apps/web/src/components/features/drive/use-remove-files-from-folder.tsx
 msgid "{filesAtRoot, plural, one {# file isn't in a folder anymore. It's now at the root of the Drive.} other {# files aren't in a folder anymore. They're now at the root of the Drive.}}"
 msgstr "{filesAtRoot, plural, one {# fichier n'est plus dans aucun dossier. Il est maintenant à la racine du Drive.} other {# fichiers ne sont plus dans aucun dossier. Ils sont maintenant à la racine du Drive.}}"
 
-#: apps/web/src/components/ui/expense/repayment-list-item.tsx:38
+#: apps/web/src/components/ui/expense/repayment-list-item.tsx
 #~ msgid "{fromName} paid {toName}"
 #~ msgstr "{fromName} a remboursé {toName}"
 
-#: apps/web/src/components/ui/expense/suggested-repayment-list.tsx:28
+#: apps/web/src/components/ui/expense/suggested-repayment-list.tsx
 #~ msgid "{fromName} pays {toName}"
 #~ msgstr "{fromName} rembourse {toName}"
 
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:43
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:51
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx
 msgid "{label} history"
 msgstr "Historique {label}"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:61
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "{settleCount, plural, =0 {Nothing to settle} one {# repayment settles everyone} other {# repayments settle everyone}}"
 msgstr "{settleCount, plural, =0 {Rien à régler} one {# remboursement règle tout} other {# remboursements règlent tout}}"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:216
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "{total, plural, one {Uploading # file} other {Uploading # files}}"
 msgstr "{total, plural, one {Envoi de # fichier} other {Envoi de # fichiers}}"
 
-#: apps/web/src/components/features/drive/drive-breadcrumbs.tsx:23
-#: apps/web/src/components/features/drive/drive-breadcrumbs.tsx:28
+#: apps/web/src/components/features/drive/drive-breadcrumbs.tsx
 msgid "/"
 msgstr "/"
 
-#: apps/web/src/components/ui/expense/balance-list.tsx:26
+#: apps/web/src/components/ui/expense/balance-list.tsx
 msgid "+ {amount}"
 msgstr "+ {amount}"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:211
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "+{others} files"
 msgstr "+{others} fichiers"
 
-#: apps/web/src/components/forgot-password-form.tsx:89
+#: apps/web/src/components/forgot-password-form.tsx
 msgid "<0>Back to login</0>"
 msgstr "<0>Retour à la connexion</0>"
 
 #. placeholder {0}: values.currency
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:205
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "1 {0} = how many {organizationCurrency}?"
 msgstr "1 {0} = combien de {organizationCurrency} ?"
 
-#: apps/web/src/lib/dynamic-messages.ts:39
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "A new code has been sent"
 msgstr "Un nouveau code a été envoyé"
 
-#: apps/web/src/lib/dynamic-messages.ts:68
-#: apps/web/src/routes/accept-invitation.tsx:117
+#: apps/web/src/lib/dynamic-messages.ts
+#: apps/web/src/routes/accept-invitation.tsx
 msgid "Accept invitation"
 msgstr "Accepter l'invitation"
 
-#: apps/web/src/components/features/drive/drive-table-columns.tsx:62
-#: apps/web/src/components/ui/expense/expense-table.tsx:107
-#: apps/web/src/components/ui/expense/repayment-table.tsx:72
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:128
+#: apps/web/src/components/features/drive/drive-table-columns.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Actions"
 msgstr "Actions"
 
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
-#: apps/web/src/components/features/drive/drive-file-row.tsx:149
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:175
-#: apps/web/src/components/ui/attachment-list.tsx:393
-#: apps/web/src/components/ui/attachment-list.tsx:558
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-folder-row.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Actions for {0}"
 msgstr "Actions pour {0}"
 
-#: apps/web/src/components/ui/attachment-list.tsx:601
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Actions for selected files"
 msgstr "Actions pour les fichiers sélectionnés"
 
 #. placeholder {0}: files[0].filename
-#: apps/web/src/components/features/drive/add-to-folder-dialog.tsx:32
+#: apps/web/src/components/features/drive/add-to-folder-dialog.tsx
 msgid "Add {0} to a folder"
 msgstr "Ajouter {0} à un dossier"
 
-#: apps/web/src/components/features/outreach/outreach-contact-field.tsx:101
+#: apps/web/src/components/features/outreach/outreach-contact-field.tsx
 msgid "Add a contact"
 msgstr "Ajouter un contact"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:202
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:192
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:118
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Add a description…"
 msgstr "Ajouter une description…"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:180
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "Add a new member to your organization"
 #~ msgstr "Ajouter un nouveau membre à votre organisation"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:135
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Add a new member to your project"
 msgstr "Ajouter un nouveau membre à votre projet"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:139
+#: apps/web/src/components/features/outreach/outreach-column.tsx
 msgid "Add card"
 msgstr "Ajouter une carte"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:209
+#: apps/web/src/components/features/outreach/outreach-board.tsx
 msgid "Add column"
 msgstr "Ajouter une colonne"
 
-#: apps/web/src/components/ui/file-upload.tsx:39
-#: apps/web/src/components/ui/file-upload.tsx:95
+#: apps/web/src/components/ui/file-upload.tsx
 msgid "Add files"
 msgstr "Ajouter des fichiers"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:220
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
 msgid "Add playlist"
 msgstr "Ajouter une playlist"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:155
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Add song"
 msgstr "Ajouter une chanson"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:248
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
 msgid "Add songs with the + button."
 msgstr "Ajoutez des chansons avec le bouton +."
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:148
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "Add the setlist you'll play with the + button."
 msgstr "Ajoutez la setlist que vous jouerez avec le bouton +."
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:75
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:74
-#: apps/web/src/components/ui/attachment-list.tsx:207
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Add to a folder"
 msgstr "Ajouter à un dossier"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:64
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Added by"
 msgstr "Ajouté par"
 
-#: apps/web/src/lib/dynamic-messages.ts:72
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Admin"
 msgstr "Administrateur"
 
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:35
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 msgid "Agenda"
 msgstr "Agenda"
 
-#: apps/web/src/components/features/organization/suspended-organization-currency.tsx:38
+#: apps/web/src/components/features/organization/suspended-organization-currency.tsx
 msgid "All balances and repayments are expressed in this currency."
 msgstr "Les soldes et remboursements sont exprimés dans cette devise."
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:75
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:285
-#: apps/web/src/components/ui/event-calendar/time-grid-view.tsx:158
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/components/ui/event-calendar/time-grid-view.tsx
 msgid "All day"
 msgstr "Toute la journée"
 
-#: apps/web/src/routes/projects/$projectSlug/drive/$folderId.tsx:31
+#: apps/web/src/routes/projects/$projectSlug/drive/$folderId.tsx
 #~ msgid "All files shared across the project"
 #~ msgstr "Tous les fichiers partagés du projet"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:235
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "All files uploaded."
 msgstr "Tous les fichiers ont été envoyés."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:631
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "All playlists"
 msgstr "Toutes les playlists"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:582
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "All songs"
 msgstr "Toutes les chansons"
 
-#: apps/web/src/components/signup-form.tsx:178
+#: apps/web/src/components/signup-form.tsx
 msgid "Already have an account? <0>Sign in</0>"
 msgstr "Déjà un compte ? <0>Se connecter</0>"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:170
-#: apps/web/src/components/ui/expense/expense-table.tsx:106
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:160
-#: apps/web/src/components/ui/expense/repayment-table.tsx:71
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "Amount"
 msgstr "Montant"
 
-#: apps/web/src/components/app-error-page.tsx:47
+#: apps/web/src/components/app-error-page.tsx
 #~ msgid "An unexpected error occurred. An error report has been sent to the technical team with the code <0>{humanReadableErrorId}</0> attached. Reloading the page usually fixes it."
 #~ msgstr "Une erreur inattendue s'est produite. Nous avons été notifié avec le code d'erreur <0>{humanReadableErrorId}</0>. Recharger la page résout généralement le problème."
 
-#: apps/web/src/components/app-error-page.tsx:47
+#: apps/web/src/components/app-error-page.tsx
 msgid "An unexpected error occurred. An error report has been sent to the technical team with the code <0><1>{humanReadableErrorId}</1></0> attached. Reloading the page usually fixes it."
 msgstr "Une erreur inattendue s'est produite. Nous avons été notifié avec le code d'erreur <0><1>{humanReadableErrorId}</1></0>. Recharger la page résout généralement le problème."
 
-#: apps/web/src/components/app-error-page.tsx:36
+#: apps/web/src/components/app-error-page.tsx
 #~ msgid "An unexpected error occurred. Reloading the page usually fixes it."
 #~ msgstr "Une erreur inattendue s'est produite. Recharger la page résout généralement le problème."
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:95
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Aperture"
 msgstr "Ouverture"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:172
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Are you sure you want to cancel this invitation?"
 msgstr "Voulez-vous vraiment annuler cette invitation ?"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/-members-table.tsx:188
+#: apps/web/src/routes/organizations/$organizationSlug/settings/-members-table.tsx
 #~ msgid "Are you sure you want to remove this member from the organization?"
 #~ msgstr "Voulez-vous vraiment retirer ce membre de l’organisation ?"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:235
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Are you sure you want to remove this member from the project?"
 msgstr "Voulez-vous vraiment retirer ce membre du projet ?"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:60
-#: apps/web/src/components/ui/song/song-dialog.tsx:117
+#: apps/web/src/components/ui/song/song-detail.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "Artist"
 msgstr "Artiste"
 
-#: apps/web/src/components/ui/data-table-column-header.tsx:50
+#: apps/web/src/components/ui/data-table-column-header.tsx
 msgid "Asc"
 msgstr "Croissant"
 
 #. placeholder {0}: files[0].filename
-#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:62
+#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "Assign {0} to an event"
 #~ msgstr "Associer {0} à un événement"
 
-#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:63
+#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "Assign {count} files to an event"
 #~ msgstr "Associer {count} fichiers à un événement"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:187
-#: apps/web/src/components/features/drive/drive-file-row.tsx:227
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:64
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx
 #~ msgid "Assign to event"
 #~ msgstr "Associer à un événement"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:257
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:60
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Assignee"
 msgstr "Responsable"
 
-#: apps/web/src/lib/dynamic-messages.ts:15
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "At least 12 characters"
 msgstr "Au moins 12 caractères"
 
-#: apps/web/src/lib/dynamic-messages.ts:18
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "At least one lowercase letter"
 msgstr "Au moins une lettre minuscule"
 
-#: apps/web/src/lib/dynamic-messages.ts:19
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "At least one number"
 msgstr "Au moins un chiffre"
 
-#: apps/web/src/lib/dynamic-messages.ts:20
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "At least one special character"
 msgstr "Au moins un caractère spécial"
 
-#: apps/web/src/lib/dynamic-messages.ts:17
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "At least one uppercase letter"
 msgstr "Au moins une lettre majuscule"
 
 #. placeholder {0}: audioFiles.length + audioPending.length
-#: apps/web/src/components/ui/attachment-list.tsx:726
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Audio ({0})"
 msgstr "Audio ({0})"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:331
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Audio and documents you upload to the drive show up here."
 msgstr "Les audios et documents ajoutés au drive apparaissent ici."
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:237
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "Back to calendar"
 msgstr "Retour au calendrier"
 
-#: apps/web/src/routes/accept-invitation.tsx:119
+#: apps/web/src/routes/accept-invitation.tsx
 msgid "Back to home"
 msgstr "Retour à l'accueil"
 
-#: apps/web/src/routes/verify-email.tsx:60
+#: apps/web/src/routes/verify-email.tsx
 #~ msgid "Back to login"
 #~ msgstr "Retour à la connexion"
 
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:141
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
 msgid "Back to Outreach"
 msgstr "Retour au démarchage"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:317
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
 msgid "Back to playlists"
 msgstr "Retour aux playlists"
 
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:170
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Back to songs"
 msgstr "Retour aux chansons"
 
-#: apps/web/src/hooks/use-navigation.ts:62
+#: apps/web/src/hooks/use-navigation.ts
 #~ msgid "Backlog"
 #~ msgstr "Backlog"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:117
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Balances"
 msgstr "Soldes"
 
-#: apps/web/src/components/ui/event-calendar/colors.ts:26
+#: apps/web/src/components/ui/event-calendar/colors.ts
 msgid "Blue"
 msgstr "Bleu"
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:62
+#: apps/web/src/components/ui/lyrics-editor.tsx
 #~ msgid "Bold"
 #~ msgstr "Gras"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:61
-#: apps/web/src/components/ui/song/song-dialog.tsx:123
-#: apps/web/src/components/ui/song/song-list-item.tsx:47
+#: apps/web/src/components/ui/song/song-detail.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
+#: apps/web/src/components/ui/song/song-list-item.tsx
 msgid "BPM"
 msgstr "BPM"
 
-#: apps/web/src/lib/dynamic-messages.ts:26
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "BPM must be a whole number"
 msgstr "Le BPM doit être un nombre entier"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:72
+#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx
 msgid "Build a setlist for your next gig or rehearsal."
 msgstr "Préparez une setlist pour votre prochain concert ou votre prochaine répétition."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:600
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Build a setlist from the playlists page."
 msgstr "Créez une setlist depuis la page des playlists."
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:90
+#: apps/web/src/components/ui/lyrics-editor.tsx
 #~ msgid "Bullet list"
 #~ msgstr "Liste à puces"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:257
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:262
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "By exact amounts"
 msgstr "Par montants exacts"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:19
-#: apps/web/src/components/features/event-calendar/use-event-upload-destination.ts:14
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:176
-#: apps/web/src/hooks/use-navigation.ts:62
-#: apps/web/src/lib/dynamic-messages.ts:49
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
+#: apps/web/src/components/features/event-calendar/use-event-upload-destination.ts
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/hooks/use-navigation.ts
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Calendar"
 msgstr "Agenda"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:93
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Camera"
 msgstr "Appareil"
 
-#: apps/web/src/components/ui/audio-player-dock.tsx:68
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Can't play {filename}"
 msgstr "Impossible de lire {filename}"
 
-#: apps/web/src/components/features/drive/folder-name-dialog.tsx:54
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:254
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:201
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:320
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:334
-#: apps/web/src/components/ui/confirm-dialog.tsx:65
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:246
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:394
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:412
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:352
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:179
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:208
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:176
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:95
-#: apps/web/src/components/ui/song/song-detail.tsx:126
-#: apps/web/src/components/ui/song/song-dialog.tsx:164
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:166
+#: apps/web/src/components/features/drive/folder-name-dialog.tsx
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/confirm-dialog.tsx
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
+#: apps/web/src/components/ui/playlist/playlist-dialog.tsx
+#: apps/web/src/components/ui/song/song-detail.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Cancel"
 msgstr "Annuler"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:170
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Cancel invitation"
 msgstr "Annuler l'invitation"
 
-#: apps/web/src/routes/accept-invitation.tsx:61
+#: apps/web/src/routes/accept-invitation.tsx
 msgid "Cannot find the invitation you're looking for"
 msgstr "Impossible de trouver l’invitation que vous recherchez"
 
-#: apps/web/src/components/features/outreach/outreach-card.tsx:75
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:167
+#: apps/web/src/components/features/outreach/outreach-card.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Card actions"
 msgstr "Actions de la carte"
 
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:82
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
 msgid "Card deleted"
 msgstr "Carte supprimée"
 
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:135
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
 msgid "Card not found"
 msgstr "Carte introuvable"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:140
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
 msgid "Category"
 msgstr "Catégorie"
 
-#: apps/web/src/lib/dynamic-messages.ts:32
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Check your email for a password reset link"
 msgstr "Vérifiez votre email pour le lien de réinitialisation"
 
-#: apps/web/src/lib/dynamic-messages.ts:33
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Check your email to verify your account"
 msgstr "Consultez votre e-mail pour vérifier votre compte"
 
-#: apps/web/src/components/reset-password-form.tsx:63
+#: apps/web/src/components/reset-password-form.tsx
 msgid "Choose a strong password for your account"
 msgstr "Choisissez un mot de passe robuste pour votre compte"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:100
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "Choose two different people"
 msgstr "Choisissez deux personnes différentes"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:99
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "Choose who is being paid back"
 msgstr "Choisissez qui est remboursé"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:98
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "Choose who is paying"
 msgstr "Choisissez qui rembourse"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:132
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Choose who paid"
 msgstr "Choisissez qui a payé"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:133
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Choose who shares this expense"
 msgstr "Choisissez qui partage cette dépense"
 
-#: apps/web/src/components/ui/event-calendar/event-types.tsx:14
+#: apps/web/src/components/ui/event-calendar/event-types.tsx
 msgid "Class"
 msgstr "Cours"
 
-#: apps/web/src/components/ui/event-calendar/place-field.tsx:130
+#: apps/web/src/components/ui/event-calendar/place-field.tsx
 msgid "Clear place"
 msgstr "Effacer le lieu"
 
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:97
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx
 msgid "Clear selection"
 msgstr "Effacer la sélection"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:280
-#: apps/web/src/components/ui/audio-player-dock.tsx:252
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Close"
 msgstr "Fermer"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:290
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "Color"
 msgstr "Couleur"
 
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:77
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Column"
 msgstr "Colonne"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:199
+#: apps/web/src/components/features/outreach/outreach-board.tsx
 msgid "Column name"
 msgstr "Nom de la colonne"
 
-#: apps/web/src/components/ui/event-calendar/event-types.tsx:12
+#: apps/web/src/components/ui/event-calendar/event-types.tsx
 msgid "Concert"
 msgstr "Concert"
 
-#: apps/web/src/components/reset-password-form.tsx:87
-#: apps/web/src/components/signup-form.tsx:154
+#: apps/web/src/components/reset-password-form.tsx
+#: apps/web/src/components/signup-form.tsx
 msgid "Confirm password"
 msgstr "Confirmer le mot de passe"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:285
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:117
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Contacts"
 msgstr "Contacts"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:74
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:66
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx
 msgid "Copy"
 msgstr "Copier"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:152
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: apps/web/src/lib/dynamic-messages.ts:46
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Could not generate a unique organization slug"
 msgstr "Impossible de générer un identifiant unique pour le projet"
 
-#: apps/web/src/components/features/organization/suspended-plan-usage.tsx:66
+#: apps/web/src/components/features/organization/suspended-plan-usage.tsx
 msgid "Could not load plan usage"
 msgstr "Impossible de charger l'utilisation du forfait"
 
-#: apps/web/src/components/features/drive/use-add-files-to-folder.tsx:19
+#: apps/web/src/components/features/drive/use-add-files-to-folder.tsx
 msgid "Couldn't add to the folder"
 msgstr "Impossible d'ajouter au dossier"
 
-#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:47
+#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "Couldn't assign the file"
 #~ msgstr "Impossible d'associer le fichier"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:133
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 #~ msgid "Couldn't build the download"
 #~ msgstr "Impossible de préparer le téléchargement"
 
-#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:79
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx
 msgid "Couldn't check the files in this folder. Close and try again."
 msgstr "Impossible de vérifier les fichiers de ce dossier. Fermez et réessayez."
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:47
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
 msgid "Couldn't check which folders use this. Close and try again."
 msgstr "Impossible de vérifier les dossiers concernés. Fermez et réessayez."
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:87
+#: apps/web/src/components/features/outreach/outreach-board.tsx
 msgid "Couldn't create column"
 msgstr "Impossible de créer la colonne"
 
 #. placeholder {0}: item.name
-#: apps/web/src/components/features/drive/drive-explorer.tsx:563
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Couldn't delete {0}"
 msgstr "Impossible de supprimer {0}"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:215
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:85
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
 msgid "Couldn't delete card"
 msgstr "Impossible de supprimer la carte"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:174
+#: apps/web/src/components/features/outreach/outreach-board.tsx
 msgid "Couldn't delete column"
 msgstr "Impossible de supprimer la colonne"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:176
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Couldn't delete expense"
 msgstr "Impossible de supprimer la dépense"
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:102
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
 msgid "Couldn't delete file"
 msgstr "Impossible de supprimer le fichier"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:539
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Couldn't delete folder"
 #~ msgstr "Impossible de supprimer le dossier"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:193
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Couldn't delete repayment"
 msgstr "Impossible de supprimer le remboursement"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:118
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "Couldn't delete the event"
 msgstr "Impossible de supprimer l'événement"
 
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:106
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Couldn't delete the song"
 msgstr "Impossible de supprimer le morceau"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:77
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 msgid "Couldn't download file"
 msgstr "Impossible de télécharger le fichier"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:116
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 msgid "Couldn't download the selected files"
 msgstr "Impossible de télécharger les fichiers sélectionnés"
 
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:37
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx
 #~ msgid "Couldn't link the file"
 #~ msgstr "Impossible de lier le fichier"
 
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:224
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx
 msgid "Couldn't load attachments"
 msgstr "Impossible de charger les pièces jointes"
 
-#: apps/web/src/components/features/expense/suspended-balances.tsx:31
+#: apps/web/src/components/features/expense/suspended-balances.tsx
 msgid "Couldn't load balances"
 msgstr "Impossible de charger les soldes"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:611
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Couldn't load Drive"
 msgstr "Impossible de charger le Drive"
 
-#: apps/web/src/components/features/expense/suspended-event-expenses.tsx:53
-#: apps/web/src/components/features/expense/suspended-expense-table.tsx:42
+#: apps/web/src/components/features/expense/suspended-event-expenses.tsx
+#: apps/web/src/components/features/expense/suspended-expense-table.tsx
 msgid "Couldn't load expenses"
 msgstr "Impossible de charger les dépenses"
 
-#: apps/web/src/components/features/drive/suspended-drive-files.tsx:110
+#: apps/web/src/components/features/drive/suspended-drive-files.tsx
 #~ msgid "Couldn't load files"
 #~ msgstr "Impossible de charger les fichiers"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:103
+#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx
 msgid "Couldn't load playlists"
 msgstr "Impossible de charger les playlists"
 
-#: apps/web/src/components/features/expense/suspended-repayment-table.tsx:36
+#: apps/web/src/components/features/expense/suspended-repayment-table.tsx
 msgid "Couldn't load repayments"
 msgstr "Impossible de charger les remboursements"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx:56
-#: apps/web/src/components/features/song/suspended-song-list.tsx:117
+#: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx
+#: apps/web/src/components/features/song/suspended-song-list.tsx
 msgid "Couldn't load songs"
 msgstr "Impossible de charger les chansons"
 
-#: apps/web/src/components/features/expense/suspended-suggested-repayments.tsx:40
+#: apps/web/src/components/features/expense/suspended-suggested-repayments.tsx
 msgid "Couldn't load suggested repayments"
 msgstr "Impossible de charger les remboursements suggérés"
 
-#: apps/web/src/components/features/outreach/suspended-outreach-board.tsx:10
+#: apps/web/src/components/features/outreach/suspended-outreach-board.tsx
 msgid "Couldn't load the Outreach board"
 msgstr "Impossible de charger le tableau de démarchage"
 
-#: apps/web/src/components/features/expense/suspended-ledger-stats.tsx:38
+#: apps/web/src/components/features/expense/suspended-ledger-stats.tsx
 msgid "Couldn't load the summary"
 msgstr "Impossible de charger le résumé"
 
-#: apps/web/src/components/ui/attachment-carousel-dialog.tsx:103
-#: apps/web/src/components/ui/attachment-list.tsx:373
-#: apps/web/src/components/ui/attachment-list.tsx:379
-#: apps/web/src/components/ui/file-preview-dialog.tsx:55
+#: apps/web/src/components/ui/attachment-carousel-dialog.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
+#: apps/web/src/components/ui/file-preview-dialog.tsx
 msgid "Couldn't load this file"
 msgstr "Impossible de charger ce fichier"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:62
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Couldn't load this section"
 msgstr "Impossible de charger cette section"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:102
+#: apps/web/src/components/features/outreach/outreach-board.tsx
 msgid "Couldn't move card"
 msgstr "Impossible de déplacer la carte"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:205
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
 msgid "Couldn't move song"
 msgstr "Impossible de déplacer la chanson"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:157
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Couldn't read more details from this file."
 msgstr "Impossible de lire plus d'informations sur ce fichier."
 
-#: apps/web/src/components/features/drive/use-remove-files-from-folder.tsx:24
+#: apps/web/src/components/features/drive/use-remove-files-from-folder.tsx
 msgid "Couldn't remove from the folder"
 msgstr "Impossible de retirer du dossier"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:165
+#: apps/web/src/components/features/outreach/outreach-board.tsx
 msgid "Couldn't rename column"
 msgstr "Impossible de renommer la colonne"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:520
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Couldn't rename file"
 msgstr "Impossible de renommer le fichier"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:511
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Couldn't rename folder"
 msgstr "Impossible de renommer le dossier"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:114
+#: apps/web/src/components/features/outreach/outreach-board.tsx
 msgid "Couldn't reorder column"
 msgstr "Impossible de réorganiser la colonne"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:203
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
 msgid "Couldn't save card"
 msgstr "Impossible d'enregistrer la carte"
 
-#: apps/web/src/components/features/expense/suspended-expense-dialog.tsx:51
+#: apps/web/src/components/features/expense/suspended-expense-dialog.tsx
 msgid "Couldn't save expense"
 msgstr "Impossible d'enregistrer la dépense"
 
-#: apps/web/src/components/features/expense/suspended-repayment-dialog.tsx:50
+#: apps/web/src/components/features/expense/suspended-repayment-dialog.tsx
 msgid "Couldn't save repayment"
 msgstr "Impossible d'enregistrer le remboursement"
 
 #. placeholder {0}: file.name
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:61
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 #~ msgid "Couldn't upload {0}"
 #~ msgstr "Impossible d'importer {0}"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:57
-#: apps/web/src/components/ui/song/song-dialog.tsx:152
-#: apps/web/src/components/ui/song/song-list-item.tsx:42
+#: apps/web/src/components/ui/song/song-detail.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
+#: apps/web/src/components/ui/song/song-list-item.tsx
 msgid "Cover"
 msgstr "Reprise"
 
-#: apps/web/src/hooks/use-navigation.ts:79
+#: apps/web/src/hooks/use-navigation.ts
 msgid "Create"
 msgstr "Créer"
 
-#: apps/web/src/components/features/outreach/outreach-contact-field.tsx:126
+#: apps/web/src/components/features/outreach/outreach-contact-field.tsx
 msgid "Create \"{trimmedQuery}\""
 msgstr "Créer « {trimmedQuery} »"
 
-#: apps/web/src/components/features/song/suspended-song-list.tsx:71
+#: apps/web/src/components/features/song/suspended-song-list.tsx
 msgid "Create a song to gather its demos, lyrics and files in one place."
 msgstr "Créez une chanson pour réunir ses démos, ses paroles et ses fichiers au même endroit."
 
-#: apps/web/src/routes/projects/new.tsx:73
+#: apps/web/src/routes/projects/new.tsx
 msgid "Create a space for your project"
 msgstr "Créez un espace pour votre projet"
 
-#: apps/web/src/components/signup-form.tsx:170
+#: apps/web/src/components/signup-form.tsx
 msgid "Create account"
 msgstr "Créer un compte"
 
-#: apps/web/src/components/signup-form.tsx:70
+#: apps/web/src/components/signup-form.tsx
 msgid "Create an account"
 msgstr "Créer un compte"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:235
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Create an event"
 msgstr "Créer un événement"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:359
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Create expense"
 msgstr "Créer la dépense"
 
-#: apps/web/src/routes/organizations/new.tsx:83
+#: apps/web/src/routes/organizations/new.tsx
 #~ msgid "Create organization"
 #~ msgstr "Créer le groupe"
 
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:98
+#: apps/web/src/components/ui/playlist/playlist-dialog.tsx
 msgid "Create playlist"
 msgstr "Créer la playlist"
 
-#: apps/web/src/routes/projects/new.tsx:95
+#: apps/web/src/routes/projects/new.tsx
 msgid "Create project"
 msgstr "Créer le projet"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:186
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "Create repayment"
 msgstr "Créer le remboursement"
 
-#: apps/web/src/components/ui/song/song-dialog.tsx:167
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "Create song"
 msgstr "Créer la chanson"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:133
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Create your next event"
 msgstr "Créez votre prochain événement"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:68
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Created by"
 msgstr "Créée par"
 
-#: apps/web/src/components/features/organization/suspended-organization-currency.tsx:46
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:122
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:175
+#: apps/web/src/components/features/organization/suspended-organization-currency.tsx
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Currency"
 msgstr "Devise"
 
-#: apps/web/src/components/features/organization/suspended-organization-currency.tsx:28
+#: apps/web/src/components/features/organization/suspended-organization-currency.tsx
 msgid "Currency updated"
 msgstr "Devise mise à jour"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:160
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Danger zone"
 msgstr "Zone de danger"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:100
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:214
-#: apps/web/src/components/ui/expense/expense-table.tsx:102
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:165
-#: apps/web/src/components/ui/expense/repayment-table.tsx:67
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "Date"
 msgstr "Date"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:1005
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Date added"
 #~ msgstr "Date d'ajout"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:129
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:102
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "Date is required"
 msgstr "La date est requise"
 
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:34
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 msgid "Day"
 msgstr "Jour"
 
-#: apps/web/src/components/ui/attachment-list.tsx:232
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Define as"
 msgstr "Définir comme"
 
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:129
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:57
-#: apps/web/src/components/features/drive/drive-file-row.tsx:80
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:71
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:91
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:169
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:186
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:208
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:310
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:322
-#: apps/web/src/components/features/outreach/outreach-column.tsx:147
-#: apps/web/src/components/ui/attachment-list.tsx:253
-#: apps/web/src/components/ui/attachment-list.tsx:617
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:187
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:254
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:383
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:400
-#: apps/web/src/components/ui/expense/expense-table.tsx:190
-#: apps/web/src/components/ui/expense/repayment-table.tsx:115
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:176
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:215
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:102
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:183
-#: apps/web/src/components/ui/song/song-detail.tsx:98
-#: apps/web/src/components/ui/song/song-detail.tsx:134
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-folder-row.tsx
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/features/outreach/outreach-column.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Delete"
 msgstr "Supprimer"
 
 #. placeholder {0}: files[0].filename
 #. placeholder {0}: folders[0].name
-#: apps/web/src/components/features/drive/delete-files-dialog.tsx:117
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:41
+#: apps/web/src/components/features/drive/delete-files-dialog.tsx
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
 msgid "Delete {0}?"
 msgstr "Supprimer {0} ?"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:314
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:202
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Delete card?"
 msgstr "Supprimer la carte ?"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:111
+#: apps/web/src/components/features/outreach/outreach-column.tsx
 msgid "Delete column"
 msgstr "Supprimer la colonne"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:145
+#: apps/web/src/components/features/outreach/outreach-column.tsx
 msgid "Delete column?"
 msgstr "Supprimer la colonne ?"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:239
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:387
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "Delete event?"
 msgstr "Supprimer l'événement ?"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:167
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Delete expense?"
 msgstr "Supprimer la dépense ?"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:207
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:215
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:220
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "Delete organization"
 #~ msgstr "Supprimer le groupe"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:170
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Delete playlist?"
 msgstr "Supprimer la playlist ?"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:170
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:185
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:190
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Delete project"
 msgstr "Supprimer le projet"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:184
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Delete repayment?"
 msgstr "Supprimer le remboursement ?"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:119
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Delete song?"
 msgstr "Supprimer la chanson ?"
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:86
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:232
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:261
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 #~ msgid "Delete this file?"
 #~ msgstr "Supprimer ce fichier ?"
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:68
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
 #~ msgid "Delete this folder?"
 #~ msgstr "Supprimer ce dossier ?"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:135
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:139
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:58
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:81
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:68
-#: apps/web/src/components/ui/song/song-detail.tsx:64
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Deleted user"
 msgstr "Utilisateur supprimé"
 
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:79
-#: apps/web/src/components/ui/attachment-list.tsx:366
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Demo"
 msgstr "Démo"
 
-#: apps/web/src/components/ui/data-table-column-header.tsx:54
+#: apps/web/src/components/ui/data-table-column-header.tsx
 msgid "Desc"
 msgstr "Décroissant"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:342
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:187
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:113
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Description"
 msgstr "Description"
 
-#: apps/web/src/components/ui/attachment-list.tsx:188
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Deselect"
 msgstr "Désélectionner"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:76
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:131
-#: apps/web/src/components/ui/attachment-list.tsx:219
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Details"
 msgstr "Détails"
 
-#: apps/web/src/components/ui/dirty-guard-dialog.tsx:36
+#: apps/web/src/components/ui/dirty-guard-dialog.tsx
 msgid "Discard"
 msgstr "Abandonner"
 
-#: apps/web/src/components/ui/dirty-guard-dialog.tsx:34
+#: apps/web/src/components/ui/dirty-guard-dialog.tsx
 msgid "Discard changes?"
 msgstr "Abandonner les modifications ?"
 
-#: apps/web/src/components/ui/audio-player-dock.tsx:81
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Dismiss"
 msgstr "Ignorer"
 
-#: apps/web/src/components/login-form.tsx:113
+#: apps/web/src/components/login-form.tsx
 #~ msgid "Don't have an account? <0>Sign up</0>"
 #~ msgstr "Pas encore de compte ? <0>S’inscrire</0>"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:72
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:74
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:58
-#: apps/web/src/components/ui/attachment-list.tsx:213
-#: apps/web/src/components/ui/file-preview-dialog.tsx:69
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-folder-row.tsx
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
+#: apps/web/src/components/ui/file-preview-dialog.tsx
 msgid "Download"
 msgstr "Télécharger"
 
 #. placeholder {0}: quota.limit
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:113
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 msgid "Downloads are limited to {0} files at once"
 msgstr "Les téléchargements sont limités à {0} fichiers à la fois"
 
-#: apps/web/src/components/ui/file-upload.tsx:90
+#: apps/web/src/components/ui/file-upload.tsx
 msgid "Drag and drop files here, or click to select"
 msgstr "Glissez-déposez des fichiers ici, ou cliquez pour en sélectionner"
 
-#: apps/web/src/components/features/playlist/sortable-playlist-song.tsx:45
+#: apps/web/src/components/features/playlist/sortable-playlist-song.tsx
 msgid "Drag to reorder"
 msgstr "Glisser pour réordonner"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:42
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:371
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:385
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:522
-#: apps/web/src/hooks/use-navigation.ts:67
-#: apps/web/src/lib/dynamic-messages.ts:57
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/hooks/use-navigation.ts
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Drive"
 msgstr "Drive"
 
-#: apps/web/src/components/features/song/song-audio-drop-target.tsx:37
+#: apps/web/src/components/features/song/song-audio-drop-target.tsx
 msgid "Drop an audio file"
 msgstr "Déposez un fichier audio"
 
-#: apps/web/src/components/features/drive/folder-drop-zone.tsx:45
+#: apps/web/src/components/features/drive/folder-drop-zone.tsx
 msgid "Drop files to upload"
 msgstr "Déposez des fichiers pour les envoyer"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:88
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Duration"
 msgstr "Durée"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:237
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
 msgid "e.g. Book a residency"
 msgstr "ex. Décrocher une résidence"
 
-#: apps/web/src/components/features/outreach/outreach-card.tsx:89
+#: apps/web/src/components/features/outreach/outreach-card.tsx
 msgid "Edit"
 msgstr "Modifier"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:225
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:227
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
 msgid "Edit card"
 msgstr "Modifier la carte"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:211
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:213
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "Edit event"
 msgstr "Modifier l'événement"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:154
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:156
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Edit expense"
 msgstr "Modifier la dépense"
 
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:77
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:79
+#: apps/web/src/components/ui/playlist/playlist-dialog.tsx
 msgid "Edit playlist"
 msgstr "Modifier la playlist"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:142
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:144
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "Edit repayment"
 msgstr "Modifier le remboursement"
 
-#: apps/web/src/components/ui/song/song-dialog.tsx:103
-#: apps/web/src/components/ui/song/song-dialog.tsx:105
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "Edit song"
 msgstr "Modifier la chanson"
 
-#: apps/web/src/components/forgot-password-form.tsx:65
-#: apps/web/src/components/login-form.tsx:59
-#: apps/web/src/components/signup-form.tsx:121
-#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx:70
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:126
+#: apps/web/src/components/forgot-password-form.tsx
+#: apps/web/src/components/login-form.tsx
+#: apps/web/src/components/signup-form.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Email"
 msgstr "Email"
 
-#: apps/web/src/lib/dynamic-messages.ts:35
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Email not verified"
 msgstr "E-mail non vérifié"
 
-#: apps/web/src/components/login-form.tsx:85
+#: apps/web/src/components/login-form.tsx
 #~ msgid "Email or username"
 #~ msgstr "Email ou nom d'utilisateur"
 
-#: apps/web/src/lib/dynamic-messages.ts:23
+#: apps/web/src/lib/dynamic-messages.ts
 #~ msgid "Email or username is required"
 #~ msgstr "Email ou nom d'utilisateur requis"
 
-#: apps/web/src/lib/dynamic-messages.ts:36
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Email verification failed"
 msgstr "Échec de la vérification de l'e-mail"
 
-#: apps/web/src/routes/verify-email.tsx:46
+#: apps/web/src/routes/verify-email.tsx
 msgid "Email verified"
 msgstr "E-mail vérifié"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:265
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "End"
 msgstr "Fin"
 
-#: apps/web/src/lib/dynamic-messages.ts:27
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "End date must be after start date"
 msgstr "La date de fin doit être postérieure à la date de début"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:130
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:101
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "Enter a valid amount"
 msgstr "Saisissez un montant valide"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:134
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Enter a valid amount for each person"
 msgstr "Saisissez un montant valide pour chaque personne"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:131
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Enter a valid exchange rate"
 msgstr "Saisissez un taux de change valide"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx:75
+#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx
 msgid "Enter email address"
 msgstr "Entrez l'adresse email"
 
-#: apps/web/src/lib/dynamic-messages.ts:38
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Enter the 6-digit code"
 msgstr "Saisissez le code à 6 chiffres"
 
-#: apps/web/src/components/login-form.tsx:61
+#: apps/web/src/components/login-form.tsx
 #~ msgid "Enter your email or username to login"
 #~ msgstr "Entrez votre email ou nom d'utilisateur pour vous connecter"
 
-#: apps/web/src/components/login-form.tsx:51
+#: apps/web/src/components/login-form.tsx
 msgid "Enter your email to login"
 msgstr "Entrez votre email pour vous connecter"
 
-#: apps/web/src/components/forgot-password-form.tsx:52
+#: apps/web/src/components/forgot-password-form.tsx
 msgid "Enter your email to receive a reset link"
 msgstr "Entrez votre email pour recevoir un lien de réinitialisation"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:257
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:261
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Equally"
 msgstr "À parts égales"
 
-#: apps/web/src/components/ui/event-calendar/event-types.tsx:9
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:327
-#: apps/web/src/components/ui/expense/expense-table.tsx:104
+#: apps/web/src/components/ui/event-calendar/event-types.tsx
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
 msgid "Event"
 msgstr "Événement"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:178
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
 msgid "Event actions"
 msgstr "Actions de l'événement"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:73
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "Event deleted"
 msgstr "Événement supprimé"
 
-#: apps/web/src/lib/dynamic-messages.ts:53
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Event details"
 msgstr "Détails de l'événement"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:231
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "Event not found"
 msgstr "Événement introuvable"
 
-#: apps/web/src/lib/dynamic-messages.ts:51
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Events"
 msgstr "Événements"
 
 #. placeholder {0}: day ? dayjs(day).format("MMMM D, YYYY") : ""
-#: apps/web/src/components/ui/event-calendar/day-events-dialog.tsx:28
+#: apps/web/src/components/ui/event-calendar/day-events-dialog.tsx
 msgid "Events on {0}"
 msgstr "Événements du {0}"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:163
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Every action here is destructive. Please proceed with caution."
 msgstr "Chaque action ici est destructive. Veuillez procéder avec prudence."
 
-#: apps/web/src/components/ui/expense/suggested-repayment-list.tsx:29
+#: apps/web/src/components/ui/expense/suggested-repayment-list.tsx
 msgid "Everyone is settled up."
 msgstr "Tout le monde est à jour."
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:135
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Exact amounts must add up to the total"
 msgstr "Les montants exacts doivent totaliser le montant de la dépense"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:202
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Exchange rate"
 msgstr "Taux de change"
 
-#: apps/web/src/components/ui/expense/expense-table.tsx:179
+#: apps/web/src/components/ui/expense/expense-table.tsx
 msgid "Expense actions"
 msgstr "Actions de la dépense"
 
-#: apps/web/src/components/features/expense/suspended-event-expenses.tsx:26
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:73
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:94
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:305
-#: apps/web/src/hooks/use-navigation.ts:72
-#: apps/web/src/lib/dynamic-messages.ts:52
+#: apps/web/src/components/features/expense/suspended-event-expenses.tsx
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/hooks/use-navigation.ts
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Expenses"
 msgstr "Dépenses"
 
-#: apps/web/src/components/ui/expense/expense-table.tsx:91
+#: apps/web/src/components/ui/expense/expense-table.tsx
 msgid "Expenses you add will show up here."
 msgstr "Les dépenses que vous ajoutez apparaîtront ici."
 
-#: apps/web/src/lib/dynamic-messages.ts:44
-#: apps/web/src/routes/accept-invitation.tsx:92
+#: apps/web/src/lib/dynamic-messages.ts
+#: apps/web/src/routes/accept-invitation.tsx
 msgid "Failed to accept invitation"
 msgstr "Échec de l'acceptation de l'invitation"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:65
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Failed to cancel invitation"
 msgstr "Échec de l'annulation de l'invitation"
 
-#: apps/web/src/lib/dynamic-messages.ts:35
+#: apps/web/src/lib/dynamic-messages.ts
 #~ msgid "Failed to create organization"
 #~ msgstr "Échec de la création du groupe"
 
-#: apps/web/src/lib/dynamic-messages.ts:45
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Failed to create project"
 msgstr "Échec de la création du projet"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:133
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "Failed to delete organization"
 #~ msgstr "Échec de la suppression du groupe"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:97
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Failed to delete project"
 msgstr "Échec de la suppression du projet"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx:60
+#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx
 msgid "Failed to invite member"
 msgstr "Échec de l'invitation"
 
-#: apps/web/src/components/ui/song/song-list-item.tsx:66
+#: apps/web/src/components/ui/song/song-list-item.tsx
 #~ msgid "Failed to load audio"
 #~ msgstr "Échec du chargement de l'audio"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:33
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 msgid "Failed to remove role"
 msgstr "Échec de la suppression du rôle"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:85
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Failed to resend invitation"
 msgstr "Échec du renvoi de l'invitation"
 
-#: apps/web/src/lib/dynamic-messages.ts:37
+#: apps/web/src/lib/dynamic-messages.ts
 #~ msgid "Failed to resend verification email"
 #~ msgstr "Échec de l'envoi de l'e-mail de vérification"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:98
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Failed to revoke membership"
 msgstr "Échec de la suppression du membre"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:68
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:50
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:94
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
 msgid "Failed to save description"
 msgstr "Échec de l'enregistrement de la description"
 
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:58
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Failed to save lyrics"
 msgstr "Échec de l'enregistrement des paroles"
 
-#: apps/web/src/lib/dynamic-messages.ts:31
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Failed to send reset email"
 msgstr "Échec de l'envoi de l'email de réinitialisation"
 
-#: apps/web/src/lib/dynamic-messages.ts:37
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Failed to send verification code"
 msgstr "Échec de l'envoi du code de vérification"
 
-#: apps/web/src/components/features/drive/use-upload-file.ts:40
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:28
+#: apps/web/src/components/features/drive/use-upload-file.ts
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 msgid "Failed to set audio version"
 msgstr "Échec de la définition de la version audio"
 
-#: apps/web/src/components/features/organization/suspended-organization-currency.tsx:29
+#: apps/web/src/components/features/organization/suspended-organization-currency.tsx
 msgid "Failed to update currency"
 msgstr "Échec de la mise à jour de la devise"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:111
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Failed to update member role"
 msgstr "Échec de la mise à jour du rôle"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/-organization-name-form.tsx:48
+#: apps/web/src/routes/organizations/$organizationSlug/settings/-organization-name-form.tsx
 #~ msgid "Failed to update organization name"
 #~ msgstr "Échec de la mise à jour du nom de l'organisation"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx:48
+#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx
 msgid "Failed to update project name"
 msgstr "Échec de la mise à jour du nom du projet"
 
-#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx:42
+#: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "File assigned to the event"
 #~ msgstr "Fichier associé à l'événement"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:510
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:238
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:267
+#: apps/web/src/components/features/drive/drive-explorer.tsx
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 #~ msgid "File deleted"
 #~ msgstr "Fichier supprimé"
 
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:19
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx
 #~ msgid "File linked to the song"
 #~ msgstr "Fichier lié à la chanson"
 
-#: apps/web/src/components/features/drive/drive-search-combobox.tsx:131
+#: apps/web/src/components/features/drive/drive-search-combobox.tsx
 msgid "Files"
 msgstr "Fichiers"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:262
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Files still uploading are stopped, and files from this upload that already finished are deleted. This cannot be undone."
 msgstr "Les fichiers en cours d'envoi sont arrêtés, et les fichiers de cet envoi déjà terminés sont supprimés. Cette action est irréversible."
 
-#: apps/web/src/components/signup-form.tsx:73
+#: apps/web/src/components/signup-form.tsx
 msgid "Fill in the details below to get started"
 msgstr "Remplissez les informations ci-dessous pour commencer"
 
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:80
-#: apps/web/src/components/ui/attachment-list.tsx:366
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Final"
 msgstr "Final"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:345
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Finishing…"
 msgstr "Finalisation…"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:102
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Focal length"
 msgstr "Focale"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:533
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Folder deleted"
 #~ msgstr "Dossier supprimé"
 
-#: apps/web/src/components/features/drive/drive-search-combobox.tsx:108
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:118
+#: apps/web/src/components/features/drive/drive-search-combobox.tsx
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Folders"
 msgstr "Dossiers"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:65
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 msgid "Folders aren't supported yet — drop files only"
 msgstr "Les dossiers ne sont pas encore pris en charge — déposez uniquement des fichiers"
 
-#: apps/web/src/lib/dynamic-messages.ts:64
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Forgot password"
 msgstr "Mot de passe oublié"
 
-#: apps/web/src/components/forgot-password-form.tsx:49
-#: apps/web/src/components/login-form.tsx:83
-#: apps/web/src/components/login-form.tsx:87
+#: apps/web/src/components/forgot-password-form.tsx
+#: apps/web/src/components/login-form.tsx
 msgid "Forgot your password?"
 msgstr "Mot de passe oublié ?"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:85
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Format"
 msgstr "Format"
 
-#: apps/web/src/components/ui/expense/balance-list.tsx:34
+#: apps/web/src/components/ui/expense/balance-list.tsx
 msgid "Former member"
 msgstr "Ancien membre"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:150
-#: apps/web/src/components/ui/expense/repayment-table.tsx:68
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "From"
 msgstr "De"
 
-#: apps/web/src/components/signup-form.tsx:89
+#: apps/web/src/components/signup-form.tsx
 msgid "Full name"
 msgstr "Nom complet"
 
-#: apps/web/src/lib/dynamic-messages.ts:11
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Full name is required"
 msgstr "Le nom complet est requis"
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:28
+#: apps/web/src/components/ui/lyrics-editor.tsx
 msgid "Full screen"
 msgstr "Plein écran"
 
 #. placeholder {0}: galleryFiles.length + galleryPending.length
-#: apps/web/src/components/ui/attachment-list.tsx:729
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Gallery ({0})"
 msgstr "Galerie ({0})"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:110
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 #~ msgid "General"
 #~ msgstr "Général"
 
-#: apps/web/src/components/ui/data-table-pagination.tsx:64
+#: apps/web/src/components/ui/data-table-pagination.tsx
 msgid "Go to first page"
 msgstr "Aller à la première page"
 
-#: apps/web/src/components/ui/data-table-pagination.tsx:92
+#: apps/web/src/components/ui/data-table-pagination.tsx
 msgid "Go to last page"
 msgstr "Aller à la dernière page"
 
-#: apps/web/src/components/ui/data-table-pagination.tsx:82
+#: apps/web/src/components/ui/data-table-pagination.tsx
 msgid "Go to next page"
 msgstr "Aller à la page suivante"
 
-#: apps/web/src/components/ui/data-table-pagination.tsx:73
+#: apps/web/src/components/ui/data-table-pagination.tsx
 msgid "Go to previous page"
 msgstr "Aller à la page précédente"
 
-#: apps/web/src/components/ui/event-calendar/colors.ts:27
+#: apps/web/src/components/ui/event-calendar/colors.ts
 msgid "Green"
 msgstr "Vert"
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:73
+#: apps/web/src/components/ui/lyrics-editor.tsx
 #~ msgid "Heading 1"
 #~ msgstr "Titre 1"
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:81
+#: apps/web/src/components/ui/lyrics-editor.tsx
 #~ msgid "Heading 2"
 #~ msgstr "Titre 2"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:280
-#: apps/web/src/components/ui/data-table-column-header.tsx:62
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/ui/data-table-column-header.tsx
 msgid "Hide"
 msgstr "Masquer"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:273
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 #~ msgid "Hide — keep uploading"
 #~ msgstr "Masquer — l'envoi continue"
 
-#: apps/web/src/hooks/use-navigation.ts:52
-#: apps/web/src/routes/projects/$projectSlug/index.tsx:39
+#: apps/web/src/hooks/use-navigation.ts
+#: apps/web/src/routes/projects/$projectSlug/index.tsx
 msgid "Home"
 msgstr "Accueil"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:120
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "In no folder"
 msgstr "Dans aucun dossier"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:126
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Interval between songs"
 msgstr "Intervalle entre les morceaux"
 
-#: apps/web/src/lib/dynamic-messages.ts:41
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Invalid code"
 msgstr "Code invalide"
 
-#: apps/web/src/lib/dynamic-messages.ts:14
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Invalid email address"
 msgstr "Adresse email invalide"
 
-#: apps/web/src/routes/accept-invitation.tsx:69
+#: apps/web/src/routes/accept-invitation.tsx
 msgid "Invitation has expired or already been processed. Please, request a new one."
 msgstr "L’invitation a expiré ou a déjà été traitée. Merci d’en demander une nouvelle."
 
-#: apps/web/src/routes/accept-invitation.tsx:77
+#: apps/web/src/routes/accept-invitation.tsx
 msgid "Invitation not found."
 msgstr "Invitation introuvable."
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:63
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:83
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Invitation sent"
 msgstr "Invitation envoyée"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx:111
+#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx
 msgid "Invite"
 msgstr "Inviter"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:131
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:134
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Invite a member"
 msgstr "Inviter un membre"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx:111
+#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx
 msgid "Inviting..."
 msgstr "Invitation en cours..."
 
-#: apps/web/src/components/ui/expense/balance-list.tsx:20
+#: apps/web/src/components/ui/expense/balance-list.tsx
 #~ msgid "Is owed {amount}"
 #~ msgstr "Doit recevoir {amount}"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:108
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "It's your personal space."
 msgstr "C'est votre espace personnel."
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:65
+#: apps/web/src/components/ui/lyrics-editor.tsx
 #~ msgid "Italic"
 #~ msgstr "Italique"
 
-#: apps/web/src/components/ui/dirty-guard-dialog.tsx:37
+#: apps/web/src/components/ui/dirty-guard-dialog.tsx
 msgid "Keep editing"
 msgstr "Continuer l'édition"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:270
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Keep uploading"
 msgstr "Continuer l'envoi"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:62
-#: apps/web/src/components/ui/song/song-dialog.tsx:128
+#: apps/web/src/components/ui/song/song-detail.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "Key"
 msgstr "Tonalité"
 
-#: apps/web/src/components/user-menu.tsx:92
+#: apps/web/src/components/user-menu.tsx
 msgid "Language"
 msgstr "Langue"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:269
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Last event"
 msgstr "Dernier événement"
 
-#: apps/web/src/components/features/drive/drive-table-columns.tsx:38
+#: apps/web/src/components/features/drive/drive-table-columns.tsx
 msgid "Last modified"
 msgstr "Dernière modification"
 
-#: apps/web/src/components/ui/attachment-list.tsx:236
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Latest demo"
 msgstr "Dernière démo"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:368
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Latest files"
 msgstr "Derniers fichiers uploadés"
 
-#: apps/web/src/components/ui/attachment-list.tsx:239
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Latest final"
 msgstr "Dernière version finale"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:519
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Latest media"
 msgstr "Derniers médias uploadés"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:58
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "Left to settle"
 msgstr "Reste à régler"
 
-#: apps/web/src/lib/dynamic-messages.ts:13
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Letters, numbers, _ and - only"
 msgstr "Lettres, chiffres, _ et - uniquement"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:246
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:92
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Lieu"
 msgstr "Lieu"
 
 #. placeholder {0}: file?.filename ?? ""
-#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx:28
+#: apps/web/src/components/features/song/link-file-to-song-dialog.tsx
 #~ msgid "Link {0} to a song"
 #~ msgstr "Lier {0} à une chanson"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:98
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:66
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:80
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:74
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Link copied to clipboard"
 msgstr "Lien copié dans le presse-papiers"
 
-#: apps/web/src/components/ui/attachment-list.tsx:328
-#: apps/web/src/components/ui/attachment-list.tsx:562
+#: apps/web/src/components/ui/attachment-list.tsx
 #~ msgid "Link to a song"
 #~ msgstr "Lier à une chanson"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:161
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
 #~ msgid "Linked files"
 #~ msgstr "Fichiers liés"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:106
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:115
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
 msgid "Location"
 msgstr "Lieu"
 
-#: apps/web/src/components/user-menu.tsx:109
-#: apps/web/src/lib/dynamic-messages.ts:62
+#: apps/web/src/components/user-menu.tsx
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Log out"
 msgstr "Se déconnecter"
 
-#: apps/web/src/components/login-form.tsx:105
-#: apps/web/src/lib/dynamic-messages.ts:61
+#: apps/web/src/components/login-form.tsx
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Login"
 msgstr "Connexion"
 
-#: apps/web/src/lib/dynamic-messages.ts:29
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Login failed"
 msgstr "Échec de la connexion"
 
-#: apps/web/src/components/login-form.tsx:48
+#: apps/web/src/components/login-form.tsx
 msgid "Login to your account"
 msgstr "Connexion à votre compte"
 
-#: apps/web/src/lib/dynamic-messages.ts:27
+#: apps/web/src/lib/dynamic-messages.ts
 #~ msgid "Lowercase letters, numbers and hyphens only"
 #~ msgstr "Lettres minuscules, chiffres et tirets uniquement"
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:23
-#: apps/web/src/components/ui/lyrics-editor.tsx:43
+#: apps/web/src/components/ui/lyrics-editor.tsx
 msgid "Lyrics"
 msgstr "Paroles"
 
-#: apps/web/src/hooks/use-navigation.ts:107
+#: apps/web/src/hooks/use-navigation.ts
 msgid "Manage"
 msgstr "Gérer"
 
-#: apps/web/src/routes/organizations/$organizationSlug/members/index.tsx:85
+#: apps/web/src/routes/organizations/$organizationSlug/members/index.tsx
 #~ msgid "Manage members and invitations for your project"
 #~ msgstr "Gérez les membres et les invitations de votre projet"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/index.tsx:44
+#: apps/web/src/routes/projects/$projectSlug/settings/index.tsx
 #~ msgid "Manage settings for your project"
 #~ msgstr "Gérez les paramètres de votre projet"
 
-#: apps/web/src/routes/organizations/$organizationSlug/calendar/index.tsx:79
+#: apps/web/src/routes/organizations/$organizationSlug/calendar/index.tsx
 #~ msgid "Manage your organization's events and schedule"
 #~ msgstr "Gérez les événements et le planning de votre organisation"
 
-#: apps/web/src/routes/projects/$projectSlug/calendar/index.tsx:79
+#: apps/web/src/routes/projects/$projectSlug/calendar/index.tsx
 #~ msgid "Manage your project's events and schedule"
 #~ msgstr "Gérez les événements et le planning de votre projet"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:267
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Managed folders can't be deleted from the Drive"
 msgstr "Les dossiers gérés ne peuvent pas être supprimés depuis le Drive"
 
-#: apps/web/src/lib/dynamic-messages.ts:16
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Maximum 72 characters"
 msgstr "Maximum 72 caractères"
 
-#: apps/web/src/components/features/organization/suspended-plan-usage.tsx:57
+#: apps/web/src/components/features/organization/suspended-plan-usage.tsx
 msgid "Maximum file size"
 msgstr "Taille maximale de fichier"
 
-#: apps/web/src/components/ui/event-calendar/event-types.tsx:13
+#: apps/web/src/components/ui/event-calendar/event-types.tsx
 msgid "Meeting"
 msgstr "Réunion"
 
-#: apps/web/src/lib/dynamic-messages.ts:71
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Member"
 msgstr "Membre"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:96
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Member removed"
 msgstr "Membre supprimé"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:129
-#: apps/web/src/components/features/organization/suspended-plan-usage.tsx:51
-#: apps/web/src/lib/dynamic-messages.ts:66
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
+#: apps/web/src/components/features/organization/suspended-plan-usage.tsx
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Members"
 msgstr "Membres"
 
 #. placeholder {0}: miscFiles.length + miscPending.length
-#: apps/web/src/components/ui/attachment-list.tsx:732
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Misc ({0})"
 msgstr "Divers ({0})"
 
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:32
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 msgid "Month"
 msgstr "Mois"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:111
+#: apps/web/src/components/features/outreach/outreach-column.tsx
 msgid "Move or delete this column's cards first"
 msgstr "Déplacez ou supprimez d'abord les cartes de cette colonne"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:302
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "My balance"
 msgstr "Mon solde"
 
-#: apps/web/src/routes/projects/new.tsx:86
+#: apps/web/src/routes/projects/new.tsx
 msgid "My Project"
 msgstr "Mon projet"
 
-#: apps/web/src/components/features/drive/drive-table-columns.tsx:25
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:125
-#: apps/web/src/routes/projects/new.tsx:81
+#: apps/web/src/components/features/drive/drive-table-columns.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
+#: apps/web/src/routes/projects/new.tsx
 msgid "Name"
 msgstr "Nom"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:225
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:227
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
 msgid "New card"
 msgstr "Nouvelle carte"
 
-#: apps/web/src/components/ui/event-calendar/day-events-dialog.tsx:49
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:203
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:211
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:213
-#: apps/web/src/routes/projects/$projectSlug/index.tsx:59
+#: apps/web/src/components/ui/event-calendar/day-events-dialog.tsx
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/routes/projects/$projectSlug/index.tsx
 msgid "New event"
 msgstr "Nouvel événement"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:82
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:154
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:156
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "New expense"
 msgstr "Nouvelle dépense"
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:33
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
 msgid "New folder"
 msgstr "Nouveau dossier"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:307
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "New Folder"
 msgstr "Nouveau dossier"
 
-#: apps/web/src/components/reset-password-form.tsx:71
+#: apps/web/src/components/reset-password-form.tsx
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:607
-#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:64
-#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:76
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:77
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:79
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx
+#: apps/web/src/components/ui/playlist/playlist-dialog.tsx
 msgid "New playlist"
 msgstr "Nouvelle playlist"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:628
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "New playlists"
 msgstr "Nouvelles playlists"
 
-#: apps/web/src/components/version-switcher.tsx:86
-#: apps/web/src/lib/dynamic-messages.ts:67
-#: apps/web/src/routes/projects/new.tsx:70
+#: apps/web/src/components/version-switcher.tsx
+#: apps/web/src/lib/dynamic-messages.ts
+#: apps/web/src/routes/projects/new.tsx
 msgid "New project"
 msgstr "Nouveau projet"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:142
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:144
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
 msgid "New repayment"
 msgstr "Nouveau remboursement"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:547
-#: apps/web/src/components/features/song/suspended-song-list.tsx:63
-#: apps/web/src/components/features/song/suspended-song-list.tsx:75
-#: apps/web/src/components/ui/song/song-dialog.tsx:103
-#: apps/web/src/components/ui/song/song-dialog.tsx:105
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/features/song/suspended-song-list.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "New song"
 msgstr "Nouvelle chanson"
 
-#: apps/web/src/components/ui/audio-player-dock.tsx:120
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:159
+#: apps/web/src/components/ui/audio-player-dock.tsx
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 msgid "Next"
 msgstr "Suivant"
 
-#: apps/web/src/components/ui/song/song-list-item.tsx:55
+#: apps/web/src/components/ui/song/song-list-item.tsx
 #~ msgid "No audio for this song"
 #~ msgstr "Aucun audio pour ce morceau"
 
-#: apps/web/src/components/app-error-page.tsx:42
+#: apps/web/src/components/app-error-page.tsx
 msgid "No connection"
 msgstr "Pas de connexion"
 
-#: apps/web/src/components/features/outreach/outreach-contact-field.tsx:112
+#: apps/web/src/components/features/outreach/outreach-contact-field.tsx
 msgid "No contacts"
 msgstr "Aucun contact"
 
-#: apps/web/src/components/features/event-calendar/event-select-combobox.tsx:83
+#: apps/web/src/components/features/event-calendar/event-select-combobox.tsx
 msgid "No event"
 msgstr "Aucun événement"
 
-#: apps/web/src/components/ui/event-calendar/agenda-view.tsx:30
+#: apps/web/src/components/ui/event-calendar/agenda-view.tsx
 msgid "No events scheduled"
 msgstr "Aucun événement prévu"
 
-#: apps/web/src/components/features/expense/suspended-event-expenses.tsx:34
+#: apps/web/src/components/features/expense/suspended-event-expenses.tsx
 msgid "No expenses linked to this event."
 msgstr "Aucune dépense liée à cet événement."
 
-#: apps/web/src/components/ui/expense/expense-table.tsx:90
+#: apps/web/src/components/ui/expense/expense-table.tsx
 msgid "No expenses yet"
 msgstr "Aucune dépense pour le moment"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:118
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 #~ msgid "No expenses yet."
 #~ msgstr "Aucune dépense pour le moment."
 
-#: apps/web/src/components/ui/attachment-list.tsx:143
-#: apps/web/src/components/ui/attachment-list.tsx:323
+#: apps/web/src/components/ui/attachment-list.tsx
 #~ msgid "No files here yet."
 #~ msgstr "Aucun fichier ici pour le moment."
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:194
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:194
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 #~ msgid "No files linked yet."
 #~ msgstr "Aucun fichier lié pour le moment."
 
-#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx:49
+#: apps/web/src/components/features/drive/suspended-folder-deletion-summary.tsx
 msgid "No files will be deleted."
 msgstr "Aucun fichier ne sera supprimé."
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:474
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:330
-#: apps/web/src/components/ui/attachment-list.tsx:290
-#: apps/web/src/components/ui/attachment-list.tsx:457
+#: apps/web/src/components/features/drive/drive-explorer.tsx
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "No files yet"
 msgstr "Aucun fichier pour l'instant"
 
-#: apps/web/src/components/features/drive/drive-search-combobox.tsx:106
+#: apps/web/src/components/features/drive/drive-search-combobox.tsx
 msgid "No matches"
 msgstr "Aucun résultat"
 
-#: apps/web/src/components/features/event-calendar/event-select-combobox.tsx:89
+#: apps/web/src/components/features/event-calendar/event-select-combobox.tsx
 msgid "No matching events"
 msgstr "Aucun événement correspondant"
 
-#: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx:49
+#: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx
 msgid "No matching playlists"
 msgstr "Aucune playlist correspondante"
 
-#: apps/web/src/components/features/playlist/song-picker-combobox.tsx:51
+#: apps/web/src/components/features/playlist/song-picker-combobox.tsx
 msgid "No matching songs"
 msgstr "Aucune chanson correspondante"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:258
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "No members yet"
 msgstr "Pas de membres pour le moment"
 
-#: apps/web/src/components/ui/event-calendar/organization-field.tsx:41
-#: apps/web/src/components/ui/event-calendar/organization-field.tsx:47
+#: apps/web/src/components/ui/event-calendar/organization-field.tsx
 #~ msgid "No organization"
 #~ msgstr "Aucune organisation"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:227
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "No past events yet"
 msgstr "Aucun événement passé"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:493
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "No photos or videos yet"
 msgstr "Aucune photo ni vidéo"
 
-#: apps/web/src/components/ui/event-calendar/place-field.tsx:154
+#: apps/web/src/components/ui/event-calendar/place-field.tsx
 msgid "No places found"
 msgstr "Aucun lieu trouvé"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:147
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "No playlists for this event"
 msgstr "Aucune playlist pour cet événement"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:599
-#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:71
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx
 msgid "No playlists yet"
 msgstr "Aucune playlist pour le moment"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx:64
+#: apps/web/src/components/features/playlist/suspended-playlist-list.tsx
 #~ msgid "No playlists yet."
 #~ msgstr "Pas encore de playlist."
 
-#: apps/web/src/components/ui/file-preview-dialog.tsx:63
+#: apps/web/src/components/ui/file-preview-dialog.tsx
 msgid "No preview available"
 msgstr "Aucun aperçu disponible"
 
-#: apps/web/src/components/ui/expense/repayment-table.tsx:55
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "No repayments yet"
 msgstr "Aucun remboursement pour le moment"
 
-#: apps/web/src/components/ui/data-table.tsx:54
+#: apps/web/src/components/ui/data-table.tsx
 msgid "No results."
 msgstr "Aucun résultat."
 
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:247
-#: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx:29
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
+#: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx
 msgid "No songs in this playlist"
 msgstr "Aucune chanson dans cette playlist"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx:25
+#: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx
 #~ msgid "No songs in this playlist."
 #~ msgstr "Aucune chanson dans cette playlist."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:539
-#: apps/web/src/components/features/song/suspended-song-list.tsx:70
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/features/song/suspended-song-list.tsx
 msgid "No songs yet"
 msgstr "Aucune chanson pour le moment"
 
-#: apps/web/src/components/features/song/suspended-song-list.tsx:58
+#: apps/web/src/components/features/song/suspended-song-list.tsx
 #~ msgid "No songs yet."
 #~ msgstr "Aucune chanson pour le moment."
 
-#: apps/web/src/components/ui/attachment-list.tsx:524
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "No thumbnail"
 msgstr "Pas de miniature"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:125
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "No upcoming events"
 msgstr "Aucun événement à venir"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:176
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "No, keep it"
 msgstr "Non, la conserver"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:239
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "No, keep them"
 msgstr "Non, le garder"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:344
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:358
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "None"
 msgstr "Aucun"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:106
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 #~ msgid "None of the selected files are available for download"
 #~ msgstr "Aucun des fichiers sélectionnés n'est disponible au téléchargement"
 
-#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx:32
+#: apps/web/src/components/features/song/suspended-song-audio-versions.tsx
 msgid "None yet"
 msgstr "Aucun pour le moment"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:170
-#: apps/web/src/components/ui/expense/repayment-table.tsx:70
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "Note"
 msgstr "Note"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:226
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Only a selection of files can be deleted together"
 #~ msgstr "Seule une sélection de fichiers peut être supprimée en groupe"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:37
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 #~ msgid "Only a selection of files can be downloaded together"
 #~ msgstr "Seule une sélection de fichiers peut être téléchargée en groupe"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:228
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Only files can be assigned to an event"
 #~ msgstr "Seuls des fichiers peuvent être associés à un événement"
 
 #. placeholder {0}: file.filename
-#: apps/web/src/components/ui/attachment-list.tsx:337
-#: apps/web/src/components/ui/attachment-list.tsx:502
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Open {0}"
 msgstr "Ouvrir {0}"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:245
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Open a folder to paste."
 msgstr "Ouvrez un dossier pour coller."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:233
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 #~ msgid "Open expenses"
 #~ msgstr "Voir les dépenses"
 
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:130
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:134
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx
 msgid "Open in Drive"
 msgstr "Ouvrir dans le Drive"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:126
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:103
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Open in Maps"
 msgstr "Ouvrir dans Maps"
 
-#: apps/web/src/components/ui/event-calendar/colors.ts:31
+#: apps/web/src/components/ui/event-calendar/colors.ts
 msgid "Orange"
 msgstr "Orange"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:241
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 #~ msgid "Organization"
 #~ msgstr "Organisation"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:137
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "Organization deleted"
 #~ msgstr "Groupe supprimé"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/-organization-name-form.tsx:59
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:156
+#: apps/web/src/routes/organizations/$organizationSlug/settings/-organization-name-form.tsx
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "Organization name"
 #~ msgstr "Nom de l'organisation"
 
-#: apps/web/src/lib/dynamic-messages.ts:26
+#: apps/web/src/lib/dynamic-messages.ts
 #~ msgid "Organization name is required"
 #~ msgstr "Le nom de l'organisation est requis"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:164
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "Organization name updated"
 #~ msgstr "Nom de l'organisation mis à jour"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/-invite-form.tsx:43
+#: apps/web/src/routes/organizations/$organizationSlug/settings/-invite-form.tsx
 #~ msgid "Organization not found"
 #~ msgstr "Organisation introuvable"
 
-#: apps/web/src/hooks/use-navigation.ts:59
+#: apps/web/src/hooks/use-navigation.ts
 msgid "Organize"
 msgstr "Organiser"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:85
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
 msgid "Organizer"
 msgstr "Organisateur"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:57
-#: apps/web/src/components/ui/song/song-dialog.tsx:145
-#: apps/web/src/components/ui/song/song-list-item.tsx:42
+#: apps/web/src/components/ui/song/song-detail.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
+#: apps/web/src/components/ui/song/song-list-item.tsx
 msgid "Original"
 msgstr "Original"
 
-#: apps/web/src/components/features/outreach/outreach-board.tsx:121
-#: apps/web/src/hooks/use-navigation.ts:97
-#: apps/web/src/lib/dynamic-messages.ts:58
+#: apps/web/src/components/features/outreach/outreach-board.tsx
+#: apps/web/src/hooks/use-navigation.ts
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Outreach"
 msgstr "Démarchage"
 
-#: apps/web/src/lib/dynamic-messages.ts:59
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Outreach card"
 msgstr "Fiche de démarchage"
 
-#: apps/web/src/components/ui/expense/balance-list.tsx:21
+#: apps/web/src/components/ui/expense/balance-list.tsx
 #~ msgid "Owes {amount}"
 #~ msgstr "Doit {amount}"
 
-#: apps/web/src/lib/dynamic-messages.ts:73
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Owner"
 msgstr "Propriétaire"
 
 #. placeholder {0}: table.state.pagination.pageIndex + 1
 #. placeholder {1}: table.getPageCount()
-#: apps/web/src/components/ui/data-table-pagination.tsx:53
+#: apps/web/src/components/ui/data-table-pagination.tsx
 msgid "Page {0} of {1}"
 msgstr "Page {0} sur {1}"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:220
-#: apps/web/src/components/ui/expense/expense-table.tsx:105
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
 msgid "Paid by"
 msgstr "Payé par"
 
-#: apps/web/src/components/ui/expense/expense-list-item.tsx:40
+#: apps/web/src/components/ui/expense/expense-list-item.tsx
 #~ msgid "Paid by {payerName}"
 #~ msgstr "Payé par {payerName}"
 
-#: apps/web/src/components/login-form.tsx:75
-#: apps/web/src/components/signup-form.tsx:138
+#: apps/web/src/components/login-form.tsx
+#: apps/web/src/components/signup-form.tsx
 msgid "Password"
 msgstr "Mot de passe"
 
-#: apps/web/src/lib/dynamic-messages.ts:23
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Password is required"
 msgstr "Mot de passe requis"
 
-#: apps/web/src/lib/dynamic-messages.ts:34
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Password reset failed"
 msgstr "Échec de la réinitialisation du mot de passe"
 
-#: apps/web/src/lib/dynamic-messages.ts:22
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Passwords do not match"
 msgstr "Les mots de passe ne correspondent pas"
 
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:75
+#: apps/web/src/components/features/drive/drive-folder-row.tsx
 msgid "Paste here"
 msgstr "Coller ici"
 
-#: apps/web/src/components/features/song/suspended-song-play-button.tsx:71
-#: apps/web/src/components/ui/audio-player-dock.tsx:101
+#: apps/web/src/components/features/song/suspended-song-play-button.tsx
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Pause"
 msgstr "Pause"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:141
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Pending"
 msgstr "En attente"
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:209
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "Permanently delete this organization and all of its data. This action cannot be undone."
 #~ msgstr "Supprime définitivement ce groupe et toutes ses données. Cette action est irréversible."
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:172
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Permanently delete this project and all of its data. This action cannot be undone."
 msgstr "Supprime définitivement ce projet et toutes ses données. Cette action est irréversible."
 
-#: apps/web/src/components/version-switcher.tsx:62
-#: apps/web/src/components/version-switcher.tsx:75
+#: apps/web/src/components/version-switcher.tsx
 msgid "Personal"
 msgstr "Personnel"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:228
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "Place"
 msgstr "Lieu"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:114
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Plan"
 msgstr "Forfait"
 
-#: apps/web/src/components/features/organization/suspended-plan-usage.tsx:36
+#: apps/web/src/components/features/organization/suspended-plan-usage.tsx
 msgid "Plan & usage"
 msgstr "Forfait et utilisation"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:327
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Plan limit reached"
 msgstr "Limite du forfait atteinte"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:126
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Plan rehearsals and gigs from the calendar."
 msgstr "Planifiez répétitions et concerts depuis le calendrier."
 
-#: apps/web/src/components/features/song/suspended-song-play-button.tsx:71
-#: apps/web/src/components/ui/audio-player-dock.tsx:101
+#: apps/web/src/components/features/song/suspended-song-play-button.tsx
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Play"
 msgstr "Lire"
 
 #. placeholder {0}: pendingFile?.filename ?? ""
-#: apps/web/src/components/features/audio-player/audio-player-dock-container.tsx:49
+#: apps/web/src/components/features/audio-player/audio-player-dock-container.tsx
 #~ msgid "Play {0} instead?"
 #~ msgstr "Lire {0} à la place ?"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:81
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Play playlist"
 msgstr "Lire la playlist"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:93
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Playlist actions"
 msgstr "Actions de la playlist"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:100
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
 msgid "Playlist deleted"
 msgstr "Playlist supprimée"
 
-#: apps/web/src/lib/dynamic-messages.ts:56
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Playlist details"
 msgstr "Détails de la playlist"
 
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:311
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
 msgid "Playlist not found"
 msgstr "Playlist introuvable"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:211
-#: apps/web/src/hooks/use-navigation.ts:87
-#: apps/web/src/lib/dynamic-messages.ts:55
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/hooks/use-navigation.ts
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Playlists"
 msgstr "Playlists"
 
-#: apps/web/src/lib/dynamic-messages.ts:21
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Please confirm your password"
 msgstr "Veuillez confirmer votre mot de passe"
 
-#: apps/web/src/hooks/use-navigation.ts:61
+#: apps/web/src/hooks/use-navigation.ts
 #~ msgid "Practice"
 #~ msgstr "Pratique"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:343
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Preparing…"
 msgstr "Préparation…"
 
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:150
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 msgid "Previous"
 msgstr "Précédent"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:239
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "Project"
 msgstr "Projet"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:92
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "Project deleted"
 msgstr "Projet supprimé"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx:58
+#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx
 msgid "Project name"
 msgstr "Nom du projet"
 
-#: apps/web/src/lib/dynamic-messages.ts:24
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Project name is required"
 msgstr "Le nom du projet est requis"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:121
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 #~ msgid "Project name updated"
 #~ msgstr "Nom du projet mis à jour"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx:46
+#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx
 msgid "Project not found"
 msgstr "Projet introuvable"
 
-#: apps/web/src/hooks/use-navigation.ts:110
+#: apps/web/src/hooks/use-navigation.ts
 msgid "Project settings"
 msgstr "Paramètres du projet"
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:129
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 #~ msgid "Project slug"
 #~ msgstr "Identifiant du projet"
 
-#: apps/web/src/components/ui/event-calendar/colors.ts:30
+#: apps/web/src/components/ui/event-calendar/colors.ts
 msgid "Purple"
 msgstr "Violet"
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:98
+#: apps/web/src/components/ui/lyrics-editor.tsx
 #~ msgid "Quote"
 #~ msgstr "Citation"
 
-#: apps/web/src/hooks/use-navigation.ts:94
+#: apps/web/src/hooks/use-navigation.ts
 msgid "Reach"
 msgstr "Diffuser"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:147
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Reading file details…"
 msgstr "Lecture des informations du fichier…"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:579
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Recently edited songs"
 msgstr "Dernières chansons modifiées"
 
-#: apps/web/src/components/ui/expense/suggested-repayment-list.tsx:52
+#: apps/web/src/components/ui/expense/suggested-repayment-list.tsx
 msgid "Record"
 msgstr "Enregistrer"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:76
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Record repayment"
 msgstr "Enregistrer un remboursement"
 
-#: apps/web/src/components/ui/event-calendar/colors.ts:28
+#: apps/web/src/components/ui/event-calendar/colors.ts
 msgid "Red"
 msgstr "Rouge"
 
-#: apps/web/src/components/ui/event-calendar/event-types.tsx:11
+#: apps/web/src/components/ui/event-calendar/event-types.tsx
 msgid "Rehearsal"
 msgstr "Répétition"
 
-#: apps/web/src/components/app-error-page.tsx:60
+#: apps/web/src/components/app-error-page.tsx
 msgid "Reload"
 msgstr "Recharger"
 
 #. placeholder {0}: contact.name
-#: apps/web/src/components/features/outreach/outreach-contact-field.tsx:81
+#: apps/web/src/components/features/outreach/outreach-contact-field.tsx
 msgid "Remove {0}"
 msgstr "Retirer {0}"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:21
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
 msgid "Remove from event"
 msgstr "Retirer de l'événement"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:78
-#: apps/web/src/components/features/drive/drive-selection-action-items.tsx:83
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-selection-action-items.tsx
 msgid "Remove from folder"
 msgstr "Retirer du dossier"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:42
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 msgid "Remove from song"
 msgstr "Retirer du morceau"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:162
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "Remove playlist"
 msgstr "Retirer la playlist"
 
-#: apps/web/src/components/ui/attachment-list.tsx:225
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Remove role"
 msgstr "Supprimer le rôle"
 
-#: apps/web/src/components/features/playlist/sortable-playlist-song.tsx:72
+#: apps/web/src/components/features/playlist/sortable-playlist-song.tsx
 msgid "Remove song"
 msgstr "Retirer la chanson"
 
-#: apps/web/src/components/features/drive/drive-file-row.tsx:73
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:70
-#: apps/web/src/components/ui/attachment-list.tsx:201
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-folder-row.tsx
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Rename"
 msgstr "Renommer"
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:48
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:210
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx
 msgid "Rename file"
 msgstr "Renommer le fichier"
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:40
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
 msgid "Rename folder"
 msgstr "Renommer le dossier"
 
-#: apps/web/src/components/features/outreach/outreach-column.tsx:76
+#: apps/web/src/components/features/outreach/outreach-column.tsx
 msgid "Reorder column"
 msgstr "Réorganiser la colonne"
 
-#: apps/web/src/components/features/playlist/sortable-playlist-song.tsx:51
+#: apps/web/src/components/features/playlist/sortable-playlist-song.tsx
 #~ msgid "Reorder song"
 #~ msgstr "Réorganiser la chanson"
 
-#: apps/web/src/components/ui/expense/repayment-table.tsx:104
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "Repayment actions"
 msgstr "Actions du remboursement"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:95
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Repayments"
 msgstr "Remboursements"
 
-#: apps/web/src/components/ui/expense/repayment-table.tsx:56
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "Repayments you record will show up here."
 msgstr "Les remboursements que vous enregistrez apparaîtront ici."
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:160
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Resend"
 msgstr "Renvoyer"
 
-#: apps/web/src/components/verify-email-form.tsx:105
+#: apps/web/src/components/verify-email-form.tsx
 msgid "Resend code"
 msgstr "Renvoyer le code"
 
-#: apps/web/src/components/reset-password-form.tsx:103
-#: apps/web/src/lib/dynamic-messages.ts:69
+#: apps/web/src/components/reset-password-form.tsx
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Reset password"
 msgstr "Réinitialiser le mot de passe"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:91
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Resolution"
 msgstr "Résolution"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:366
-#: apps/web/src/components/ui/audio-player-dock.tsx:75
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Retry"
 msgstr "Réessayer"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:229
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Revoke"
 msgstr "Révoquer"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:233
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Revoke membership"
 msgstr "Révoquer l’adhésion"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx:86
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:127
+#: apps/web/src/routes/projects/$projectSlug/settings/-invite-form.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Role"
 msgstr "Rôle"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:61
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 msgid "Role removed"
 msgstr "Rôle supprimé"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:109
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Role updated"
 msgstr "Rôle mis à jour"
 
-#: apps/web/src/components/ui/data-table-pagination.tsx:34
+#: apps/web/src/components/ui/data-table-pagination.tsx
 msgid "Rows per page"
 msgstr "Lignes par page"
 
-#: apps/web/src/components/features/drive/folder-name-dialog.tsx:55
-#: apps/web/src/components/features/organization/suspended-organization-currency.tsx:63
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:337
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:415
-#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx:67
+#: apps/web/src/components/features/drive/folder-name-dialog.tsx
+#: apps/web/src/components/features/organization/suspended-organization-currency.tsx
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx
 msgid "Save"
 msgstr "Enregistrer"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:337
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:415
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:359
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:186
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:98
-#: apps/web/src/components/ui/song/song-dialog.tsx:167
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
+#: apps/web/src/components/ui/playlist/playlist-dialog.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
-#: apps/web/src/components/ui/markdown-editor.tsx:59
+#: apps/web/src/components/ui/markdown-editor.tsx
 msgid "Saved"
 msgstr "Enregistré"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx:67
+#: apps/web/src/routes/projects/$projectSlug/settings/-organization-name-form.tsx
 msgid "Saving..."
 msgstr "Enregistrement..."
 
-#: apps/web/src/components/ui/markdown-editor.tsx:59
+#: apps/web/src/components/ui/markdown-editor.tsx
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: apps/web/src/components/features/drive/drive-search-combobox.tsx:94
+#: apps/web/src/components/features/drive/drive-search-combobox.tsx
 msgid "Search Drive"
 msgstr "Rechercher dans le Drive"
 
-#: apps/web/src/components/features/event-calendar/event-picker-combobox.tsx:52
+#: apps/web/src/components/features/event-calendar/event-picker-combobox.tsx
 #~ msgid "Search events…"
 #~ msgstr "Rechercher des événements…"
 
-#: apps/web/src/components/features/drive/add-to-folder-dialog.tsx:44
+#: apps/web/src/components/features/drive/add-to-folder-dialog.tsx
 msgid "Search for a folder"
 msgstr "Rechercher un dossier"
 
-#: apps/web/src/components/ui/event-calendar/place-field.tsx:117
+#: apps/web/src/components/ui/event-calendar/place-field.tsx
 msgid "Search for a place"
 msgstr "Rechercher un lieu"
 
-#: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx:48
+#: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx
 msgid "Search playlists to attach…"
 msgstr "Rechercher des playlists à associer…"
 
-#: apps/web/src/components/features/playlist/song-picker-combobox.tsx:50
+#: apps/web/src/components/features/playlist/song-picker-combobox.tsx
 msgid "Search songs to add…"
 msgstr "Rechercher des chansons à ajouter…"
 
-#: apps/web/src/components/features/drive/drive-search-combobox.tsx:105
-#: apps/web/src/components/ui/event-calendar/place-field.tsx:151
+#: apps/web/src/components/features/drive/drive-search-combobox.tsx
+#: apps/web/src/components/ui/event-calendar/place-field.tsx
 msgid "Searching…"
 msgstr "Recherche…"
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:140
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "seconds"
 msgstr "secondes"
 
-#: apps/web/src/components/ui/attachment-list.tsx:188
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Select"
 msgstr "Sélectionner"
 
 #. placeholder {0}: file.filename
 #. placeholder {0}: folder.name
-#: apps/web/src/components/features/drive/drive-file-row.tsx:113
-#: apps/web/src/components/features/drive/drive-folder-row.tsx:142
+#: apps/web/src/components/features/drive/drive-file-row.tsx
+#: apps/web/src/components/features/drive/drive-folder-row.tsx
 msgid "Select {0}"
 msgstr "Sélectionner {0}"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:387
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:266
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Select only files or only folders to delete them"
 #~ msgstr "Sélectionnez uniquement des fichiers ou uniquement des dossiers pour les supprimer"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:254
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Select only files to do this"
 msgstr "Sélectionnez uniquement des fichiers pour faire cela"
 
-#: apps/web/src/components/features/drive/drive-selection-actions-menu.tsx:22
+#: apps/web/src/components/features/drive/drive-selection-actions-menu.tsx
 msgid "Selection actions"
 msgstr "Actions de la sélection"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:39
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 #~ msgid "Selections are limited to {DRIVE_BULK_DOWNLOAD_MAX_FILES} files"
 #~ msgstr "Les sélections sont limitées à {DRIVE_BULK_DOWNLOAD_MAX_FILES} fichiers"
 
 #. placeholder {0}: formatSize(DRIVE_BULK_DOWNLOAD_MAX_BYTES)
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:47
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 #~ msgid "Selections are limited to {DRIVE_BULK_DOWNLOAD_MAX_FILES} files or {0} total"
 #~ msgstr "Les sélections sont limitées à {DRIVE_BULK_DOWNLOAD_MAX_FILES} fichiers ou {0} au total"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:38
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 msgid "Selections are limited to {DRIVE_BULK_DOWNLOAD_MAX_FILES} items"
 msgstr "Les sélections sont limitées à {DRIVE_BULK_DOWNLOAD_MAX_FILES} éléments"
 
-#: apps/web/src/components/forgot-password-form.tsx:82
+#: apps/web/src/components/forgot-password-form.tsx
 msgid "Send reset link"
 msgstr "Envoyer le lien"
 
-#: apps/web/src/components/reset-password-form.tsx:60
+#: apps/web/src/components/reset-password-form.tsx
 msgid "Set a new password"
 msgstr "Définir un nouveau mot de passe"
 
-#: apps/web/src/components/features/song/audio-version-set-labels.ts:6
+#: apps/web/src/components/features/song/audio-version-set-labels.ts
 msgid "Set as latest demo"
 msgstr "Défini comme dernière démo"
 
-#: apps/web/src/components/features/song/audio-version-set-labels.ts:7
+#: apps/web/src/components/features/song/audio-version-set-labels.ts
 msgid "Set as latest final"
 msgstr "Défini comme dernière version finale"
 
-#: apps/web/src/lib/dynamic-messages.ts:60
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Settings"
 msgstr "Paramètres"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:127
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "Settle up"
 msgstr "Régler les comptes"
 
-#: apps/web/src/components/ui/expense/balance-list.tsx:18
+#: apps/web/src/components/ui/expense/balance-list.tsx
 #~ msgid "Settled"
 #~ msgstr "À jour"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:166
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:155
-#: apps/web/src/components/ui/song/song-detail.tsx:77
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Share"
 msgstr "Partager"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:98
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Shutter speed"
 msgstr "Vitesse d'obturation"
 
-#: apps/web/src/lib/dynamic-messages.ts:63
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Sign up"
 msgstr "Inscription"
 
-#: apps/web/src/lib/dynamic-messages.ts:30
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Sign up failed"
 msgstr "Échec de l'inscription"
 
-#: apps/web/src/components/features/drive/drive-table-columns.tsx:50
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:86
+#: apps/web/src/components/features/drive/drive-table-columns.tsx
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Size"
 msgstr "Taille"
 
 #. placeholder {0}: missingFilenames.length
 #. placeholder {1}: missingFilenames.join(", ")
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:104
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 msgid "Skipped {0} file(s) that couldn't be downloaded: {1}"
 msgstr "{0} fichier(s) ignoré(s) car impossible à télécharger : {1}"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:176
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Some uploaded files could not be deleted"
 msgstr "Certains fichiers envoyés n'ont pas pu être supprimés"
 
-#: apps/web/src/components/app-error-page.tsx:42
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:231
-#: apps/web/src/components/features/organization/suspended-organization-currency.tsx:72
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:233
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:135
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:311
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:164
+#: apps/web/src/components/app-error-page.tsx
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
+#: apps/web/src/components/features/organization/suspended-organization-currency.tsx
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Something went wrong"
 msgstr "Une erreur est survenue"
 
-#: apps/web/src/components/ui/song/song-detail.tsx:89
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Song actions"
 msgstr "Actions de la chanson"
 
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:64
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Song deleted"
 msgstr "Chanson supprimée"
 
-#: apps/web/src/lib/dynamic-messages.ts:54
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Song details"
 msgstr "Détails de la chanson"
 
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:164
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Song not found"
 msgstr "Chanson introuvable"
 
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:40
-#: apps/web/src/components/features/song/use-song-upload-destination.ts:14
-#: apps/web/src/hooks/use-navigation.ts:82
-#: apps/web/src/lib/dynamic-messages.ts:50
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
+#: apps/web/src/components/features/song/use-song-upload-destination.ts
+#: apps/web/src/hooks/use-navigation.ts
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Songs"
 msgstr "Morceaux"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:540
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Songs you create or edit show up here."
 msgstr "Les chansons créées ou modifiées apparaissent ici."
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:246
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
 msgid "Split"
 msgstr "Répartition"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:255
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "Start"
 msgstr "Début"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:273
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Stop and delete"
 msgstr "Arrêter et supprimer"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:259
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Stop this upload?"
 msgstr "Arrêter cet envoi ?"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:356
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Stop uploading {fileName}"
 msgstr "Arrêter l'envoi de {fileName}"
 
-#: apps/web/src/components/features/organization/suspended-plan-usage.tsx:44
+#: apps/web/src/components/features/organization/suspended-plan-usage.tsx
 msgid "Storage"
 msgstr "Stockage"
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:64
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 #~ msgid "Suggested repayments"
 #~ msgstr "Remboursements suggérés"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:38
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "Summary"
 msgstr "Résumé"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:104
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Taken on"
 msgstr "Pris le"
 
-#: apps/web/src/components/features/organization/suspended-organization-currency.tsx:37
+#: apps/web/src/components/features/organization/suspended-organization-currency.tsx
 msgid "The currency can't be changed once the project has expenses or repayments."
 msgstr "La devise ne peut plus être modifiée dès que le projet contient des dépenses ou des remboursements."
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:129
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "The fewest transfers to clear every balance."
 msgstr "Le moins de virements possible pour solder tous les comptes."
 
-#: apps/web/src/components/user-menu.tsx:76
+#: apps/web/src/components/user-menu.tsx
 msgid "Theme"
 msgstr "Thème"
 
-#: apps/web/src/components/features/drive/use-drive-file-transfer.ts:115
+#: apps/web/src/components/features/drive/use-drive-file-transfer.ts
 msgid "There is nothing to download in this selection"
 msgstr "Il n'y a rien à télécharger dans cette sélection"
 
-#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx:138
+#: apps/web/src/components/features/outreach/suspended-outreach-card-detail.tsx
 msgid "This card doesn't exist or has been deleted."
 msgstr "Cette carte n'existe pas ou a été supprimée."
 
-#: apps/web/src/lib/dynamic-messages.ts:40
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "This code has expired, request a new one"
 msgstr "Ce code a expiré, demandez-en un nouveau"
 
-#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx:234
+#: apps/web/src/components/features/event-calendar/suspended-event-detail.tsx
 msgid "This event doesn't exist or has been deleted."
 msgstr "Cet événement n'existe pas ou a été supprimé."
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:153
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "This file couldn't be loaded. It may be missing from storage."
 msgstr "Impossible de charger ce fichier. Il est peut-être absent du stockage."
 
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:53
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx
 msgid "This file is too large for your plan."
 msgstr "Ce fichier est trop volumineux pour votre forfait."
 
-#: apps/web/src/components/ui/file-preview-dialog.tsx:64
+#: apps/web/src/components/ui/file-preview-dialog.tsx
 msgid "This file type can't be previewed here."
 msgstr "Ce type de fichier ne peut pas être prévisualisé ici."
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:474
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "This folder is empty"
 msgstr "Ce dossier est vide"
 
-#: apps/web/src/lib/dynamic-messages.ts:43
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "This invitation is not yours"
 msgstr "Cette invitation ne vous est pas destinée"
 
-#: apps/web/src/routes/accept-invitation.tsx:78
+#: apps/web/src/routes/accept-invitation.tsx
 #~ msgid "This invitation is not yours."
 #~ msgstr "Cette invitation ne vous est pas destinée."
 
-#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx:157
+#: apps/web/src/routes/organizations/$organizationSlug/settings/index.tsx
 #~ msgid "This is the name displayed across your organization."
 #~ msgstr "C'est le nom affiché dans toute votre organisation."
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:115
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 #~ msgid "This is the name displayed across your project."
 #~ msgstr "C'est le nom affiché dans tout votre projet."
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:132
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 #~ msgid "This is the slug that appears in the URL. It's auto-generated."
 #~ msgstr "C'est l'identifiant qui apparaît dans l'URL. Il est généré automatiquement."
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:99
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 #~ msgid "This is your personal organization."
 #~ msgstr "Ceci est votre organisation personnelle."
 
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:99
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 #~ msgid "This is your personal project."
 #~ msgstr "Ceci est votre projet personnel."
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:87
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
 #~ msgid "This permanently deletes the file, including from any event or song it's attached to. This action cannot be undone."
 #~ msgstr "Cette action supprime définitivement le fichier, y compris de tout événement ou morceau auquel il est rattaché. Cette action est irréversible."
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:69
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
 #~ msgid "This permanently deletes the folder and any files inside it that aren't attached to an event or song. Files still attached elsewhere are kept and simply removed from this folder. This action cannot be undone."
 #~ msgstr "Cette action supprime définitivement le dossier ainsi que les fichiers qu'il contient et qui ne sont rattachés à aucun événement ou morceau. Les fichiers encore rattachés ailleurs sont conservés et simplement retirés de ce dossier. Cette action est irréversible."
 
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:31
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
 #~ msgid "This permanently deletes the folder. This action cannot be undone."
 #~ msgstr "Cela supprime définitivement le dossier. Cette action est irréversible."
 
-#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx:97
+#: apps/web/src/components/features/drive/drive-explorer-dialogs.tsx
 #~ msgid "This permanently deletes the selected files, including from any event or song they're attached to. This action cannot be undone."
 #~ msgstr "Cette action supprime définitivement les fichiers sélectionnés, y compris de tout événement ou morceau auquel ils sont rattachés. Cette action est irréversible."
 
-#: apps/web/src/components/features/drive/delete-folder-dialog.tsx:48
+#: apps/web/src/components/features/drive/delete-folder-dialog.tsx
 msgid "This permanently deletes the selected folders and files. This action cannot be undone."
 msgstr "Cela supprime définitivement les dossiers et fichiers sélectionnés. Cette action est irréversible."
 
-#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx:314
+#: apps/web/src/components/features/playlist/suspended-playlist-detail.tsx
 msgid "This playlist doesn't exist or has been deleted."
 msgstr "Cette playlist n'existe pas ou a été supprimée."
 
-#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx:61
+#: apps/web/src/components/features/drive/suspended-folder-attachments.tsx
 msgid "This project has reached its plan limit. <0>View plan</0>"
 msgstr "Ce projet a atteint la limite de son forfait. <0>Voir le forfait</0>"
 
-#: apps/web/src/components/features/song/suspended-song-detail.tsx:167
+#: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "This song doesn't exist or has been deleted."
 msgstr "Cette chanson n'existe pas ou a été supprimée."
 
 #. placeholder {0}: column.name
-#: apps/web/src/components/features/outreach/outreach-column.tsx:146
+#: apps/web/src/components/features/outreach/outreach-column.tsx
 msgid "This will permanently delete \"{0}\". This action cannot be undone."
 msgstr "Cela supprimera définitivement « {0} ». Cette action est irréversible."
 
 #. placeholder {0}: organization.name
-#: apps/web/src/components/features/organization/suspended-organization-settings.tsx:193
+#: apps/web/src/components/features/organization/suspended-organization-settings.tsx
 msgid "This will permanently delete <0>{0}</0> and all of its data. This action cannot be undone."
 msgstr "Cette action supprimera définitivement <0>{0}</0> et toutes ses données. Cette action est irréversible."
 
-#: apps/web/src/components/version-switcher.tsx:118
+#: apps/web/src/components/version-switcher.tsx
 #~ msgid "This will permanently delete <0>{selectedVersion}</0> and all of its data. This action cannot be undone."
 #~ msgstr "Cette action supprimera définitivement <0>{selectedVersion}</0> et toutes ses données. Cette action est irréversible."
 
-#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx:233
-#: apps/web/src/components/features/song/suspended-song-attachments.tsx:262
+#: apps/web/src/components/features/event-calendar/suspended-event-attachments.tsx
+#: apps/web/src/components/features/song/suspended-song-attachments.tsx
 #~ msgid "This will permanently delete the file. This action cannot be undone."
 #~ msgstr "Cette action supprimera définitivement le fichier. Cette action est irréversible."
 
-#: apps/web/src/components/ui/attachment-list.tsx:636
+#: apps/web/src/components/ui/attachment-list.tsx
 #~ msgid "This will permanently delete the selected files. This action cannot be undone."
 #~ msgstr "Cette action supprimera définitivement les fichiers sélectionnés. Cette action est irréversible."
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:316
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:204
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "This will permanently delete this card. This action cannot be undone."
 msgstr "Cela supprimera définitivement cette carte. Cette action est irréversible."
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:241
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:389
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 msgid "This will permanently delete this event and its folder. This action cannot be undone."
 msgstr "Cette action supprimera définitivement cet événement et son dossier. Cette action est irréversible."
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:245
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:387
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 #~ msgid "This will permanently delete this event. This action cannot be undone."
 #~ msgstr "Cette action supprimera définitivement cet événement. Cette action est irréversible."
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:168
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "This will permanently delete this expense and change everyone's balance. This action cannot be undone."
 msgstr "Cette dépense sera définitivement supprimée et les soldes de chacun seront modifiés. Cette action est irréversible."
 
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:172
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "This will permanently delete this playlist. This action cannot be undone."
 msgstr "Cela supprimera définitivement cette playlist. Cette action est irréversible."
 
-#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx:185
+#: apps/web/src/components/features/expense/suspended-expense-ledger.tsx
 msgid "This will permanently delete this repayment and change the balances. This action cannot be undone."
 msgstr "Ce remboursement sera définitivement supprimé et les soldes seront modifiés. Cette action est irréversible."
 
-#: apps/web/src/components/ui/song/song-detail.tsx:121
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "This will permanently delete this song and its folder, and remove it from any playlists. This action cannot be undone."
 msgstr "Cela supprimera définitivement cette chanson et son dossier, et la retirera de toutes les playlists. Cette action est irréversible."
 
-#: apps/web/src/components/ui/song/song-detail.tsx:124
+#: apps/web/src/components/ui/song/song-detail.tsx
 #~ msgid "This will permanently delete this song and remove it from any playlists. This action cannot be undone."
 #~ msgstr "Cela supprimera définitivement cette chanson et la retirera de toutes les playlists. Cette action est irréversible."
 
-#: apps/web/src/components/ui/song/song-detail.tsx:117
+#: apps/web/src/components/ui/song/song-detail.tsx
 #~ msgid "This will permanently delete this song. This action cannot be undone."
 #~ msgstr "Cette action supprimera définitivement cette chanson. Cette action est irréversible."
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:234
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:220
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:163
-#: apps/web/src/components/ui/expense/expense-table.tsx:103
-#: apps/web/src/components/ui/playlist/playlist-dialog.tsx:85
-#: apps/web/src/components/ui/song/song-dialog.tsx:111
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
+#: apps/web/src/components/ui/playlist/playlist-dialog.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "Title"
 msgstr "Titre"
 
-#: apps/web/src/components/ui/expense/expense-dialog.tsx:128
-#: apps/web/src/lib/dynamic-messages.ts:25
+#: apps/web/src/components/ui/expense/expense-dialog.tsx
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Title is required"
 msgstr "Le titre est requis"
 
-#: apps/web/src/components/ui/expense/repayment-dialog.tsx:155
-#: apps/web/src/components/ui/expense/repayment-table.tsx:69
+#: apps/web/src/components/ui/expense/repayment-dialog.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
 msgid "To"
 msgstr "À"
 
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:143
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 msgid "Today"
 msgstr "Aujourd'hui"
 
-#: apps/web/src/components/ui/data-table-view-options.tsx:32
+#: apps/web/src/components/ui/data-table-view-options.tsx
 msgid "Toggle columns"
 msgstr "Basculer les colonnes"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:325
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Too large for your plan"
 msgstr "Trop volumineux pour votre forfait"
 
-#: apps/web/src/lib/dynamic-messages.ts:42
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Too many attempts, request a new code"
 msgstr "Trop de tentatives, demandez un nouveau code"
 
-#: apps/web/src/components/features/expense/suspended-event-expenses.tsx:29
+#: apps/web/src/components/features/expense/suspended-event-expenses.tsx
 msgid "Total"
 msgstr "Total"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:42
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "Total spent"
 msgstr "Total dépensé"
 
-#: apps/web/src/components/ui/event-calendar/event-dialog.tsx:330
-#: apps/web/src/components/ui/song/song-detail.tsx:63
-#: apps/web/src/components/ui/song/song-dialog.tsx:134
+#: apps/web/src/components/ui/event-calendar/event-dialog.tsx
+#: apps/web/src/components/ui/song/song-detail.tsx
+#: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "Type"
 msgstr "Type"
 
-#: apps/web/src/components/features/event-calendar/event-select-combobox.tsx:89
+#: apps/web/src/components/features/event-calendar/event-select-combobox.tsx
 msgid "Type to search events"
 msgstr "Tapez pour rechercher des événements"
 
-#: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx:50
+#: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx
 msgid "Type to search playlists"
 msgstr "Tapez pour rechercher des playlists"
 
-#: apps/web/src/components/features/playlist/song-picker-combobox.tsx:52
+#: apps/web/src/components/features/playlist/song-picker-combobox.tsx
 msgid "Type to search songs"
 msgstr "Tapez pour rechercher des chansons"
 
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:268
-#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx:272
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:67
+#: apps/web/src/components/features/outreach/outreach-card-dialog.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
 msgid "Unassigned"
 msgstr "Non assigné"
 
-#: apps/web/src/components/ui/event-calendar/event-types.tsx:10
+#: apps/web/src/components/ui/event-calendar/event-types.tsx
 msgid "Unavailability"
 msgstr "Indisponibilité"
 
-#: apps/web/src/components/features/drive/use-drive-pending-deletes.ts:24
+#: apps/web/src/components/features/drive/use-drive-pending-deletes.ts
 msgid "Undo"
 msgstr "Annuler"
 
-#: apps/web/src/components/ui/audio-player-dock.tsx:132
-#: apps/web/src/components/ui/audio-player-dock.tsx:134
-#: apps/web/src/components/ui/audio-player-dock.tsx:222
-#: apps/web/src/components/ui/audio-player-dock.tsx:239
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Unknown artist"
 msgstr "Artiste inconnu"
 
-#: apps/web/src/components/ui/audio-player-dock.tsx:228
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Up next"
 msgstr "À suivre"
 
 #. placeholder {0}: upNext.title
-#: apps/web/src/components/ui/audio-player-dock.tsx:130
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Up next: {0}"
 msgstr "À suivre : {0}"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:173
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Upcoming events"
 msgstr "Prochains événements"
 
-#: apps/web/src/components/ui/event-calendar/event-detail.tsx:185
-#: apps/web/src/components/ui/expense/expense-table.tsx:188
-#: apps/web/src/components/ui/expense/repayment-table.tsx:113
-#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx:174
-#: apps/web/src/components/ui/playlist/playlist-detail.tsx:100
-#: apps/web/src/components/ui/song/song-detail.tsx:96
+#: apps/web/src/components/ui/event-calendar/event-detail.tsx
+#: apps/web/src/components/ui/expense/expense-table.tsx
+#: apps/web/src/components/ui/expense/repayment-table.tsx
+#: apps/web/src/components/ui/outreach/outreach-card-detail.tsx
+#: apps/web/src/components/ui/playlist/playlist-detail.tsx
+#: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Update"
 msgstr "Modifier"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:312
+#: apps/web/src/components/features/drive/drive-explorer.tsx
 msgid "Upload"
 msgstr "Importer"
 
-#: apps/web/src/routes/projects/$projectSlug/index.tsx:50
+#: apps/web/src/routes/projects/$projectSlug/index.tsx
 msgid "Upload a file"
 msgstr "Importer un fichier"
 
-#: apps/web/src/components/features/drive/folder-drop-zone.tsx:26
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:329
-#: apps/web/src/components/features/song/song-audio-drop-target.tsx:51
-#: apps/web/src/lib/dynamic-messages.ts:47
+#: apps/web/src/components/features/drive/folder-drop-zone.tsx
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/features/song/song-audio-drop-target.tsx
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Upload failed"
 msgstr "Échec de l'envoi"
 
-#: apps/web/src/components/features/drive/drive-explorer.tsx:319
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:334
+#: apps/web/src/components/features/drive/drive-explorer.tsx
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Upload files"
 msgstr "Importer des fichiers"
 
-#: apps/web/src/components/ui/attachment-list.tsx:291
-#: apps/web/src/components/ui/attachment-list.tsx:458
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Upload files with the button above."
 msgstr "Importez des fichiers avec le bouton ci-dessus."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:494
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Upload media to the drive or to an event."
 msgstr "Ajoutez des médias au drive ou à un événement."
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:195
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Upload of {fileName} stopped"
 msgstr "Envoi de {fileName} arrêté"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:497
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Upload photos or videos"
 msgstr "Importer des photos ou vidéos"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:174
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Upload stopped and files deleted"
 msgstr "Envoi arrêté et fichiers supprimés"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:362
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Uploaded"
 msgstr "Envoyé"
 
-#: apps/web/src/components/features/drive/drive-table-columns.tsx:33
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:139
+#: apps/web/src/components/features/drive/drive-table-columns.tsx
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Uploaded by"
 msgstr "Ajouté par"
 
-#: apps/web/src/components/features/drive/file-details-dialog.tsx:141
+#: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Uploaded on"
 msgstr "Ajouté le"
 
-#: apps/web/src/components/features/drive/upload-progress-dialog.tsx:129
+#: apps/web/src/components/features/drive/upload-progress-dialog.tsx
 msgid "Uploading files · {totalPercent}%"
 msgstr "Envoi des fichiers · {totalPercent} %"
 
-#: apps/web/src/components/ui/attachment-list.tsx:311
-#: apps/web/src/components/ui/attachment-list.tsx:314
+#: apps/web/src/components/ui/attachment-list.tsx
 msgid "Uploading…"
 msgstr "Importation…"
 
-#: apps/web/src/components/signup-form.tsx:104
+#: apps/web/src/components/signup-form.tsx
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: apps/web/src/lib/dynamic-messages.ts:12
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Username must be at least 3 characters"
 msgstr "Le nom d'utilisateur doit contenir au moins 3 caractères"
 
-#: apps/web/src/routes/-landing.tsx:70
+#: apps/web/src/routes/-landing.tsx
 #~ msgid "Verification email sent"
 #~ msgstr "E-mail de vérification envoyé"
 
-#: apps/web/src/components/verify-email-form.tsx:110
+#: apps/web/src/components/verify-email-form.tsx
 msgid "Verify"
 msgstr "Vérifier"
 
-#: apps/web/src/lib/dynamic-messages.ts:65
+#: apps/web/src/lib/dynamic-messages.ts
 msgid "Verify email"
 msgstr "Vérifier l'e-mail"
 
-#: apps/web/src/components/verify-email-form.tsx:55
+#: apps/web/src/components/verify-email-form.tsx
 msgid "Verify your email"
 msgstr "Vérifiez votre e-mail"
 
-#: apps/web/src/routes/verify-email.tsx:56
+#: apps/web/src/routes/verify-email.tsx
 #~ msgid "Verifying your email..."
 #~ msgstr "Vérification de votre e-mail..."
 
-#: apps/web/src/components/ui/data-table-view-options.tsx:29
+#: apps/web/src/components/ui/data-table-view-options.tsx
 msgid "View"
 msgstr "Affichage"
 
-#: apps/web/src/components/ui/audio-player-dock.tsx:185
+#: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Volume"
 msgstr "Volume"
 
-#: apps/web/src/components/app-error-page.tsx:45
+#: apps/web/src/components/app-error-page.tsx
 msgid "We can't reach the server. Check your connection and try again."
 msgstr "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez."
 
-#: apps/web/src/components/verify-email-form.tsx:58
+#: apps/web/src/components/verify-email-form.tsx
 msgid "We've sent a one-time code to {email}"
 msgstr "Nous avons envoyé un code à usage unique à {email}"
 
-#: apps/web/src/components/ui/event-calendar/event-calendar.tsx:33
+#: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 msgid "Week"
 msgstr "Semaine"
 
-#: apps/web/src/components/ui/lyrics-editor.tsx:18
+#: apps/web/src/components/ui/lyrics-editor.tsx
 msgid "Write the lyrics…"
 msgstr "Écrivez les paroles…"
 
-#: apps/web/src/components/ui/event-calendar/colors.ts:29
+#: apps/web/src/components/ui/event-calendar/colors.ts
 msgid "Yellow"
 msgstr "Jaune"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:180
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Yes, cancel"
 msgstr "Oui, annuler"
 
-#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx:245
+#: apps/web/src/routes/projects/$projectSlug/settings/-members-table.tsx
 msgid "Yes, remove"
 msgstr "Oui, retirer"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:282
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:51
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "You are owed"
 msgstr "On vous doit"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:54
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "You are settled up"
 msgstr "Vous êtes à jour"
 
-#: apps/web/src/routes/accept-invitation.tsx:112
+#: apps/web/src/routes/accept-invitation.tsx
 msgid "You have been invited to join"
 msgstr "Vous avez été invité(e) à rejoindre"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:281
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:53
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "You owe"
 msgstr "Vous devez"
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:283
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "You're all settled"
 msgstr "Vous êtes à jour"
 
-#: apps/web/src/components/ui/expense/ledger-stats.tsx:47
+#: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "Your balance"
 msgstr "Votre solde"
 
-#: apps/web/src/components/features/organization/suspended-plan-usage.tsx:39
+#: apps/web/src/components/features/organization/suspended-plan-usage.tsx
 msgid "Your current plan and what you have used of it."
 msgstr "Votre forfait actuel et ce que vous en avez utilisé."
 
-#: apps/web/src/routes/verify-email.tsx:50
+#: apps/web/src/routes/verify-email.tsx
 #~ msgid "Your email has been verified. You can now sign in."
 #~ msgstr "Votre e-mail a été vérifié. Vous pouvez maintenant vous connecter."
 
-#: apps/web/src/components/features/home/suspended-home-sections.tsx:228
+#: apps/web/src/components/features/home/suspended-home-sections.tsx
 msgid "Your latest event will show up here once it's over."
 msgstr "Votre dernier événement apparaîtra ici une fois terminé."
 
-#: apps/web/src/components/features/song/suspended-song-list.tsx:36
+#: apps/web/src/components/features/song/suspended-song-list.tsx
 #~ msgid "Your project's songs and lyrics"
 #~ msgstr "Les chansons et paroles de votre projet"
 
-#: apps/web/src/components/ui/dirty-guard-dialog.tsx:35
+#: apps/web/src/components/ui/dirty-guard-dialog.tsx
 msgid "Your unsaved changes will be lost."
 msgstr "Vos modifications non enregistrées seront perdues."
