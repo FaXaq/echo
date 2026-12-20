@@ -11,7 +11,7 @@
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn"
   },
-  "ignorePatterns": ["**/dist/**", "**/.turbo/**"],
+  "ignorePatterns": ["**/dist/**", "**/.turbo/**", "apps/web/src/components/echo-gradient.js"],
   "overrides": [
     {
       "files": ["packages/logger/**", "packages/db/**", "apps/cli/**"],
