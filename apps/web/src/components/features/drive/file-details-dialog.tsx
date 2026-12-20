@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLingui } from "@lingui/react/macro";
+import { Link, useParams } from "@tanstack/react-router";
 import { FileWarning } from "lucide-react";
 import {
   Dialog,
@@ -11,8 +12,9 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { formatDuration, formatSize } from "@/lib/file";
+import { folderDisplayPath } from "@/lib/drive-folder-name";
 import { FileUnavailableError, readFileDetails } from "@/lib/file-details";
-import { getFileDownloadUrl } from "@/services/resources/drive";
+import { getFileDownloadUrl, getFoldersOfFilesQueryOptions } from "@/services/resources/drive";
 
 export type FileDetailsTarget = {
   id: string;
@@ -20,7 +22,7 @@ export type FileDetailsTarget = {
   kind: string | null;
   mimeType: string;
   sizeBytes: number;
-  uploadedByName: string;
+  uploadedByName: string | null;
   createdAt: string | Date | null;
 };
 
@@ -45,11 +47,14 @@ function DetailRow({ label, children }: { label: string; children: ReactNode }) 
 function FileDetailsContent({
   file,
   organizationId,
+  onNavigate,
 }: {
   file: FileDetailsTarget;
   organizationId: string;
+  onNavigate: () => void;
 }) {
   const { t, i18n } = useLingui();
+  const { projectSlug } = useParams({ from: "/projects/$projectSlug" });
   const formatDate = (date: string | Date) =>
     new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium", timeStyle: "short" }).format(
       new Date(date),
@@ -70,6 +75,9 @@ function FileDetailsContent({
       !(queryError instanceof FileUnavailableError) && failureCount < 2,
   });
   const photo = details?.photo;
+  const { data: folders } = useQuery(
+    getFoldersOfFilesQueryOptions({ ids: [file.id], organizationId }),
+  );
 
   return (
     <div className="flex flex-col gap-3">
@@ -106,7 +114,29 @@ function FileDetailsContent({
             </a>
           </DetailRow>
         )}
-        <DetailRow label={t`Uploaded by`}>{file.uploadedByName}</DetailRow>
+        {folders && (
+          <DetailRow label={t`Folders`}>
+            {folders.length === 0 ? (
+              <span className="text-muted-foreground">{t`In no folder`}</span>
+            ) : (
+              <ul className="m-0 list-none p-0">
+                {folders.map((folder) => (
+                  <li key={folder.id}>
+                    <Link
+                      to="/projects/$projectSlug/drive/$folderId"
+                      params={{ projectSlug, folderId: folder.id }}
+                      onClick={onNavigate}
+                      className="underline-offset-2 hover:underline"
+                    >
+                      {folderDisplayPath(t, folder).join(" / ")}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </DetailRow>
+        )}
+        <DetailRow label={t`Uploaded by`}>{file.uploadedByName ?? t`Deleted user`}</DetailRow>
         {file.createdAt && (
           <DetailRow label={t`Uploaded on`}>{formatDate(file.createdAt)}</DetailRow>
         )}
@@ -147,7 +177,13 @@ export function FileDetailsDialog({
           <DialogTitle className="break-all">{file?.filename}</DialogTitle>
           <DialogDescription className="sr-only">{file?.filename}</DialogDescription>
         </DialogHeader>
-        {file && <FileDetailsContent file={file} organizationId={organizationId} />}
+        {file && (
+          <FileDetailsContent
+            file={file}
+            organizationId={organizationId}
+            onNavigate={() => onOpenChange(false)}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

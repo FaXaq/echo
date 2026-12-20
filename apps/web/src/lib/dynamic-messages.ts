@@ -48,6 +48,7 @@ export const DYNAMIC_MESSAGES: Record<string, MessageDescriptor> = {
 
   Calendar: msg`Calendar`,
   Songs: msg`Songs`,
+  Events: msg`Events`,
   Expenses: msg`Expenses`,
   "Event details": msg`Event details`,
   "Song details": msg`Song details`,

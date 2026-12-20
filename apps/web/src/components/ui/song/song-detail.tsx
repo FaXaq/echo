@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Music, MoreVertical, Share2 } from "lucide-react";
+import { MoreVertical, Share2 } from "lucide-react";
 import { useLingui } from "@lingui/react/macro";
 
 import {
@@ -32,6 +32,8 @@ export interface SongDetailProps {
   onShare: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  deleteSummary?: React.ReactNode;
+  deleteDisabled?: boolean;
   attachments: React.ReactNode;
   className?: string;
 }
@@ -44,6 +46,8 @@ export function SongDetail({
   onShare,
   onEdit,
   onDelete,
+  deleteSummary,
+  deleteDisabled = false,
   attachments,
   className,
 }: SongDetailProps) {
@@ -57,17 +61,12 @@ export function SongDetail({
     { label: t`BPM`, value: song.bpm ?? "—" },
     { label: t`Key`, value: song.key ?? "—" },
     { label: t`Type`, value: typeLabel },
-    { label: t`Added by`, value: song.createdByName },
+    { label: t`Added by`, value: song.createdByName ?? t`Deleted user` },
   ];
 
   return (
     <>
       <EntityDetailLayout
-        icon={
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-[6px] bg-muted">
-            <Music className="size-4" />
-          </span>
-        }
         title={song.title}
         actions={
           <div className="flex items-center gap-1.5">
@@ -119,12 +118,14 @@ export function SongDetail({
           <AlertDialogHeader>
             <AlertDialogTitle>{t`Delete song?`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t`This will permanently delete this song and remove it from any playlists. This action cannot be undone.`}
+              {t`This will permanently delete this song and its folder, and remove it from any playlists. This action cannot be undone.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          {deleteSummary}
           <AlertDialogFooter>
             <AlertDialogCancel>{t`Cancel`}</AlertDialogCancel>
             <AlertDialogAction
+              disabled={deleteDisabled}
               onClick={() => {
                 setDeleteConfirmOpen(false);
                 onDelete();

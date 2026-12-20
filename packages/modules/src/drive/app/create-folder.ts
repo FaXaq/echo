@@ -30,6 +30,7 @@ export async function createFolder(
       id: input.parentFolderId,
     });
     if (!parent) throw notFound("Folder");
+    if (parent.managed) throw conflict("Folders can't be created here");
   }
 
   const existing = await deps.findFolderByParentAndNameQuery(deps.db, input.scope, {

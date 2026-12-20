@@ -103,12 +103,9 @@ export type MediaMetadata = {
 
 export type FileRecord = {
   id: string;
-  eventId: string | null;
-  eventTitle: string | null;
-  folderId: string | null;
   organizationId: string;
-  uploadedBy: string;
-  uploadedByName: string;
+  uploadedBy: string | null;
+  uploadedByName: string | null;
   kind: FileKind;
   mimeType: string;
   sizeBytes: number;
@@ -124,23 +121,29 @@ export type FileRecord = {
   updatedAt: Date | null;
 };
 
-export type Role = "demo" | "final";
-
-export type SongFileRecord = FileRecord & {
-  role: Role | null;
-  version: number | null;
-  linkedAt: Date;
-  linkedBy: string;
-};
-
 export type FolderRecord = {
   id: string;
   organizationId: string;
   parentFolderId: string | null;
   name: string;
+  /* Owned by another module: the Drive can fill it but not rename, move or delete it */
+  managed: boolean;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
+
+/* rootManaged tells whether path[0] is a managed folder, whose name the UI translates */
+export type FolderPath = { path: string[]; rootManaged: boolean };
+
+export type DeletedFile = { id: string; s3Key: string; mimeType: string };
+
+export function uniqueFolderName(name: string, takenNames: string[]) {
+  const taken = new Set(takenNames.map((takenName) => takenName.toLowerCase()));
+  const base = name.trim() || "Untitled";
+  let candidate = base;
+  for (let n = 2; taken.has(candidate.toLowerCase()); n++) candidate = `${base} (${n})`;
+  return candidate;
+}
 
 /* Items (files and folders) a single bulk download may select */
 export const DRIVE_BULK_DOWNLOAD_MAX_FILES = 100;

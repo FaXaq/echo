@@ -185,4 +185,37 @@ describe("moveFolder", () => {
 
     expect(result.parentFolderId).toBeNull();
   });
+
+  it("refuses a managed folder", async () => {
+    await expect(
+      moveFolder(
+        {
+          db: makeFakeDb(),
+          findFolderByIdQuery: makeFakeFindFolderById(makeFakeFolderRecord({ managed: true })),
+          findFolderByParentAndNameQuery: makeFakeFindFolderByParentAndName(),
+          findFolderDescendantIdsQuery: async () => [],
+          moveFolderCommand: async () => makeFakeFolderRecord(),
+          ...makeFakePermissionChecks(),
+        },
+        { id: "folder-1", scope, parentFolderId: null },
+      ),
+    ).rejects.toBeInstanceOf(ConflictError);
+  });
+
+  it("refuses moving into a managed folder", async () => {
+    await expect(
+      moveFolder(
+        {
+          db: makeFakeDb(),
+          findFolderByIdQuery: async (_db, _scope, { id }) =>
+            makeFakeFolderRecord({ id, managed: id === "managed-parent" }),
+          findFolderByParentAndNameQuery: makeFakeFindFolderByParentAndName(),
+          findFolderDescendantIdsQuery: async () => [],
+          moveFolderCommand: async () => makeFakeFolderRecord(),
+          ...makeFakePermissionChecks(),
+        },
+        { id: "folder-1", scope, parentFolderId: "managed-parent" },
+      ),
+    ).rejects.toBeInstanceOf(ConflictError);
+  });
 });

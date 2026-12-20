@@ -23,14 +23,18 @@ export const updateOutreachCardCommandFactory: UpdateOutreachCardCommandPortFact
 
       if (input.assigneeId !== null) {
         const assigneeId = input.assigneeId;
+        // A card keeps its current assignee even after they left the organization.
         query = query.where((eb) =>
-          eb.exists(
-            trx
-              .selectFrom("member")
-              .select("id")
-              .where("userId", "=", assigneeId)
-              .where("organizationId", "=", scope.organizationId),
-          ),
+          eb.or([
+            eb("outreach_card.assignee_id", "=", assigneeId),
+            eb.exists(
+              trx
+                .selectFrom("member")
+                .select("id")
+                .where("userId", "=", assigneeId)
+                .where("organizationId", "=", scope.organizationId),
+            ),
+          ]),
         );
       }
 

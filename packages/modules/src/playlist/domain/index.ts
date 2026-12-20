@@ -11,8 +11,8 @@ export type Playlist = {
     slug: string;
   };
   createdAt: Date;
-  createdBy: string;
-  createdByName: string;
+  createdBy: string | null;
+  createdByName: string | null;
   updatedBy: string | null;
   updatedAt: Date | null;
 };

@@ -4,6 +4,7 @@ import { usePostHog } from "posthog-js/react";
 import { toast } from "@/components/ui/toast";
 import { useUploadFileMutation } from "@/services/resources/drive";
 import { setSongAudioVersion } from "@/services/resources/song";
+import { AUDIO_VERSION_SET_LABELS } from "@/components/features/song/audio-version-set-labels";
 
 export function formatUploadDestination(segments: (string | undefined)[]) {
   return segments.filter(Boolean).join(" / ");
@@ -24,17 +25,16 @@ export function useUploadFile() {
         description: input.destinationLabel,
       });
 
-      if (!input.songId || !input.songAudioRole) return;
+      if (!input.songAudio) return;
       try {
         await setSongAudioVersion(queryClient, {
-          songId: input.songId,
+          ...input.songAudio,
           organizationId: input.organizationId,
           fileId: uploaded.id,
-          role: input.songAudioRole,
         });
         toast.add({
           type: "success",
-          title: input.songAudioRole === "demo" ? t`Set as latest demo` : t`Set as latest final`,
+          title: t(AUDIO_VERSION_SET_LABELS[input.songAudio.role]),
         });
       } catch {
         toast.add({ type: "error", title: t`Failed to set audio version` });

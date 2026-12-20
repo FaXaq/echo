@@ -125,6 +125,8 @@ interface EventDialogProps {
   onOpenChange: (open: boolean) => void;
   onSubmit: (event: CalendarEvent) => void | Promise<void>;
   onDelete: (id: string) => void | Promise<void>;
+  deleteSummary?: React.ReactNode;
+  deleteDisabled?: boolean;
 }
 
 export function EventDialog({
@@ -133,6 +135,8 @@ export function EventDialog({
   onOpenChange,
   onSubmit,
   onDelete,
+  deleteSummary,
+  deleteDisabled = false,
 }: EventDialogProps) {
   const { t } = useLingui();
 
@@ -382,12 +386,17 @@ export function EventDialog({
                   <AlertDialogHeader>
                     <AlertDialogTitle>{t`Delete event?`}</AlertDialogTitle>
                     <AlertDialogDescription>
-                      {t`This will permanently delete this event. This action cannot be undone.`}
+                      {t`This will permanently delete this event and its folder. This action cannot be undone.`}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
+                  {deleteSummary}
                   <AlertDialogFooter>
                     <AlertDialogCancel disabled={isDeleting}>{t`Cancel`}</AlertDialogCancel>
-                    <AlertDialogAction isLoading={isDeleting} onClick={handleDelete}>
+                    <AlertDialogAction
+                      isLoading={isDeleting}
+                      disabled={deleteDisabled}
+                      onClick={handleDelete}
+                    >
                       {t`Delete`}
                     </AlertDialogAction>
                   </AlertDialogFooter>

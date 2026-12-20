@@ -54,6 +54,24 @@ describe("createFolder", () => {
     ).rejects.toBeInstanceOf(NotFoundError);
   });
 
+  it("refuses a managed parent folder", async () => {
+    const insertFolderCommand: InsertFolderCommandPort = vi.fn(async () => makeFakeFolderRecord());
+
+    await expect(
+      createFolder(
+        {
+          db: makeFakeDb(),
+          findFolderByIdQuery: makeFakeFindFolderById(makeFakeFolderRecord({ managed: true })),
+          findFolderByParentAndNameQuery: makeFakeFindFolderByParentAndName(),
+          insertFolderCommand,
+          ...makeFakePermissionChecks(),
+        },
+        { scope, parentFolderId: "managed-parent", name: "Demos" },
+      ),
+    ).rejects.toBeInstanceOf(ConflictError);
+    expect(insertFolderCommand).not.toHaveBeenCalled();
+  });
+
   it("throws ConflictError when a sibling folder already has this name", async () => {
     const insertFolderCommand: InsertFolderCommandPort = async () => makeFakeFolderRecord();
 

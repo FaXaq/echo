@@ -9,7 +9,7 @@ import {
 import type { Selectable } from "kysely";
 
 export type CalendarEventRow = Selectable<DB["calendar_event"]> & {
-  created_by_name: string;
+  created_by_name: string | null;
   organization_name: string;
   organization_slug: string;
 };
@@ -39,6 +39,7 @@ function toEventType(value: string | null): EventType | null {
 export function toCalendarEvent(row: CalendarEventRow): CalendarEvent {
   return {
     id: row.id,
+    folderId: row.folder_id,
     title: row.title,
     description: row.description,
     startDate: row.start_date,

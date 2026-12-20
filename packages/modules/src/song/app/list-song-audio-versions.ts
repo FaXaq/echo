@@ -2,8 +2,8 @@ import type { KyselyDB } from "@echo/db";
 import { forbidden } from "@echo/errors";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type { SongFileRecord } from "@echo/modules/drive/domain";
-import type { ListSongAudioVersionsQueryPort } from "@echo/modules/drive/infrastructure";
+import type { SongFileRecord } from "../domain/index.js";
+import type { ListSongAudioVersionsQueryPort } from "../infrastructure/index.js";
 import type { S3StoragePort } from "@echo/adapters/s3-storage";
 
 export type SongAudioVersion = SongFileRecord & { downloadUrl: string };
@@ -35,7 +35,7 @@ export async function listSongAudioVersions(
   const versions: SongAudioVersions = { demo: [], final: [] };
   for (const link of links) {
     const { url } = await deps.s3Storage.createDownloadUrl(link.s3Key);
-    versions[link.role === "demo" ? "demo" : "final"].push({ ...link, downloadUrl: url });
+    versions[link.role].push({ ...link, downloadUrl: url });
   }
   return versions;
 }

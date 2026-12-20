@@ -8,13 +8,23 @@ import {
   renderVerifyEmail,
 } from "@echo/modules/notification/infrastructure";
 import { deleteOrganizationFiles } from "@echo/modules/drive/app";
-import { listFilesByOrganizationQueryFactory } from "@echo/modules/drive/infrastructure";
+import {
+  createManagedRoots,
+  listFilesByOrganizationQueryFactory,
+} from "@echo/modules/drive/infrastructure";
+import { SONGS_FOLDER_NAME } from "@echo/modules/song/domain";
+import { EVENTS_FOLDER_NAME } from "@echo/modules/calendar/domain";
 import {
   createOrganizationCommandFactory,
+  deleteOrganizationCommand,
   getPersonalOrganizationQuery,
+  listAbandonedPersonalOrganizationsQuery,
   markOrganizationPersonal,
 } from "@echo/modules/organization/infrastructure";
-import { createOrganization } from "@echo/modules/organization/app";
+import {
+  createOrganization,
+  purgeAbandonedPersonalOrganizations,
+} from "@echo/modules/organization/app";
 import { hasSeatAvailable } from "@echo/modules/plan/app";
 import { checkCurrencyChange } from "@echo/modules/expense/app";
 import {
@@ -60,6 +70,33 @@ const auth: ReturnType<typeof makeServerAuth> = makeServerAuth({
     } catch (error) {
       logger.error({ error, userId: user.id }, "Failed to create personal organization on signup");
     }
+  },
+  onUserDeleted: async () => {
+    try {
+      const failures = await purgeAbandonedPersonalOrganizations({
+        db,
+        listAbandonedPersonalOrganizationsQuery,
+        deleteOrganizationCommand,
+        deleteOrganizationFiles: (organizationId) =>
+          deleteOrganizationFiles(
+            { db, s3Storage, listFilesByOrganizationQuery },
+            { scope: createSystemOrganizationScope(organizationId) },
+          ),
+      });
+      for (const failure of failures) {
+        logger.error(
+          { error: failure.error, fileId: failure.fileId },
+          "Failed to delete S3 object during user deletion",
+        );
+      }
+    } catch (error) {
+      logger.error({ error }, "Failed to purge personal organization of deleted user");
+    }
+  },
+  onOrganizationCreated: async (organization) => {
+    await createManagedRoots(db, createSystemOrganizationScope(organization.id), {
+      names: [SONGS_FOLDER_NAME, EVENTS_FOLDER_NAME],
+    });
   },
   onOrganizationDeleted: async (organization) => {
     const failures = await deleteOrganizationFiles(

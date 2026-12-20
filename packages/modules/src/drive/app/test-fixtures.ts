@@ -13,10 +13,7 @@ import type {
   FindFolderByParentAndNameQueryPort,
   InsertPendingFileCommandPort,
   InsertPendingFileInput,
-  LinkFileToEventCommandPort,
-  LinkFileToSongCommandPort,
   MarkFileUploadedCommandPort,
-  SongExistsInOrganizationQueryPort,
 } from "../infrastructure/index.js";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 import type { FileRecord, FolderRecord } from "../domain/index.js";
@@ -100,9 +97,6 @@ export function makeFakeInsertPendingFile(
     onInsert?.(scope, input);
     const record: FileRecord = {
       id: input.id,
-      eventId: input.eventId,
-      eventTitle: null,
-      folderId: input.folderId,
       organizationId: scope.organizationId,
       uploadedBy: input.uploadedBy,
       uploadedByName: "Test User",
@@ -124,28 +118,9 @@ export function makeFakeInsertPendingFile(
   };
 }
 
-export function makeFakeLinkFileToSong(
-  onLink?: (songId: string, fileId: string) => void,
-): LinkFileToSongCommandPort {
-  return async (_db, _scope, input) => {
-    onLink?.(input.songId, input.fileId);
-  };
-}
-
-export function makeFakeLinkFileToEvent(linked = true): LinkFileToEventCommandPort {
-  return async () => linked;
-}
-
-export function makeFakeSongExistsInOrganization(exists = true): SongExistsInOrganizationQueryPort {
-  return async () => exists;
-}
-
 export function makeFakeFileRecord(overrides: Partial<FileRecord> = {}): FileRecord {
   return {
     id: "file-1",
-    eventId: null,
-    eventTitle: null,
-    folderId: null,
     organizationId: "org-1",
     uploadedBy: "user-1",
     uploadedByName: "Test User",
@@ -206,6 +181,7 @@ export function makeFakeFolderRecord(overrides: Partial<FolderRecord> = {}): Fol
     organizationId: "org-1",
     parentFolderId: null,
     name: "Demos",
+    managed: false,
     createdAt: null,
     updatedAt: null,
     ...overrides,

@@ -1,12 +1,19 @@
+import { deleteManagedFolder } from "@echo/modules/drive/infrastructure";
 import type { DeleteCalendarEventCommandPortFactory } from "./delete-calendar-event.command.port.js";
 
 export const deleteCalendarEventCommandFactory: DeleteCalendarEventCommandPortFactory =
   () => async (db, scope, input) => {
-    const result = await db
-      .deleteFrom("calendar_event")
-      .where("id", "=", input.id)
-      .where("organization_id", "=", scope.organizationId)
-      .executeTakeFirst();
+    return db.transaction().execute(async (trx) => {
+      const event = await trx
+        .deleteFrom("calendar_event")
+        .where("id", "=", input.id)
+        .where("organization_id", "=", scope.organizationId)
+        .returning("folder_id")
+        .executeTakeFirst();
+      if (!event) return null;
 
-    return result.numDeletedRows > 0n;
+      return {
+        deletedFiles: await deleteManagedFolder(trx, scope, { id: event.folder_id }),
+      };
+    });
   };

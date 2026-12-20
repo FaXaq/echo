@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { toast } from "@/components/ui/toast";
 
@@ -6,16 +6,16 @@ export function useDrivePendingDeletes() {
   const { t } = useLingui();
   const [pendingDeleteIds, setPendingDeleteIds] = useState<Set<string>>(new Set());
 
-  const clearPendingDelete = (id: string) => {
+  const clearPendingDelete = (ids: string[]) => {
     setPendingDeleteIds((prev) => {
       const next = new Set(prev);
-      next.delete(id);
+      ids.forEach((id) => next.delete(id));
       return next;
     });
   };
 
-  const scheduleDelete = (id: string, title: string, commit: () => void) => {
-    setPendingDeleteIds((prev) => new Set(prev).add(id));
+  const scheduleDelete = (ids: string[], title: ReactNode, commit: () => void) => {
+    setPendingDeleteIds((prev) => new Set([...prev, ...ids]));
     let undone = false;
     const toastId = toast.add({
       title,
@@ -24,7 +24,7 @@ export function useDrivePendingDeletes() {
         children: t`Undo`,
         onClick: () => {
           undone = true;
-          clearPendingDelete(id);
+          clearPendingDelete(ids);
           toast.close(toastId);
         },
       },

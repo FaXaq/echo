@@ -5,7 +5,7 @@ export const listUpcomingCalendarEventsQueryFactory: ListUpcomingCalendarEventsQ
   () => async (db, scope, input) => {
     const rows = await db
       .selectFrom("calendar_event")
-      .innerJoin("user", "user.id", "created_by")
+      .leftJoin("user", "user.id", "created_by")
       .selectAll("calendar_event")
       .select("user.name as created_by_name")
       .innerJoin("organization", "organization.id", "calendar_event.organization_id")

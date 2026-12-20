@@ -5,7 +5,6 @@ import { MapPin, MoreVertical, Plus, Share2, Timer, User } from "lucide-react";
 import { useLingui } from "@lingui/react/macro";
 import { capitalize } from "remeda";
 
-import { cn } from "@/lib/utils";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,7 +26,6 @@ import {
 import { EntityDetailLayout, type SidebarItem } from "@/components/ui/entity-detail-layout";
 import { MarkdownEditor, type MarkdownSaveStatus } from "@/components/ui/markdown-editor";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { eventDotClasses } from "./colors";
 import { getEventLabel, EventTypeIcon } from "./event-types";
 import type { CalendarEvent } from "./types";
 import { Blobatar } from "../blobatar";
@@ -41,6 +39,8 @@ export interface EventDetailProps {
   onShare: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  deleteSummary?: React.ReactNode;
+  deleteDisabled?: boolean;
   attachments: React.ReactNode;
   playlistsList?: React.ReactNode;
   addPlaylistPicker?: React.ReactNode;
@@ -57,6 +57,8 @@ export function EventDetail({
   onShare,
   onEdit,
   onDelete,
+  deleteSummary,
+  deleteDisabled = false,
   attachments,
   playlistsList,
   addPlaylistPicker,
@@ -76,19 +78,21 @@ export function EventDetail({
       ? `${dayjs(event.startDate).format("LT")} – ${dayjs(event.endDate).format("LT")}`
       : `${dayjs(event.startDate).format("LL, LT")} – ${dayjs(event.endDate).format("LL, LT")}`;
 
+  const organizerName = event.createdByName ?? t`Deleted user`;
+
   const sidebarItems: SidebarItem[] = [
     {
       label: t`Organizer`,
       value: (
         <div className="flex min-w-0 items-center gap-1.5">
-          <Blobatar name={event.createdByName} blobatar={{ animate: "always" }} />
-          <span className="truncate text-[13px] font-medium">{event.createdByName}</span>
+          <Blobatar name={organizerName} blobatar={{ animate: "always" }} />
+          <span className="truncate text-[13px] font-medium">{organizerName}</span>
         </div>
       ),
       badge: (
         <>
           <User data-icon="inline-start" />
-          {event.createdByName}
+          {organizerName}
         </>
       ),
     },
@@ -152,11 +156,6 @@ export function EventDetail({
   return (
     <>
       <EntityDetailLayout
-        icon={
-          <span
-            className={cn("block size-2.5 shrink-0 rounded-[3px]", eventDotClasses[event.color])}
-          />
-        }
         title={event.title}
         actions={
           <div className="flex items-center gap-1.5">
@@ -196,14 +195,13 @@ export function EventDetail({
         className={className}
       >
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] font-semibold">{t`Description`}</span>
           <MarkdownEditor
             markdown={description}
             onChange={onDescriptionChange}
             onBlur={onDescriptionBlur}
             placeholder={t`Add a description…`}
             saveStatus={descriptionSaveStatus}
-            className="min-h-24 max-h-[32rem] rounded-lg border px-4 py-3 text-sm leading-relaxed [&_.ProseMirror]:outline-none [&_.ProseMirror_p]:my-1"
+            className="text-sm leading-relaxed [&_.ProseMirror]:outline-none [&_.ProseMirror_p]:my-1"
           />
         </div>
 
@@ -240,12 +238,14 @@ export function EventDetail({
           <AlertDialogHeader>
             <AlertDialogTitle>{t`Delete event?`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t`This will permanently delete this event. This action cannot be undone.`}
+              {t`This will permanently delete this event and its folder. This action cannot be undone.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          {deleteSummary}
           <AlertDialogFooter>
             <AlertDialogCancel>{t`Cancel`}</AlertDialogCancel>
             <AlertDialogAction
+              disabled={deleteDisabled}
               onClick={() => {
                 setDeleteConfirmOpen(false);
                 onDelete();

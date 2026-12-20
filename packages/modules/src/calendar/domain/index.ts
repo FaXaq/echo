@@ -21,8 +21,11 @@ export type EventPlace = {
   lng: number;
 };
 
+export const EVENTS_FOLDER_NAME = "Events";
+
 export type CalendarEvent = {
   id: string;
+  folderId: string;
   title: string;
   description: string | null;
   startDate: Date;
@@ -36,12 +39,28 @@ export type CalendarEvent = {
     slug: string;
   };
   createdAt: Date;
-  createdBy: string;
-  createdByName: string;
+  createdBy: string | null;
+  createdByName: string | null;
   updatedBy: string | null;
   place: EventPlace | null;
 };
 
 export function isValidEventRange(startDate: Date, endDate: Date): boolean {
   return endDate > startDate;
+}
+
+export function isTimeZone(value: string) {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// The server doesn't know in which timezone a date was picked, hence the explicit one.
+export function eventFolderName(event: { title: string; startDate: Date; timeZone: string }) {
+  // The Swedish locale formats dates as YYYY-MM-DD, so folders sort chronologically by name.
+  const date = event.startDate.toLocaleDateString("sv-SE", { timeZone: event.timeZone });
+  return `${date} · ${event.title.trim() || "Untitled"}`;
 }

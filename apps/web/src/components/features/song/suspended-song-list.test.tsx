@@ -14,6 +14,7 @@ import * as songResource from "@/services/resources/song";
 function makeSong(overrides: Partial<songResource.Song> = {}): songResource.Song {
   return {
     id: "song-1",
+    folderId: "folder-1",
     title: "Empty Road",
     artist: "The Wayfinders",
     bpm: 96,

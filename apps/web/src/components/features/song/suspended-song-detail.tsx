@@ -21,6 +21,7 @@ import {
   useUpdateSongMutation,
 } from "@/services/resources/song";
 import { useSyncPageMeta } from "@/contexts/page-meta";
+import { SuspendedFolderDeletionSummary } from "@/components/features/drive/suspended-folder-deletion-summary";
 import { SuspendedSongAttachments } from "./suspended-song-attachments";
 import { SuspendedSongAudioVersions } from "./suspended-song-audio-versions";
 
@@ -38,6 +39,7 @@ function SongDetailContent({ songId, organizationId, pathname, onBack }: Suspend
   const posthog = usePostHog();
   const { data: song } = useSuspenseQuery(getSongQueryOptions({ songId, organizationId }));
   const [dialogState, setDialogState] = useState<SongDialogState>(null);
+  const [canDelete, setCanDelete] = useState(false);
   const [lyrics, setLyrics] = useState(() => song.lyrics ?? "");
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lyricsRef = useRef(lyrics);
@@ -98,9 +100,11 @@ function SongDetailContent({ songId, organizationId, pathname, onBack }: Suspend
     await updateSongMutation.mutateAsync({ id: song.id, organizationId, ...values });
   };
 
-  const handleDelete = async () => {
-    await deleteSongMutation.mutateAsync({ id: song.id });
-  };
+  const handleDelete = () =>
+    deleteSongMutation.mutate(
+      { id: song.id },
+      { onError: () => toast.add({ type: "error", title: t`Couldn't delete the song` }) },
+    );
 
   return (
     <>
@@ -112,10 +116,18 @@ function SongDetailContent({ songId, organizationId, pathname, onBack }: Suspend
         onShare={handleShare}
         onEdit={() => setDialogState({ mode: "edit", song })}
         onDelete={handleDelete}
+        deleteDisabled={!canDelete}
+        deleteSummary={
+          <SuspendedFolderDeletionSummary
+            folderIds={[song.folderId]}
+            organizationId={organizationId}
+            onReadyChange={setCanDelete}
+          />
+        }
         attachments={
           <div className="flex flex-col gap-3.5">
             <SuspendedSongAudioVersions songId={song.id} organizationId={organizationId} />
-            <SuspendedSongAttachments songId={song.id} organizationId={organizationId} />
+            <SuspendedSongAttachments song={song} organizationId={organizationId} />
           </div>
         }
       />

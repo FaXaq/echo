@@ -16,6 +16,10 @@ Echo helps musicians organize their music and creation process:
 - The gate at the end of development should be green. Don't validate at each step — validate once at the end with `pnpm validate:quiet` (same checks as `pnpm validate`, minimal output — only failures are printed).
 - Don't annotate function/variable return types where TypeScript can infer them — let inference do the work. Only annotate when inference is insufficient, ambiguous, or the signature is a public package boundary that benefits from an explicit contract. Example: ports (e.g. `CreateOrganizationCommandPort`) should be typed — they're the contract between layers, not an implementation detail.
 
+### Concurrency
+
+Echo's users are small bands; concurrent edits of the same row are rare. Don't add row locks (`forUpdate`, `forNoKeyUpdate`), advisory locks or retries just because a race is possible. Guard a race only when it could lose or corrupt user data (e.g. deleting a file that's being added elsewhere). A cosmetic glitch (duplicate name, duplicate version number) is acceptable; if it ever matters, prefer a DB constraint over a lock.
+
 ### Low-noise commands
 
 Prefer these over their verbose equivalents to save tokens — passing checks print nothing, failures print in full:

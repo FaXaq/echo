@@ -5,6 +5,7 @@ import { toSong } from "./map-song.js";
 function makeRow(overrides: Partial<SongRow> = {}): SongRow {
   return {
     id: "song-1",
+    folder_id: "folder-1",
     title: "Yesterday",
     artist: null,
     bpm: null,

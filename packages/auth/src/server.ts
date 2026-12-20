@@ -20,11 +20,13 @@ export type ServerAuthConfig = {
   sendOrganizationInvitation?: OrganizationOptions["sendInvitationEmail"];
   getInitialOrganizationId?: (userId: string) => Promise<string | undefined>;
   onUserCreated?: (user: { id: string; name: string }) => Promise<void>;
+  onUserDeleted?: () => Promise<void>;
   sendResetPasswordEmail?: (
     user: { email: string; locale: string },
     token: string,
   ) => Promise<void>;
   sendVerificationOTP?: (email: string, otp: string) => Promise<void>;
+  onOrganizationCreated?: (organization: { id: string }) => Promise<void>;
   onOrganizationDeleted?: (organization: { id: string }) => Promise<void>;
   hasSeatAvailable?: (organizationId: string, excludeInvitationId?: string) => Promise<boolean>;
   validateOrganizationCurrencyChange?: (
@@ -43,6 +45,11 @@ export const makeServerAuth = (config: ServerAuthConfig) => {
         create: {
           after: async (user) => {
             await config.onUserCreated?.(user);
+          },
+        },
+        delete: {
+          after: async () => {
+            await config.onUserDeleted?.();
           },
         },
       },
@@ -123,6 +130,9 @@ export const makeServerAuth = (config: ServerAuthConfig) => {
         sendInvitationEmail: config.sendOrganizationInvitation,
         cancelPendingInvitationsOnReInvite: true,
         organizationHooks: {
+          afterCreateOrganization: async ({ organization }) => {
+            await config.onOrganizationCreated?.(organization);
+          },
           beforeDeleteOrganization: async ({ organization }) => {
             if (organization.isPersonal) {
               throw new APIError("FORBIDDEN", {

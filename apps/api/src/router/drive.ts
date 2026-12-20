@@ -10,13 +10,13 @@ import {
   getFilesDownloadUrls,
   resolveFilesZip,
   getFolder,
-  listEventFiles,
   listFolderContents,
   listOrganizationFiles,
-  listSongFiles,
-  moveFile,
-  linkFileToSong,
-  linkFileToEvent,
+  addFilesToFolder,
+  listFolderFiles,
+  listFoldersOfFiles,
+  moveFiles,
+  previewFolderDeletion,
   moveFolder,
   renameFile,
   renameFolder,
@@ -36,19 +36,17 @@ import {
   findFolderDescendantIdsQueryFactory,
   insertFolderCommandFactory,
   insertPendingFileCommandFactory,
-  linkFileToSongCommandFactory,
-  linkFileToEventCommandFactory,
-  listFilesByEventQueryFactory,
   listFilesByOrganizationQueryFactory,
-  listFilesBySongQueryFactory,
   listFolderContentsQueryFactory,
   markFileUploadedCommandFactory,
-  moveFileToFolderCommandFactory,
+  addFilesToFolderCommandFactory,
+  listFoldersOfFilesQueryFactory,
+  moveFilesCommandFactory,
+  previewFolderDeletionQueryFactory,
   moveFolderCommandFactory,
   renameFileByIdCommandFactory,
   renameFolderByIdCommandFactory,
   searchDriveQueryFactory,
-  songExistsInOrganizationQueryFactory,
   listRecentFilesQueryFactory,
 } from "@echo/modules/drive/infrastructure";
 import { getPersonalOrganizationQuery } from "@echo/modules/organization/infrastructure";
@@ -59,23 +57,22 @@ import {
 } from "@echo/modules/plan/infrastructure";
 import { organizationProcedure, router } from "../trpc";
 
-const driveSortFieldSchema = z.enum(["name", "event", "updatedAt", "sizeBytes"]);
+const driveSortFieldSchema = z.enum(["name", "updatedAt", "sizeBytes"]);
 const driveSortOrderSchema = z.enum(["asc", "desc"]);
+const idListSchema = z.array(z.string()).min(1).max(1000);
 
 const insertPendingFileCommand = insertPendingFileCommandFactory();
-const linkFileToSongCommand = linkFileToSongCommandFactory();
-const linkFileToEventCommand = linkFileToEventCommandFactory();
-const songExistsInOrganizationQuery = songExistsInOrganizationQueryFactory();
 const findFileByIdQuery = findFileByIdQueryFactory();
 const findFilesByIdsQuery = findFilesByIdsQueryFactory();
 const findFolderTreeFilesQuery = findFolderTreeFilesQueryFactory();
 const markFileUploadedCommand = markFileUploadedCommandFactory();
-const listFilesByEventQuery = listFilesByEventQueryFactory();
-const listFilesBySongQuery = listFilesBySongQueryFactory();
 const listFilesByOrganizationQuery = listFilesByOrganizationQueryFactory();
 const deleteFileByIdCommand = deleteFileByIdCommandFactory();
 const renameFileByIdCommand = renameFileByIdCommandFactory();
-const moveFileToFolderCommand = moveFileToFolderCommandFactory();
+const addFilesToFolderCommand = addFilesToFolderCommandFactory();
+const moveFilesCommand = moveFilesCommandFactory();
+const listFoldersOfFilesQuery = listFoldersOfFilesQueryFactory();
+const previewFolderDeletionQuery = previewFolderDeletionQueryFactory();
 const findFolderByIdQuery = findFolderByIdQueryFactory();
 const findFolderByParentAndNameQuery = findFolderByParentAndNameQueryFactory();
 const insertFolderCommand = insertFolderCommandFactory();
@@ -123,8 +120,6 @@ export const makeDriveRouter = () =>
     createUpload: organizationProcedure
       .input(
         z.object({
-          eventId: z.string().optional(),
-          songId: z.string().optional(),
           folderId: z.string().nullish(),
           mimeType: z.string().min(1),
           sizeBytes: z.number().int().positive(),
@@ -145,8 +140,6 @@ export const makeDriveRouter = () =>
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             findFolderByIdQuery,
             insertPendingFileCommand,
-            linkFileToSongCommand,
-            songExistsInOrganizationQuery,
             getPersonalOrganizationId: async (userId: string) =>
               (await getPersonalOrganizationQuery(ctx.db, userId))?.id,
             resolveOrganizationEntitlements: (db, scope) =>
@@ -185,31 +178,32 @@ export const makeDriveRouter = () =>
         ),
       ),
 
-    listEventFiles: organizationProcedure
-      .input(z.object({ eventId: z.string() }))
+    listFolderFiles: organizationProcedure
+      .input(z.object({ folderId: z.string() }))
       .query(({ ctx, input }) =>
-        listEventFiles(
+        listFolderFiles(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             s3Storage: ctx.s3Storage,
-            listFilesByEventQuery,
+            findFolderByIdQuery,
+            listFolderContentsQuery,
           },
-          { eventId: input.eventId, scope: ctx.organizationScope },
+          { folderId: input.folderId, scope: ctx.organizationScope },
         ),
       ),
 
-    listSongFiles: organizationProcedure
-      .input(z.object({ songId: z.string() }))
-      .query(({ ctx, input }) =>
-        listSongFiles(
+    // A mutation like getFilesDownloadUrls: a long list of ids doesn't fit in a query URL.
+    listFoldersOfFiles: organizationProcedure
+      .input(z.object({ ids: idListSchema }))
+      .mutation(({ ctx, input }) =>
+        listFoldersOfFiles(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-            s3Storage: ctx.s3Storage,
-            listFilesBySongQuery,
+            listFoldersOfFilesQuery,
           },
-          { songId: input.songId, scope: ctx.organizationScope },
+          { ids: input.ids, scope: ctx.organizationScope },
         ),
       ),
 
@@ -248,8 +242,8 @@ export const makeDriveRouter = () =>
 
     deleteFile: organizationProcedure
       .input(z.object({ id: z.string() }))
-      .mutation(({ ctx, input }) =>
-        deleteFile(
+      .mutation(async ({ ctx, input }) => {
+        const failures = await deleteFile(
           {
             db: ctx.db,
             s3Storage: ctx.s3Storage,
@@ -258,8 +252,11 @@ export const makeDriveRouter = () =>
             deleteFileByIdCommand,
           },
           { id: input.id, scope: ctx.organizationScope },
-        ),
-      ),
+        );
+        for (const failure of failures) {
+          ctx.logger.error(failure, "Failed to delete S3 object during file deletion");
+        }
+      }),
 
     renameFile: organizationProcedure
       .input(z.object({ id: z.string(), filename: z.string().min(1) }))
@@ -325,44 +322,54 @@ export const makeDriveRouter = () =>
         return { missingFilenames };
       }),
 
-    moveFile: organizationProcedure
-      .input(z.object({ id: z.string(), folderId: z.string().nullable() }))
+    addFilesToFolder: organizationProcedure
+      .input(z.object({ ids: idListSchema, folderId: z.string() }))
       .mutation(({ ctx, input }) =>
-        moveFile(
+        addFilesToFolder(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             findFolderByIdQuery,
-            moveFileToFolderCommand,
+            addFilesToFolderCommand,
           },
-          { id: input.id, scope: ctx.organizationScope, folderId: input.folderId },
+          { ...input, scope: ctx.organizationScope },
         ),
       ),
 
-    linkFileToSong: organizationProcedure
-      .input(z.object({ fileId: z.string(), songId: z.string() }))
+    removeFilesFromFolder: organizationProcedure
+      .input(z.object({ ids: idListSchema, folderId: z.string() }))
       .mutation(({ ctx, input }) =>
-        linkFileToSong(
+        moveFiles(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-            findFileByIdQuery,
-            songExistsInOrganizationQuery,
-            linkFileToSongCommand,
+            findFolderByIdQuery,
+            moveFilesCommand,
           },
-          { ...input, userId: ctx.session.user.id, scope: ctx.organizationScope },
+          {
+            ids: input.ids,
+            fromFolderId: input.folderId,
+            toFolderId: null,
+            scope: ctx.organizationScope,
+          },
         ),
       ),
 
-    linkFileToEvent: organizationProcedure
-      .input(z.object({ fileId: z.string(), eventId: z.string() }))
+    moveFiles: organizationProcedure
+      .input(
+        z.object({
+          ids: idListSchema,
+          fromFolderId: z.string().nullable(),
+          toFolderId: z.string().nullable(),
+        }),
+      )
       .mutation(({ ctx, input }) =>
-        linkFileToEvent(
+        moveFiles(
           {
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-            findFileByIdQuery,
-            linkFileToEventCommand,
+            findFolderByIdQuery,
+            moveFilesCommand,
           },
           { ...input, scope: ctx.organizationScope },
         ),
@@ -420,15 +427,35 @@ export const makeDriveRouter = () =>
 
     deleteFolder: organizationProcedure
       .input(z.object({ id: z.string() }))
-      .mutation(({ ctx, input }) =>
-        deleteFolder(
+      .mutation(async ({ ctx, input }) => {
+        const failures = await deleteFolder(
           {
             db: ctx.db,
             s3Storage: ctx.s3Storage,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
+            findFolderByIdQuery,
             deleteFolderCascadeCommand,
           },
           { id: input.id, scope: ctx.organizationScope },
+        );
+        for (const failure of failures) {
+          ctx.logger.error(
+            { ...failure, folderId: input.id },
+            "Failed to delete S3 object during folder deletion",
+          );
+        }
+      }),
+
+    previewFolderDeletion: organizationProcedure
+      .input(z.object({ ids: idListSchema }))
+      .mutation(({ ctx, input }) =>
+        previewFolderDeletion(
+          {
+            db: ctx.db,
+            userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
+            previewFolderDeletionQuery,
+          },
+          { ids: input.ids, scope: ctx.organizationScope },
         ),
       ),
 

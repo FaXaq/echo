@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { SongFileRecord } from "@echo/modules/drive/domain";
-import { selectDefaultSongFile } from "./index.js";
+import { selectDefaultSongFile, type SongFileRecord } from "./index.js";
 
 function makeFile(overrides: Partial<SongFileRecord> = {}): SongFileRecord {
   return {
     id: "file-1",
-    eventId: null,
-    eventTitle: null,
-    folderId: null,
     organizationId: "org-1",
     uploadedBy: "user-1",
     uploadedByName: "Test User",
@@ -24,8 +20,8 @@ function makeFile(overrides: Partial<SongFileRecord> = {}): SongFileRecord {
     status: "uploaded",
     createdAt: new Date("2026-01-01"),
     updatedAt: null,
-    role: null,
-    version: null,
+    role: "demo",
+    version: 1,
     linkedAt: new Date("2026-01-01"),
     linkedBy: "user-1",
     ...overrides,

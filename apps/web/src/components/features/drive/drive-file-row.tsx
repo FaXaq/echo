@@ -1,27 +1,22 @@
 import { useLingui } from "@lingui/react/macro";
+import { RowActionItems, type RowAction } from "./drive-row-action-items";
 import { SelectionActionItems, type SelectionActions } from "./drive-selection-action-items";
-import { Link } from "@tanstack/react-router";
 import { useDraggable } from "@dnd-kit/react";
 import {
-  Calendar as CalendarIcon,
-  CalendarPlus,
+  Copy,
   Download,
+  FolderMinus,
+  FolderPlus,
   Info,
   MoreVertical,
   Pen,
   Trash,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuTrigger,
-} from "@/components/ui/context-menu";
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/components/ui/context-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -34,13 +29,14 @@ import { type DragData, KIND_ICON, formatDate } from "./drive-item-utils";
 
 export function FileRow({
   file,
-  projectSlug,
   selected,
   selectionCount,
   onToggleSelect,
   onContextMenuTrigger,
   onRename,
-  onAssignToEvent,
+  onCopy,
+  onAddToFolder,
+  onRemoveFromFolder,
   onShowDetails,
   onDelete,
   onDownload,
@@ -49,13 +45,14 @@ export function FileRow({
   selectionActions,
 }: {
   file: OrganizationFile;
-  projectSlug: string;
   selected: boolean;
   selectionCount: number;
   onToggleSelect: (event: React.MouseEvent) => void;
   onContextMenuTrigger: () => void;
   onRename: () => void;
-  onAssignToEvent: () => void;
+  onCopy: () => void;
+  onAddToFolder: () => void;
+  onRemoveFromFolder?: () => void;
   onShowDetails: () => void;
   onDelete: () => void;
   onDownload: () => void;
@@ -71,6 +68,17 @@ export function FileRow({
   });
   const showDragBadge = isDragging && selected && selectionCount > 1;
   const isBulkSelected = selected && selectionCount > 1;
+  const actions: RowAction[] = [
+    { icon: Download, label: t`Download`, onClick: onDownload },
+    { icon: Pen, label: t`Rename`, onClick: onRename },
+    { icon: Copy, label: t`Copy`, onClick: onCopy },
+    { icon: FolderPlus, label: t`Add to a folder`, onClick: onAddToFolder },
+    { icon: Info, label: t`Details`, onClick: onShowDetails },
+    ...(onRemoveFromFolder
+      ? [{ icon: FolderMinus, label: t`Remove from folder`, onClick: onRemoveFromFolder }]
+      : []),
+    { icon: Trash, label: t`Delete`, onClick: onDelete, variant: "destructive" },
+  ];
 
   return (
     <ContextMenu>
@@ -118,26 +126,13 @@ export function FileRow({
           </div>
         </TableCell>
         <TableCell>
-          {file.eventId && file.eventTitle && (
-            <Link
-              to="/projects/$projectSlug/calendar/$eventId"
-              params={{ projectSlug, eventId: file.eventId }}
-              onClick={(event) => event.stopPropagation()}
-              className="inline-flex max-w-full items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
-            >
-              <CalendarIcon className="size-3 shrink-0" />
-              <span className="truncate">{file.eventTitle}</span>
-            </Link>
-          )}
-        </TableCell>
-        <TableCell>
           <div className="flex items-center gap-2">
             <Avatar size="sm">
               <AvatarFallback className="text-[10px]">
                 {getInitials(file.uploadedByName)}
               </AvatarFallback>
             </Avatar>
-            <span className="text-sm">{file.uploadedByName}</span>
+            <span className="text-sm">{file.uploadedByName ?? t`Deleted user`}</span>
           </div>
         </TableCell>
         <TableCell className="text-muted-foreground">{formatDate(file.updatedAt)}</TableCell>
@@ -158,53 +153,8 @@ export function FileRow({
             >
               <MoreVertical />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDownload();
-                }}
-              >
-                <Download />
-                {t`Download`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onRename();
-                }}
-              >
-                <Pen />
-                {t`Rename`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onAssignToEvent();
-                }}
-              >
-                <CalendarPlus />
-                {t`Assign to event`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onShowDetails();
-                }}
-              >
-                <Info />
-                {t`Details`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                variant="destructive"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete();
-                }}
-              >
-                <Trash />
-                {t`Delete`}
-              </DropdownMenuItem>
+            <DropdownMenuContent align="end" className="w-max">
+              <RowActionItems menu="dropdown" actions={actions} />
             </DropdownMenuContent>
           </DropdownMenu>
         </TableCell>
@@ -213,28 +163,7 @@ export function FileRow({
         {isBulkSelected ? (
           <SelectionActionItems menu="context" actions={selectionActions} />
         ) : (
-          <>
-            <ContextMenuItem onClick={onDownload}>
-              <Download />
-              {t`Download`}
-            </ContextMenuItem>
-            <ContextMenuItem onClick={onRename}>
-              <Pen />
-              {t`Rename`}
-            </ContextMenuItem>
-            <ContextMenuItem onClick={onAssignToEvent}>
-              <CalendarPlus />
-              {t`Assign to event`}
-            </ContextMenuItem>
-            <ContextMenuItem onClick={onShowDetails}>
-              <Info />
-              {t`Details`}
-            </ContextMenuItem>
-            <ContextMenuItem variant="destructive" onClick={onDelete}>
-              <Trash />
-              {t`Delete`}
-            </ContextMenuItem>
-          </>
+          <RowActionItems menu="context" actions={actions} />
         )}
       </ContextMenuContent>
     </ContextMenu>

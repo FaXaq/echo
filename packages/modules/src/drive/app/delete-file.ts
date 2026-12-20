@@ -4,7 +4,7 @@ import type { CheckOrganizationPermission } from "@echo/modules/user/infrastruct
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 import type { DeleteFileByIdCommandPort, FindFileByIdQueryPort } from "../infrastructure/index.js";
 import type { S3StoragePort } from "@echo/adapters/s3-storage";
-import { fileObjectKeys } from "../domain/index.js";
+import { deleteFileObjects } from "./delete-file-objects.js";
 
 export async function deleteFile(
   deps: {
@@ -15,7 +15,7 @@ export async function deleteFile(
     deleteFileByIdCommand: DeleteFileByIdCommandPort;
   },
   input: { id: string; scope: OrganizationScope },
-): Promise<void> {
+) {
   const { success } = await deps.userHasPermissionInOrganization({
     organizationId: input.scope.organizationId,
     permissions: { drive: ["delete"] },
@@ -25,6 +25,7 @@ export async function deleteFile(
   const file = await deps.findFileByIdQuery(deps.db, input.scope, { id: input.id });
   if (!file) throw notFound("File");
 
-  await Promise.all(fileObjectKeys(file).map((key) => deps.s3Storage.deleteObject(key)));
   await deps.deleteFileByIdCommand(deps.db, input.scope, { id: input.id });
+
+  return deleteFileObjects(deps.s3Storage, [file]);
 }

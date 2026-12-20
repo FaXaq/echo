@@ -2,7 +2,7 @@ import type { KyselyDB } from "@echo/db";
 import { forbidden } from "@echo/errors";
 import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import type { ListSongAudioVersionsQueryPort } from "@echo/modules/drive/infrastructure";
+import type { ListSongAudioVersionsQueryPort } from "@echo/modules/song/infrastructure";
 import { selectDefaultSongFile } from "@echo/modules/song/domain";
 import type { Playlist, PlaylistWithStats } from "../domain/index.js";
 import type { ListPlaylistsQueryPort } from "../infrastructure/list-playlists.query.port.js";

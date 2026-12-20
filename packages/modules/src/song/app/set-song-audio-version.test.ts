@@ -2,12 +2,9 @@ import { describe, expect, it } from "vitest";
 import { makeDbAdapter } from "@echo/db";
 import { ConflictError, ForbiddenError, NotFoundError } from "@echo/errors";
 import type { FileRecord } from "@echo/modules/drive/domain";
-import type {
-  FindFileByIdQueryPort,
-  SetSongFileRoleCommandPort,
-  SetSongFileRoleInput,
-} from "@echo/modules/drive/infrastructure";
+import type { FindFileByIdQueryPort } from "@echo/modules/drive/infrastructure";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
+import type { SetSongFileRoleCommandPort, SetSongFileRoleInput } from "../infrastructure/index.js";
 import { setSongAudioVersion } from "./set-song-audio-version.js";
 
 const scope = createOrganizationScope("org-1");
@@ -23,9 +20,6 @@ const { db } = makeDbAdapter({
 function makeFakeFile(overrides: Partial<FileRecord> = {}): FileRecord {
   return {
     id: "file-1",
-    eventId: null,
-    eventTitle: null,
-    folderId: null,
     organizationId: "org-1",
     uploadedBy: "user-1",
     uploadedByName: "Test User",

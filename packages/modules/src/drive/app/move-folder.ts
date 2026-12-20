@@ -29,6 +29,7 @@ export async function moveFolder(
 
   const folder = await deps.findFolderByIdQuery(deps.db, input.scope, { id: input.id });
   if (!folder) throw notFound("Folder");
+  if (folder.managed) throw conflict("This folder can't be moved");
 
   if (input.parentFolderId === input.id) {
     throw conflict("A folder cannot be moved into itself");
@@ -39,6 +40,7 @@ export async function moveFolder(
       id: input.parentFolderId,
     });
     if (!targetParent) throw notFound("Folder");
+    if (targetParent.managed) throw conflict("Folders can't be moved here");
 
     const descendantIds = await deps.findFolderDescendantIdsQuery(deps.db, input.scope, {
       id: input.id,
