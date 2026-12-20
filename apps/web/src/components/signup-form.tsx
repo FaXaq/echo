@@ -65,11 +65,11 @@ export function SignupForm({
   return (
     <form className={cn("flex flex-col gap-6", className)} onSubmit={handleSubmit(onSubmit)}>
       <FieldGroup>
-        <div className="flex flex-col items-center gap-1 text-center">
+        <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold">
             <Trans>Create an account</Trans>
           </h1>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <Trans>Fill in the details below to get started</Trans>
           </p>
         </div>

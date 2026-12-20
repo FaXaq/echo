@@ -44,11 +44,11 @@ export function ForgotPasswordForm({
   return (
     <form className={cn("flex flex-col gap-6", className)} onSubmit={handleSubmit(onSubmit)}>
       <FieldGroup>
-        <div className="flex flex-col items-center gap-1 text-center">
+        <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold">
             <Trans>Forgot your password?</Trans>
           </h1>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <Trans>Enter your email to receive a reset link</Trans>
           </p>
         </div>

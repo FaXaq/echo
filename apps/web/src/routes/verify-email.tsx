@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { AuthLayout } from "@/components/auth-layout";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { z } from "zod";
-import { EchoLogo } from "@/components/echo-logo";
 import { useLingui } from "@lingui/react/macro";
 import { VerifyEmailForm, type VerifyEmailFormValues } from "@/components/verify-email-form";
 import {
@@ -70,34 +70,16 @@ function VerifyEmailPage() {
   };
 
   return (
-    <div className="grid min-h-svh lg:grid-cols-2">
-      <div className="flex flex-col gap-4 p-6 md:p-10">
-        <div className="flex justify-center gap-2 md:justify-start">
-          <a href="/" className="flex items-center">
-            <EchoLogo className="h-6 w-auto" />
-          </a>
-        </div>
-        <div className="flex flex-1 items-center justify-center">
-          <div className="w-full max-w-xs">
-            <VerifyEmailForm
-              email={email ?? ""}
-              onSubmit={handleVerify}
-              onResend={handleResend}
-              isLoading={verifyEmailOtpMutation.isPending}
-              isResending={sendVerificationOtpMutation.isPending}
-              serverError={serverError}
-              serverSuccess={serverSuccess}
-            />
-          </div>
-        </div>
-      </div>
-      <div className="relative hidden bg-muted lg:block">
-        <img
-          src="/placeholder.svg"
-          alt="Image"
-          className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-        />
-      </div>
-    </div>
+    <AuthLayout>
+      <VerifyEmailForm
+        email={email ?? ""}
+        onSubmit={handleVerify}
+        onResend={handleResend}
+        isLoading={verifyEmailOtpMutation.isPending}
+        isResending={sendVerificationOtpMutation.isPending}
+        serverError={serverError}
+        serverSuccess={serverSuccess}
+      />
+    </AuthLayout>
   );
 }

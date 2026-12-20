@@ -1,8 +1,8 @@
 import { useState } from "react";
+import { AuthLayout } from "@/components/auth-layout";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { usePostHog } from "posthog-js/react";
 import { z } from "zod";
-import { EchoLogo } from "@/components/echo-logo";
 import { ResetPasswordForm, type ResetPasswordFormValues } from "@/components/reset-password-form";
 import { useResetPasswordMutation } from "@/services/resources/auth";
 
@@ -47,30 +47,12 @@ function ResetPasswordPage() {
   };
 
   return (
-    <div className="grid min-h-svh lg:grid-cols-2">
-      <div className="flex flex-col gap-4 p-6 md:p-10">
-        <div className="flex justify-center gap-2 md:justify-start">
-          <a href="/" className="flex items-center">
-            <EchoLogo className="h-6 w-auto" />
-          </a>
-        </div>
-        <div className="flex flex-1 items-center justify-center">
-          <div className="w-full max-w-xs">
-            <ResetPasswordForm
-              onSubmit={handleSubmit}
-              isLoading={resetPasswordMutation.isPending}
-              serverError={serverError}
-            />
-          </div>
-        </div>
-      </div>
-      <div className="relative hidden bg-muted lg:block">
-        <img
-          src="/placeholder.svg"
-          alt="Image"
-          className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-        />
-      </div>
-    </div>
+    <AuthLayout>
+      <ResetPasswordForm
+        onSubmit={handleSubmit}
+        isLoading={resetPasswordMutation.isPending}
+        serverError={serverError}
+      />
+    </AuthLayout>
   );
 }
