@@ -69,7 +69,7 @@ export function SignupForm({
           <h1 className="text-2xl font-bold">
             <Trans>Create an account</Trans>
           </h1>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <Trans>Fill in the details below to get started</Trans>
           </p>
         </div>

@@ -48,7 +48,7 @@ export function ForgotPasswordForm({
           <h1 className="text-2xl font-bold">
             <Trans>Forgot your password?</Trans>
           </h1>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <Trans>Enter your email to receive a reset link</Trans>
           </p>
         </div>

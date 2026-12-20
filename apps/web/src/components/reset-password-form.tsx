@@ -59,7 +59,7 @@ export function ResetPasswordForm({
           <h1 className="text-2xl font-bold">
             <Trans>Set a new password</Trans>
           </h1>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <Trans>Choose a strong password for your account</Trans>
           </p>
         </div>

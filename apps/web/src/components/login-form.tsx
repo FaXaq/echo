@@ -47,7 +47,7 @@ export function LoginForm({
           <h1 className="text-2xl font-bold">
             <Trans>Login to your account</Trans>
           </h1>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <Trans>Enter your email to login</Trans>
           </p>
         </div>

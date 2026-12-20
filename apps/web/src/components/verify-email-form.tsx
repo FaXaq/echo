@@ -54,7 +54,7 @@ export function VerifyEmailForm({
           <h1 className="text-2xl font-bold">
             <Trans>Verify your email</Trans>
           </h1>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <Trans>We've sent a one-time code to {email}</Trans>
           </p>
         </div>
