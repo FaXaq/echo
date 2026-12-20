@@ -1,3 +1,13 @@
+## [0.36.0](https://github.com/FaXaq/echo/compare/v0.35.0...v0.36.0) (2026-12-20)
+
+### ✨ Features
+
+* **web:** add the Echo logo ([#92](https://github.com/FaXaq/echo/issues/92)) ([2af8eea](https://github.com/FaXaq/echo/commit/2af8eea53953708380e0e3ddb4c9e7bbc343769d))
+
+### 🔧 Chores
+
+* **i18n:** drop line numbers from catalog references ([#90](https://github.com/FaXaq/echo/issues/90)) ([a71a5ad](https://github.com/FaXaq/echo/commit/a71a5ad3d57093264ffc1a1b20bba14e04582bd6))
+
 ## [0.35.0](https://github.com/FaXaq/echo/compare/v0.34.2...v0.35.0) (2026-12-20)
 
 ### ✨ Features
