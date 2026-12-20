@@ -1,16 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { makeDbAdapter } from "@echo/db";
-import { ForbiddenError } from "@echo/errors";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
-import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { InsertSongCommandPort } from "../infrastructure/insert-song.command.port.js";
 import type { Song } from "../domain/index.js";
 import { createSong } from "./create-song.js";
 
 const scope = createOrganizationScope("org-1");
-
-const allow: CheckOrganizationPermission = async () => ({ success: true, error: null, role: null });
-const deny: CheckOrganizationPermission = async () => ({ success: false, error: null, role: null });
 
 const { db } = makeDbAdapter({
   host: "localhost",
@@ -49,7 +44,7 @@ describe("createSong", () => {
     };
 
     const result = await createSong(
-      { db, userHasPermissionInOrganization: allow, insertSongCommand },
+      { db, insertSongCommand },
       { scope, userId: "user-1", title: "Yesterday" },
     );
 
@@ -75,7 +70,7 @@ describe("createSong", () => {
     };
 
     await createSong(
-      { db, userHasPermissionInOrganization: allow, insertSongCommand },
+      { db, insertSongCommand },
       {
         scope,
         userId: "user-1",
@@ -98,18 +93,5 @@ describe("createSong", () => {
         type: "cover",
       },
     ]);
-  });
-
-  it("rejects a member without song:create permission", async () => {
-    const insertSongCommand: InsertSongCommandPort = async () => {
-      throw new Error("should not be called");
-    };
-
-    await expect(
-      createSong(
-        { db, userHasPermissionInOrganization: deny, insertSongCommand },
-        { scope, userId: "user-1", title: "Yesterday" },
-      ),
-    ).rejects.toBeInstanceOf(ForbiddenError);
   });
 });

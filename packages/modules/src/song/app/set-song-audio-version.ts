@@ -23,9 +23,9 @@ export async function setSongAudioVersion(
 ): Promise<void> {
   const { success } = await deps.userHasPermissionInOrganization({
     organizationId: input.scope.organizationId,
-    permissions: { drive: ["update"], song: ["update"] },
+    permissions: { drive: ["update"] },
   });
-  if (!success) throw forbidden({ entity: "Song", action: "update" });
+  if (!success) throw forbidden({ entity: "File", action: "update" });
 
   const file = await deps.findFileByIdQuery(deps.db, input.scope, { id: input.fileId });
   if (!file) throw notFound("File");

@@ -14,9 +14,9 @@ export async function clearSongAudioVersion(
 ): Promise<void> {
   const { success } = await deps.userHasPermissionInOrganization({
     organizationId: input.scope.organizationId,
-    permissions: { drive: ["update"], song: ["update"] },
+    permissions: { drive: ["update"] },
   });
-  if (!success) throw forbidden({ entity: "Song", action: "update" });
+  if (!success) throw forbidden({ entity: "File", action: "update" });
 
   const cleared = await deps.clearSongFileRoleCommand(deps.db, input.scope, {
     songId: input.songId,

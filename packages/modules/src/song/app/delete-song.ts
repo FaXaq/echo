@@ -17,9 +17,9 @@ export async function deleteSong(
 ) {
   const { success } = await deps.userHasPermissionInOrganization({
     organizationId: input.scope.organizationId,
-    permissions: { drive: ["delete"], song: ["delete"] },
+    permissions: { drive: ["delete"] },
   });
-  if (!success) throw forbidden({ entity: "Song", action: "delete" });
+  if (!success) throw forbidden({ entity: "File", action: "delete" });
 
   const result = await deps.deleteSongCommand(deps.db, input.scope, { id: input.id });
   if (!result) throw notFound("Song");

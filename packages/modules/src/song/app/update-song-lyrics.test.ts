@@ -1,16 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { makeDbAdapter } from "@echo/db";
-import { ForbiddenError, NotFoundError } from "@echo/errors";
+import { NotFoundError } from "@echo/errors";
 import { createOrganizationScope } from "@echo/modules/shared/domain";
-import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
 import type { UpdateSongLyricsCommandPort } from "../infrastructure/update-song-lyrics.command.port.js";
 import type { Song } from "../domain/index.js";
 import { updateSongLyrics } from "./update-song-lyrics.js";
 
 const scope = createOrganizationScope("org-1");
-
-const allow: CheckOrganizationPermission = async () => ({ success: true, error: null, role: null });
-const deny: CheckOrganizationPermission = async () => ({ success: false, error: null, role: null });
 
 const { db } = makeDbAdapter({
   host: "localhost",
@@ -45,7 +41,7 @@ describe("updateSongLyrics", () => {
 
     await expect(
       updateSongLyrics(
-        { db, userHasPermissionInOrganization: allow, updateSongLyricsCommand },
+        { db, updateSongLyricsCommand },
         { id: "missing", scope, userId: "user-1", lyrics: "# Verse" },
       ),
     ).rejects.toBeInstanceOf(NotFoundError);
@@ -59,24 +55,11 @@ describe("updateSongLyrics", () => {
     };
 
     const result = await updateSongLyrics(
-      { db, userHasPermissionInOrganization: allow, updateSongLyricsCommand },
+      { db, updateSongLyricsCommand },
       { id: "song-1", scope, userId: "user-1", lyrics: "# Verse 1" },
     );
 
     expect(received).toEqual({ id: "song-1", userId: "user-1", lyrics: "# Verse 1" });
     expect(result.lyrics).toBe("# Verse 1");
-  });
-
-  it("rejects a member without song:update permission", async () => {
-    const updateSongLyricsCommand: UpdateSongLyricsCommandPort = async () => {
-      throw new Error("should not be called");
-    };
-
-    await expect(
-      updateSongLyrics(
-        { db, userHasPermissionInOrganization: deny, updateSongLyricsCommand },
-        { id: "song-1", scope, userId: "user-1", lyrics: null },
-      ),
-    ).rejects.toBeInstanceOf(ForbiddenError);
   });
 });

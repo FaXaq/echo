@@ -1,16 +1,11 @@
 import type { KyselyDB } from "@echo/db";
-import { forbidden, notFound } from "@echo/errors";
-import type { CheckOrganizationPermission } from "@echo/modules/user/infrastructure";
+import { notFound } from "@echo/errors";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 import type { Song, SongType } from "../domain/index.js";
 import type { UpdateSongCommandPort } from "../infrastructure/update-song.command.port.js";
 
 export async function updateSong(
-  deps: {
-    db: KyselyDB;
-    userHasPermissionInOrganization: CheckOrganizationPermission;
-    updateSongCommand: UpdateSongCommandPort;
-  },
+  deps: { db: KyselyDB; updateSongCommand: UpdateSongCommandPort },
   input: {
     id: string;
     scope: OrganizationScope;
@@ -22,12 +17,6 @@ export async function updateSong(
     type?: SongType | null;
   },
 ): Promise<Song> {
-  const { success } = await deps.userHasPermissionInOrganization({
-    organizationId: input.scope.organizationId,
-    permissions: { song: ["update"] },
-  });
-  if (!success) throw forbidden({ entity: "Song", action: "update" });
-
   const updated = await deps.updateSongCommand(deps.db, input.scope, {
     id: input.id,
     userId: input.userId,

@@ -85,26 +85,20 @@ export const makeSongRouter = () =>
         ),
       ),
 
-    createSong: organizationProcedure.input(z.object(songInput)).mutation(({ ctx, input }) =>
-      createSong(
-        {
-          db: ctx.db,
-          userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-          insertSongCommand,
-        },
-        { ...input, scope: ctx.organizationScope, userId: ctx.session.user.id },
+    createSong: organizationProcedure
+      .input(z.object(songInput))
+      .mutation(({ ctx, input }) =>
+        createSong(
+          { db: ctx.db, insertSongCommand },
+          { ...input, scope: ctx.organizationScope, userId: ctx.session.user.id },
+        ),
       ),
-    ),
 
     updateSong: organizationProcedure
       .input(z.object({ id: z.string(), ...songInput }))
       .mutation(({ ctx, input }) =>
         updateSong(
-          {
-            db: ctx.db,
-            userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-            updateSongCommand,
-          },
+          { db: ctx.db, updateSongCommand },
           { ...input, scope: ctx.organizationScope, userId: ctx.session.user.id },
         ),
       ),
@@ -113,11 +107,7 @@ export const makeSongRouter = () =>
       .input(z.object({ id: z.string(), lyrics: z.string().nullable() }))
       .mutation(({ ctx, input }) =>
         updateSongLyrics(
-          {
-            db: ctx.db,
-            userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
-            updateSongLyricsCommand,
-          },
+          { db: ctx.db, updateSongLyricsCommand },
           {
             id: input.id,
             scope: ctx.organizationScope,
