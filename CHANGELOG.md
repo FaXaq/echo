@@ -1,3 +1,9 @@
+## [0.37.0](https://github.com/FaXaq/echo/compare/v0.36.1...v0.37.0) (2026-12-20)
+
+### ✨ Features
+
+* **web:** float the auth forms on a card over an animated gradient ([#94](https://github.com/FaXaq/echo/issues/94)) ([18d7e50](https://github.com/FaXaq/echo/commit/18d7e5021b1b919c8d647a3a84591c9d085114f1))
+
 ## [0.36.1](https://github.com/FaXaq/echo/compare/v0.36.0...v0.36.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
