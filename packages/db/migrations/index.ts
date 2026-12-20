@@ -35,6 +35,7 @@ import * as migration_20261108200000 from "./20261108200000_add-has-thumbnail-to
 import * as migration_20261116180000 from "./20261116180000_file-size-bigint";
 import * as migration_20261202120000 from "./20261202120000_job-run";
 import * as migration_20261213120000 from "./20261213120000_keep-content-of-deleted-users";
+import * as migration_20261213180000 from "./20261213180000_drive-folders-as-provider";
 
 type Migration = {
   up: (db: Kysely<any>) => Promise<void>;
@@ -79,4 +80,5 @@ export const migrations: Migrations = {
   "20261116180000_file-size-bigint": migration_20261116180000,
   "20261202120000_job-run": migration_20261202120000,
   "20261213120000_keep-content-of-deleted-users": migration_20261213120000,
+  "20261213180000_drive-folders-as-provider": migration_20261213180000,
 };

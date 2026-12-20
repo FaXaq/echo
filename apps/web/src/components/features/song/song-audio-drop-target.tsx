@@ -4,7 +4,7 @@ import { useLingui } from "@lingui/react/macro";
 import { kindForMimeType } from "@echo/modules/drive/domain";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/ui/toast";
-import { useSongDestinationLabel } from "./song-upload-context";
+import { useSongUploadDestination } from "./use-song-upload-destination";
 import { useUploadFile } from "@/components/features/drive/use-upload-file";
 import { getSongDefaultAudioQueryOptions, type SongAudioVersion } from "@/services/resources/song";
 
@@ -27,7 +27,7 @@ export function SongAudioDropTarget({
   const queryClient = useQueryClient();
   const [isDragOver, setIsDragOver] = useState(false);
   const uploadMutation = useUploadFile();
-  const getDestinationLabel = useSongDestinationLabel(songId, organizationId);
+  const getDestination = useSongUploadDestination({ songId, organizationId });
 
   const handleDrop = async (event: React.DragEvent) => {
     event.preventDefault();
@@ -41,13 +41,15 @@ export function SongAudioDropTarget({
     const currentDefault = await queryClient
       .fetchQuery(getSongDefaultAudioQueryOptions({ songId, organizationId }))
       .catch(() => null);
-    uploadMutation.mutate({
-      songId,
-      organizationId,
-      file,
-      destinationLabel: getDestinationLabel(),
-      songAudioRole: roleForDroppedAudio(currentDefault),
-    });
+    try {
+      uploadMutation.mutate({
+        ...(await getDestination()),
+        file,
+        songAudio: { songId, role: roleForDroppedAudio(currentDefault) },
+      });
+    } catch {
+      toast.add({ type: "error", title: t`Upload failed` });
+    }
   };
 
   return (

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { useLingui } from "@lingui/react/macro";
-import { CalendarPlus, Download, Trash } from "lucide-react";
+import { Trans } from "@lingui/react/macro";
+import { Copy, Download, FolderMinus, FolderPlus, Trash } from "lucide-react";
 import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -8,8 +8,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 export type SelectionActions = {
   downloadDisabledReason: string | null;
   onDownload: () => void;
-  assignDisabledReason: string | null;
-  onAssignToEvent: () => void;
+  /** Set when the selection holds folders, which the actions below don't take. */
+  filesOnlyReason: string | null;
+  onCopy: () => void;
+  onAddToFolder: () => void;
+  onRemoveFromFolder?: () => void;
   deleteDisabledReason: string | null;
   onDelete: () => void;
   onClear: () => void;
@@ -23,7 +26,6 @@ export function SelectionActionItems({
   menu: "dropdown" | "context";
   actions: SelectionActions;
 }) {
-  const { t } = useLingui();
   const Item = menu === "context" ? ContextMenuItem : DropdownMenuItem;
   const Separator = menu === "context" ? ContextMenuSeparator : DropdownMenuSeparator;
 
@@ -53,28 +55,47 @@ export function SelectionActionItems({
         actions.onDownload,
         <>
           <Download />
-          {t`Download`}
+          <Trans>Download</Trans>
         </>,
       )}
       {action(
-        actions.assignDisabledReason,
-        actions.onAssignToEvent,
+        actions.filesOnlyReason,
+        actions.onCopy,
         <>
-          <CalendarPlus />
-          {t`Assign to event`}
+          <Copy />
+          <Trans>Copy</Trans>
         </>,
       )}
+      {action(
+        actions.filesOnlyReason,
+        actions.onAddToFolder,
+        <>
+          <FolderPlus />
+          <Trans>Add to a folder</Trans>
+        </>,
+      )}
+      {actions.onRemoveFromFolder &&
+        action(
+          actions.filesOnlyReason,
+          actions.onRemoveFromFolder,
+          <>
+            <FolderMinus />
+            <Trans>Remove from folder</Trans>
+          </>,
+        )}
       {action(
         actions.deleteDisabledReason,
         actions.onDelete,
         <>
           <Trash />
-          {t`Delete`}
+          <Trans>Delete</Trans>
         </>,
         "destructive",
       )}
       <Separator />
-      <Item onClick={actions.onClear}>{t`Clear selection`}</Item>
+      <Item onClick={actions.onClear}>
+        <Trans>Clear selection</Trans>
+      </Item>
     </>
   );
 }

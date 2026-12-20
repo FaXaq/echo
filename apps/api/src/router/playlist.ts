@@ -32,7 +32,7 @@ import {
   searchPlaylistsQueryFactory,
   listRecentPlaylistsQueryFactory,
 } from "@echo/modules/playlist/infrastructure";
-import { listSongAudioVersionsQueryFactory } from "@echo/modules/drive/infrastructure";
+import { listSongAudioVersionsQueryFactory } from "@echo/modules/song/infrastructure";
 
 const insertPlaylistCommand = insertPlaylistCommandFactory();
 const deletePlaylistCommand = deletePlaylistCommandFactory();

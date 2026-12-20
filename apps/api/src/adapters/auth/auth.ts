@@ -8,7 +8,12 @@ import {
   renderVerifyEmail,
 } from "@echo/modules/notification/infrastructure";
 import { deleteOrganizationFiles } from "@echo/modules/drive/app";
-import { listFilesByOrganizationQueryFactory } from "@echo/modules/drive/infrastructure";
+import {
+  createManagedRoots,
+  listFilesByOrganizationQueryFactory,
+} from "@echo/modules/drive/infrastructure";
+import { SONGS_FOLDER_NAME } from "@echo/modules/song/domain";
+import { EVENTS_FOLDER_NAME } from "@echo/modules/calendar/domain";
 import {
   createOrganizationCommandFactory,
   deleteOrganizationCommand,
@@ -87,6 +92,11 @@ const auth: ReturnType<typeof makeServerAuth> = makeServerAuth({
     } catch (error) {
       logger.error({ error }, "Failed to purge personal organization of deleted user");
     }
+  },
+  onOrganizationCreated: async (organization) => {
+    await createManagedRoots(db, createSystemOrganizationScope(organization.id), {
+      names: [SONGS_FOLDER_NAME, EVENTS_FOLDER_NAME],
+    });
   },
   onOrganizationDeleted: async (organization) => {
     const failures = await deleteOrganizationFiles(

@@ -69,6 +69,7 @@ export function makeFakeRepayment(overrides: Partial<Repayment> = {}): Repayment
 export function makeFakeCalendarEvent(overrides: Partial<CalendarEvent> = {}): CalendarEvent {
   return {
     id: "event-1",
+    folderId: "folder-1",
     title: "Gig",
     description: null,
     startDate: new Date("2026-10-10T18:00:00Z"),

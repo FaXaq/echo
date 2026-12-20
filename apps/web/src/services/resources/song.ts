@@ -1,9 +1,10 @@
 import { queryOptions, useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import type { RouterInputs, RouterOutputs } from "@echo/api/router";
 import { apiClient } from "@/services/api-client";
+import { key as driveKey } from "./drive";
 import { initResourceKey } from "./init-resource-key";
-import type { Role } from "@echo/modules/drive/domain";
-import { getSongFilesQueryOptions } from "./drive";
+import { getStorageQuotaQueryOptions } from "./plan";
+import type { SongFileRole } from "@echo/modules/song/domain";
 
 const { key, getResourceKey } = initResourceKey("song");
 
@@ -67,7 +68,7 @@ export function getSongDefaultAudioQueryOptions(opts: { songId: string; organiza
 
 export async function setSongAudioVersion(
   queryClient: QueryClient,
-  input: { songId: string; organizationId: string; fileId: string; role: Role },
+  input: { songId: string; organizationId: string; fileId: string; role: SongFileRole },
 ) {
   await apiClient.song.setAudioVersion.mutate(input);
   const { songId, organizationId } = input;
@@ -77,9 +78,6 @@ export async function setSongAudioVersion(
     }),
     queryClient.invalidateQueries({
       queryKey: getSongDefaultAudioQueryOptions({ songId, organizationId }).queryKey,
-    }),
-    queryClient.invalidateQueries({
-      queryKey: getSongFilesQueryOptions({ songId, organizationId }).queryKey,
     }),
   ]);
 }
@@ -98,7 +96,7 @@ export function useSetSongAudioVersionMutation({
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: { fileId: string; role: Role }) =>
+    mutationFn: (input: { fileId: string; role: SongFileRole }) =>
       setSongAudioVersion(queryClient, { songId, organizationId, ...input }),
     onSuccess,
     onError,
@@ -129,9 +127,6 @@ export function useClearSongAudioVersionMutation({
         queryClient.invalidateQueries({
           queryKey: getSongDefaultAudioQueryOptions({ songId, organizationId }).queryKey,
         }),
-        queryClient.invalidateQueries({
-          queryKey: getSongFilesQueryOptions({ songId, organizationId }).queryKey,
-        }),
       ]);
       onSuccess?.();
     },
@@ -146,7 +141,10 @@ export function useCreateSongMutation({ onSuccess }: { onSuccess?: (song: Song) 
   return useMutation({
     mutationFn: (input: CreateSongInput) => apiClient.song.createSong.mutate(input),
     onSuccess: async (result) => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey, refetchType: "none" }),
+      ]);
       onSuccess?.(result);
     },
   });
@@ -159,7 +157,10 @@ export function useUpdateSongMutation({ onSuccess }: { onSuccess?: (song: Song) 
   return useMutation({
     mutationFn: (input: UpdateSongInput) => apiClient.song.updateSong.mutate(input),
     onSuccess: async (result) => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey, refetchType: "none" }),
+      ]);
       onSuccess?.(result);
     },
   });
@@ -200,7 +201,13 @@ export function useDeleteSongMutation({
     mutationFn: (input: { id: string }) =>
       apiClient.song.deleteSong.mutate({ organizationId, ...input }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey, refetchType: "none" }),
+        queryClient.invalidateQueries({
+          queryKey: getStorageQuotaQueryOptions({ organizationId }).queryKey,
+        }),
+      ]);
       onSuccess?.();
     },
   });

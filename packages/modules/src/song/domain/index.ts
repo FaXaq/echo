@@ -1,11 +1,24 @@
 import { z } from "zod";
-import type { SongFileRecord } from "@echo/modules/drive/domain";
+import type { FileRecord } from "@echo/modules/drive/domain";
 
 export const songTypeSchema = z.enum(["original", "cover"]);
 export type SongType = z.infer<typeof songTypeSchema>;
 
+export const songFileRoleSchema = z.enum(["demo", "final"]);
+export type SongFileRole = z.infer<typeof songFileRoleSchema>;
+
+export type SongFileRecord = FileRecord & {
+  role: SongFileRole;
+  version: number | null;
+  linkedAt: Date;
+  linkedBy: string | null;
+};
+
+export const SONGS_FOLDER_NAME = "Songs";
+
 export type Song = {
   id: string;
+  folderId: string;
   title: string;
   artist: string | null;
   bpm: number | null;

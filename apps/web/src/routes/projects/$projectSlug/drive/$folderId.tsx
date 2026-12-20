@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
@@ -8,6 +9,7 @@ import {
   getFolderQueryOptions,
 } from "@/services/resources/drive";
 import { useSyncPageMeta } from "@/contexts/page-meta";
+import { folderDisplayName } from "@/lib/drive-folder-name";
 
 export const Route = createFileRoute("/projects/$projectSlug/drive/$folderId")({
   validateSearch: z.object({
@@ -19,6 +21,7 @@ export const Route = createFileRoute("/projects/$projectSlug/drive/$folderId")({
 });
 
 function RouteComponent() {
+  const { t } = useLingui();
   const { projectSlug, folderId } = Route.useParams();
   const { organizationId } = Route.useRouteContext();
   const search = Route.useSearch();
@@ -27,7 +30,8 @@ function RouteComponent() {
   const order = search.order ?? "asc";
   const pathname = Route.useMatch({ select: (match) => match.pathname });
   const { data: folder } = useQuery(getFolderQueryOptions({ id: folderId, organizationId }));
-  useSyncPageMeta(pathname, folder?.name, folder?.name);
+  const name = folder && folderDisplayName(t, folder);
+  useSyncPageMeta(pathname, name, name);
 
   return (
     <div className="flex h-full min-h-0 flex-col p-6">

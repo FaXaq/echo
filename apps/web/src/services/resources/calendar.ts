@@ -1,7 +1,9 @@
 import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { RouterInputs, RouterOutputs } from "@echo/api/router";
 import { apiClient } from "@/services/api-client";
+import { key as driveKey } from "./drive";
 import { initResourceKey } from "./init-resource-key";
+import { getStorageQuotaQueryOptions } from "./plan";
 
 const { key, getResourceKey } = initResourceKey("calendar");
 
@@ -50,7 +52,10 @@ export function useCreateEventMutation({
   return useMutation({
     mutationFn: (input: CreateEventInput) => apiClient.calendar.createEvent.mutate(input),
     onSuccess: async (result) => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey, refetchType: "none" }),
+      ]);
       onSuccess?.(result);
     },
   });
@@ -69,7 +74,10 @@ export function useUpdateEventMutation({
   return useMutation({
     mutationFn: (input: UpdateEventInput) => apiClient.calendar.updateEvent.mutate(input),
     onSuccess: async (result) => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey, refetchType: "none" }),
+      ]);
       onSuccess?.(result);
     },
     onError,
@@ -89,7 +97,13 @@ export function useDeleteEventMutation({
     mutationFn: (input: { id: string }) =>
       apiClient.calendar.deleteEvent.mutate({ organizationId, ...input }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: key });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: driveKey, refetchType: "none" }),
+        queryClient.invalidateQueries({
+          queryKey: getStorageQuotaQueryOptions({ organizationId }).queryKey,
+        }),
+      ]);
       onSuccess?.();
     },
   });

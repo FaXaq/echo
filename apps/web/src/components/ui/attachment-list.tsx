@@ -1,11 +1,13 @@
 import { useState, type ReactNode } from "react";
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
   AudioLines,
   Check,
   DownloadIcon,
   Info,
   FileWarning,
+  FolderMinus,
+  FolderPlus,
   ImageOff,
   ListChecks,
   MoreVertical,
@@ -18,7 +20,8 @@ import {
   Tag,
   Trash,
 } from "lucide-react";
-import type { FileKind, Role } from "@echo/modules/drive/domain";
+import type { FileKind } from "@echo/modules/drive/domain";
+import type { SongFileRole } from "@echo/modules/song/domain";
 import { Badge } from "@/components/ui/badge";
 import { AttachmentCarouselDialog } from "@/components/ui/attachment-carousel-dialog";
 import {
@@ -32,7 +35,6 @@ import {
 } from "@/components/ui/attachment";
 import { Button } from "@/components/ui/button";
 import { ListEmptyState } from "@/components/ui/list-empty-state";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { FilePreviewDialog } from "@/components/ui/file-preview-dialog";
 import {
   DropdownMenu,
@@ -69,7 +71,7 @@ export interface AttachmentFile {
   downloadUrl: string;
   previewUrl?: string | null;
   thumbnailUrl?: string | null;
-  role?: Role | null;
+  role?: SongFileRole | null;
   version?: number | null;
 }
 
@@ -100,7 +102,20 @@ const REVEAL_ACTIONS =
 const ROW_ACTIONS = `static pointer-fine:absolute pointer-fine:end-1 pointer-fine:top-1/2 pointer-fine:-translate-y-1/2 ${REVEAL_ACTIONS}`;
 const TILE_ACTIONS = `group-data-[orientation=vertical]/attachment:top-1 group-data-[orientation=vertical]/attachment:end-1 ${REVEAL_ACTIONS}`;
 
-export interface AttachmentListProps<F extends AttachmentFile> {
+interface AttachmentFileActions<F extends AttachmentFile> {
+  /** Says where onRemove and onRemoveSelected take the files out of, e.g. "Remove from song". */
+  removeLabel?: string;
+  onRemove?: (file: F) => void;
+  onDelete?: (file: F) => void;
+  onRename?: (file: F) => void;
+  onAddToFolder?: (file: F) => void;
+  onDownload?: (file: F) => void;
+  onShowDetails?: (file: F) => void;
+  onSetAudioRole?: (file: F, role: SongFileRole) => void;
+  onClearAudioRole?: (file: F) => void;
+}
+
+export interface AttachmentListProps<F extends AttachmentFile> extends AttachmentFileActions<F> {
   files: F[];
   pendingFiles?: PendingAttachment[];
   actions?: ReactNode;
@@ -108,15 +123,9 @@ export interface AttachmentListProps<F extends AttachmentFile> {
   playingFileId?: string;
   onSelect?: (file: F) => void;
   onUnselect?: (file: F) => void;
-  onDeleteSelected?: (files: F[]) => Promise<void>;
-  onDelete?: (file: F) => void;
-  onRename?: (file: F) => void;
-  onLinkToSong?: (file: F) => void;
-  onDownload?: (file: F) => void;
-  onShowDetails?: (file: F) => void;
+  onRemoveSelected?: (files: F[]) => void;
+  onDeleteSelected?: (files: F[]) => void;
   onPlayAudio?: (file: F) => void;
-  onSetAudioRole?: (file: F, role: Role) => void;
-  onClearAudioRole?: (file: F) => void;
   /** "list" shows every file in one compact list, "gallery" only images and videos as a bento grid. */
   view?: "tabs" | "list" | "gallery";
 }
@@ -149,6 +158,105 @@ function firstNonEmptyTab<F extends AttachmentFile>(
   );
 }
 
+function AttachmentMenuItems<F extends AttachmentFile>({
+  file,
+  selected,
+  onToggleSelect,
+  fileActions: {
+    removeLabel,
+    onRemove,
+    onDelete,
+    onRename,
+    onAddToFolder,
+    onDownload,
+    onShowDetails,
+    onSetAudioRole,
+    onClearAudioRole,
+  },
+}: {
+  file: F;
+  selected: boolean;
+  onToggleSelect: (file: F) => void;
+  fileActions: AttachmentFileActions<F>;
+}) {
+  const { t } = useLingui();
+
+  return (
+    <>
+      <DropdownMenuItem onClick={() => onToggleSelect(file)}>
+        {selected ? <SquareCheck /> : <Square />}
+        {selected ? t`Deselect` : t`Select`}
+      </DropdownMenuItem>
+      {(onRename ||
+        onAddToFolder ||
+        onDownload ||
+        onShowDetails ||
+        onRemove ||
+        onDelete ||
+        onSetAudioRole ||
+        onClearAudioRole) && <DropdownMenuSeparator />}
+      {onRename && (
+        <DropdownMenuItem onClick={() => onRename(file)}>
+          <Pen />
+          {t`Rename`}
+        </DropdownMenuItem>
+      )}
+      {onAddToFolder && (
+        <DropdownMenuItem onClick={() => onAddToFolder(file)}>
+          <FolderPlus />
+          {t`Add to a folder`}
+        </DropdownMenuItem>
+      )}
+      {onDownload && (
+        <DropdownMenuItem onClick={() => onDownload(file)}>
+          <DownloadIcon />
+          {t`Download`}
+        </DropdownMenuItem>
+      )}
+      {onShowDetails && (
+        <DropdownMenuItem onClick={() => onShowDetails(file)}>
+          <Info />
+          {t`Details`}
+        </DropdownMenuItem>
+      )}
+      {file.kind === "audio" && file.role && onClearAudioRole && (
+        <DropdownMenuItem onClick={() => onClearAudioRole(file)}>
+          <Tag />
+          {t`Remove role`}
+        </DropdownMenuItem>
+      )}
+      {file.kind === "audio" && !file.role && onSetAudioRole && (
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            <Tag />
+            {t`Define as`}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem onClick={() => onSetAudioRole(file, "demo")}>
+              {t`Latest demo`}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onSetAudioRole(file, "final")}>
+              {t`Latest final`}
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      )}
+      {onRemove && (
+        <DropdownMenuItem onClick={() => onRemove(file)}>
+          <FolderMinus />
+          {removeLabel}
+        </DropdownMenuItem>
+      )}
+      {onDelete && (
+        <DropdownMenuItem variant="destructive" onClick={() => onDelete(file)}>
+          <Trash />
+          {t`Delete`}
+        </DropdownMenuItem>
+      )}
+    </>
+  );
+}
+
 function AttachmentListItems<F extends AttachmentFile>({
   files,
   pendingFiles,
@@ -159,13 +267,7 @@ function AttachmentListItems<F extends AttachmentFile>({
   onToggleSelect,
   onOpen,
   onPlayAudio,
-  onRename,
-  onLinkToSong,
-  onDownload,
-  onShowDetails,
-  onDelete,
-  onSetAudioRole,
-  onClearAudioRole,
+  fileActions,
 }: {
   files: F[];
   pendingFiles: PendingAttachment[];
@@ -176,13 +278,7 @@ function AttachmentListItems<F extends AttachmentFile>({
   onToggleSelect: (file: F) => void;
   onOpen: (id: string) => void;
   onPlayAudio?: (file: F) => void;
-  onRename?: (file: F) => void;
-  onLinkToSong?: (file: F) => void;
-  onDownload?: (file: F) => void;
-  onShowDetails?: (file: F) => void;
-  onDelete?: (file: F) => void;
-  onSetAudioRole?: (file: F, role: Role) => void;
-  onClearAudioRole?: (file: F) => void;
+  fileActions: AttachmentFileActions<F>;
 }) {
   const { t } = useLingui();
   const [contextMenuId, setContextMenuId] = useState<string | null>(null);
@@ -300,78 +396,13 @@ function AttachmentListItems<F extends AttachmentFile>({
                   >
                     <MoreVertical />
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem onClick={() => onToggleSelect(file)}>
-                      {selected ? <SquareCheck /> : <Square />}
-                      {selected ? t`Deselect` : t`Select`}
-                    </DropdownMenuItem>
-                    {(onRename ||
-                      onLinkToSong ||
-                      onDownload ||
-                      onShowDetails ||
-                      onDelete ||
-                      onSetAudioRole ||
-                      onClearAudioRole) && <DropdownMenuSeparator />}
-                    {onRename && (
-                      <DropdownMenuItem
-                        onClick={() => {
-                          onRename(file);
-                        }}
-                      >
-                        <Pen />
-                        {t`Rename`}
-                      </DropdownMenuItem>
-                    )}
-                    {onLinkToSong && (
-                      <DropdownMenuItem onClick={() => onLinkToSong(file)}>
-                        <Music />
-                        {t`Link to a song`}
-                      </DropdownMenuItem>
-                    )}
-                    {onDownload && (
-                      <DropdownMenuItem
-                        onClick={() => {
-                          onDownload(file);
-                        }}
-                      >
-                        <DownloadIcon />
-                        {t`Download`}
-                      </DropdownMenuItem>
-                    )}
-                    {onShowDetails && (
-                      <DropdownMenuItem onClick={() => onShowDetails(file)}>
-                        <Info />
-                        {t`Details`}
-                      </DropdownMenuItem>
-                    )}
-                    {file.kind === "audio" && file.role && onClearAudioRole && (
-                      <DropdownMenuItem onClick={() => onClearAudioRole(file)}>
-                        <Tag />
-                        {t`Remove role`}
-                      </DropdownMenuItem>
-                    )}
-                    {file.kind === "audio" && !file.role && onSetAudioRole && (
-                      <DropdownMenuSub>
-                        <DropdownMenuSubTrigger>
-                          <Tag />
-                          {t`Define as`}
-                        </DropdownMenuSubTrigger>
-                        <DropdownMenuSubContent>
-                          <DropdownMenuItem onClick={() => onSetAudioRole(file, "demo")}>
-                            {t`Latest demo`}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => onSetAudioRole(file, "final")}>
-                            {t`Latest final`}
-                          </DropdownMenuItem>
-                        </DropdownMenuSubContent>
-                      </DropdownMenuSub>
-                    )}
-                    {onDelete && (
-                      <DropdownMenuItem variant="destructive" onClick={() => onDelete(file)}>
-                        <Trash />
-                        {t`Delete`}
-                      </DropdownMenuItem>
-                    )}
+                  <DropdownMenuContent align="end" className="w-max">
+                    <AttachmentMenuItems
+                      file={file}
+                      selected={selected}
+                      onToggleSelect={onToggleSelect}
+                      fileActions={fileActions}
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </AttachmentActions>
@@ -405,11 +436,7 @@ function AttachmentGalleryGrid<F extends AttachmentFile>({
   selectedIds,
   onToggleSelect,
   onOpen,
-  onRename,
-  onLinkToSong,
-  onDownload,
-  onShowDetails,
-  onDelete,
+  fileActions,
 }: {
   files: F[];
   pendingFiles: PendingAttachment[];
@@ -418,11 +445,7 @@ function AttachmentGalleryGrid<F extends AttachmentFile>({
   selectedIds: Set<string>;
   onToggleSelect: (file: F) => void;
   onOpen: (id: string) => void;
-  onRename?: (file: F) => void;
-  onLinkToSong?: (file: F) => void;
-  onDownload?: (file: F) => void;
-  onShowDetails?: (file: F) => void;
-  onDelete?: (file: F) => void;
+  fileActions: AttachmentFileActions<F>;
 }) {
   const { t } = useLingui();
   const [contextMenuId, setContextMenuId] = useState<string | null>(null);
@@ -538,52 +561,13 @@ function AttachmentGalleryGrid<F extends AttachmentFile>({
                   >
                     <MoreVertical />
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem onClick={() => onToggleSelect(file)}>
-                      {selected ? <SquareCheck /> : <Square />}
-                      {selected ? t`Deselect` : t`Select`}
-                    </DropdownMenuItem>
-                    {(onRename || onLinkToSong || onDownload || onShowDetails || onDelete) && (
-                      <DropdownMenuSeparator />
-                    )}
-                    {onRename && (
-                      <DropdownMenuItem
-                        onClick={() => {
-                          onRename(file);
-                        }}
-                      >
-                        <Pen />
-                        {t`Rename`}
-                      </DropdownMenuItem>
-                    )}
-                    {onLinkToSong && (
-                      <DropdownMenuItem onClick={() => onLinkToSong(file)}>
-                        <Music />
-                        {t`Link to a song`}
-                      </DropdownMenuItem>
-                    )}
-                    {onDownload && (
-                      <DropdownMenuItem
-                        onClick={() => {
-                          onDownload(file);
-                        }}
-                      >
-                        <DownloadIcon />
-                        {t`Download`}
-                      </DropdownMenuItem>
-                    )}
-                    {onShowDetails && (
-                      <DropdownMenuItem onClick={() => onShowDetails(file)}>
-                        <Info />
-                        {t`Details`}
-                      </DropdownMenuItem>
-                    )}
-                    {onDelete && (
-                      <DropdownMenuItem variant="destructive" onClick={() => onDelete(file)}>
-                        <Trash />
-                        {t`Delete`}
-                      </DropdownMenuItem>
-                    )}
+                  <DropdownMenuContent align="end" className="w-max">
+                    <AttachmentMenuItems
+                      file={file}
+                      selected={selected}
+                      onToggleSelect={onToggleSelect}
+                      fileActions={fileActions}
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </AttachmentActions>
@@ -597,47 +581,44 @@ function AttachmentGalleryGrid<F extends AttachmentFile>({
 
 function AttachmentSelectionMenu<F extends AttachmentFile>({
   files,
+  removeLabel,
+  onRemoveSelected,
   onDeleteSelected,
-}: {
-  files: F[];
-  onDeleteSelected: (files: F[]) => Promise<void>;
-}) {
+}: { files: F[] } & Pick<
+  AttachmentListProps<F>,
+  "removeLabel" | "onRemoveSelected" | "onDeleteSelected"
+>) {
   const { t } = useLingui();
-  const [confirmOpen, setConfirmOpen] = useState(false);
 
   return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              type="button"
-              variant="outline"
-              size="icon-sm"
-              aria-label={t`Actions for selected files`}
-            />
-          }
-        >
-          <ListChecks />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem variant="destructive" onClick={() => setConfirmOpen(true)}>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            aria-label={t`Actions for selected files`}
+          />
+        }
+      >
+        <ListChecks />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-max">
+        {onRemoveSelected && (
+          <DropdownMenuItem onClick={() => onRemoveSelected(files)}>
+            <FolderMinus />
+            {removeLabel}
+          </DropdownMenuItem>
+        )}
+        {onDeleteSelected && (
+          <DropdownMenuItem variant="destructive" onClick={() => onDeleteSelected(files)}>
             <Trash />
             {t`Delete`}
           </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      <ConfirmDialog
-        open={confirmOpen}
-        onOpenChange={setConfirmOpen}
-        variant="destructive"
-        title={<Plural value={files.length} one="Delete # file?" other="Delete # files?" />}
-        description={t`This will permanently delete the selected files. This action cannot be undone.`}
-        confirmLabel={t`Delete`}
-        onConfirm={() => onDeleteSelected(files)}
-      />
-    </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -649,16 +630,11 @@ export function AttachmentList<F extends AttachmentFile>({
   playingFileId,
   onSelect,
   onUnselect,
+  onRemoveSelected,
   onDeleteSelected,
-  onDelete,
-  onRename,
-  onLinkToSong,
-  onDownload,
-  onShowDetails,
   onPlayAudio,
-  onSetAudioRole,
-  onClearAudioRole,
   view = "tabs",
+  ...fileActions
 }: AttachmentListProps<F>) {
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [carouselIndex, setCarouselIndex] = useState<number | null>(null);
@@ -699,13 +675,7 @@ export function AttachmentList<F extends AttachmentFile>({
     onToggleSelect,
     onOpen: setPreviewId,
     onPlayAudio,
-    onRename,
-    onLinkToSong,
-    onDownload,
-    onShowDetails,
-    onDelete,
-    onSetAudioRole,
-    onClearAudioRole,
+    fileActions,
   };
 
   const galleryGrid = (
@@ -717,19 +687,20 @@ export function AttachmentList<F extends AttachmentFile>({
       selectedIds={selectedIds}
       onToggleSelect={onToggleSelect}
       onOpen={openGalleryPreview}
-      onRename={onRename}
-      onLinkToSong={onLinkToSong}
-      onDownload={onDownload}
-      onShowDetails={onShowDetails}
-      onDelete={onDelete}
+      fileActions={fileActions}
     />
   );
 
   const toolbar = (
     <div className="flex items-center gap-1.5">
       {actions}
-      {selectedFiles.length > 0 && onDeleteSelected && (
-        <AttachmentSelectionMenu files={selectedFiles} onDeleteSelected={onDeleteSelected} />
+      {selectedFiles.length > 0 && (onRemoveSelected || onDeleteSelected) && (
+        <AttachmentSelectionMenu
+          files={selectedFiles}
+          removeLabel={fileActions.removeLabel}
+          onRemoveSelected={onRemoveSelected}
+          onDeleteSelected={onDeleteSelected}
+        />
       )}
     </div>
   );
@@ -783,7 +754,7 @@ export function AttachmentList<F extends AttachmentFile>({
         failed={previewFile !== undefined && failedIds.has(previewFile.id)}
         onOpenChange={(open) => !open && setPreviewId(null)}
         onError={() => previewFile && markFailed(previewFile.id)}
-        onDownload={() => previewFile && onDownload?.(previewFile)}
+        onDownload={() => previewFile && fileActions.onDownload?.(previewFile)}
       />
 
       <AttachmentCarouselDialog

@@ -50,6 +50,7 @@ export interface CalendarEvent {
   created_by: string | null;
   description: string | null;
   end_date: Timestamp;
+  folder_id: string;
   id: string;
   organization_id: string;
   place_address: string | null;
@@ -103,9 +104,7 @@ export interface ExpenseShare {
 export interface File {
   created_at: Generated<Timestamp | null>;
   duration_seconds: number | null;
-  event_id: string | null;
   filename: string;
-  folder_id: string | null;
   has_thumbnail: Generated<boolean>;
   height: number | null;
   id: string;
@@ -124,10 +123,16 @@ export interface File {
 export interface Folder {
   created_at: Generated<Timestamp | null>;
   id: string;
+  managed: Generated<boolean>;
   name: string;
   organization_id: string;
   parent_folder_id: string | null;
   updated_at: Generated<Timestamp | null>;
+}
+
+export interface FolderFile {
+  file_id: string;
+  folder_id: string;
 }
 
 export interface Invitation {
@@ -266,6 +271,7 @@ export interface Song {
   bpm: number | null;
   created_at: Generated<Timestamp>;
   created_by: string | null;
+  folder_id: string;
   id: string;
   key: string | null;
   lyrics: string | null;
@@ -278,9 +284,10 @@ export interface Song {
 
 export interface SongFile {
   file_id: string;
+  folder_id: string;
   linked_at: Generated<Timestamp>;
   linked_by: string | null;
-  role: string | null;
+  role: string;
   song_id: string;
   version: number | null;
 }
@@ -320,6 +327,7 @@ export interface DB {
   expense_share: ExpenseShare;
   file: File;
   folder: Folder;
+  folder_file: FolderFile;
   invitation: Invitation;
   job_run: JobRun;
   member: Member;

@@ -1,7 +1,12 @@
 import { makeServerAuth } from "@echo/auth";
 import { makeS3Storage } from "@echo/adapters/s3-storage";
 import { deleteOrganizationFiles } from "@echo/modules/drive/app";
-import { listFilesByOrganizationQueryFactory } from "@echo/modules/drive/infrastructure";
+import {
+  createManagedRoots,
+  listFilesByOrganizationQueryFactory,
+} from "@echo/modules/drive/infrastructure";
+import { SONGS_FOLDER_NAME } from "@echo/modules/song/domain";
+import { EVENTS_FOLDER_NAME } from "@echo/modules/calendar/domain";
 import { createSystemOrganizationScope } from "@echo/modules/shared/domain";
 import {
   createOrganizationCommandFactory,
@@ -31,6 +36,11 @@ export const auth: ReturnType<typeof makeServerAuth> = makeServerAuth({
     } catch (error) {
       console.error("Failed to create personal organization for user", user.id, error);
     }
+  },
+  onOrganizationCreated: async (organization) => {
+    await createManagedRoots(db, createSystemOrganizationScope(organization.id), {
+      names: [SONGS_FOLDER_NAME, EVENTS_FOLDER_NAME],
+    });
   },
   onUserDeleted: async () => {
     const s3Storage = makeS3Storage(cliConfig.s3);

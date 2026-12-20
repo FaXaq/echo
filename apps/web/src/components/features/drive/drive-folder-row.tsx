@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
+import { RowActionItems, type RowAction } from "./drive-row-action-items";
 import { SelectionActionItems, type SelectionActions } from "./drive-selection-action-items";
 import { useDraggable, useDroppable } from "@dnd-kit/react";
 import {
+  ClipboardPaste,
   Download,
   FolderOpen,
   Folder as FolderIcon,
@@ -11,16 +13,10 @@ import {
   Trash,
   Upload,
 } from "lucide-react";
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuTrigger,
-} from "@/components/ui/context-menu";
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/components/ui/context-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -39,6 +35,7 @@ export function FolderRow({
   onRename,
   onDelete,
   onDownload,
+  onPaste,
   selectionActions,
   onOsFilesDropped,
 }: {
@@ -51,6 +48,7 @@ export function FolderRow({
   onRename: () => void;
   onDelete: () => void;
   onDownload: () => void;
+  onPaste?: () => void;
   selectionActions: SelectionActions;
   onOsFilesDropped: (dataTransfer: DataTransfer) => void;
 }) {
@@ -58,6 +56,7 @@ export function FolderRow({
   const { isDragging, ref: dragRef } = useDraggable<DragData>({
     id: `folder:${folder.id}`,
     data: { kind: "folder", id: folder.id },
+    disabled: folder.managed,
   });
   const { isDropTarget, ref: dropRef } = useDroppable<DragData>({
     id: `folder:${folder.id}`,
@@ -65,6 +64,17 @@ export function FolderRow({
   });
   const showDragBadge = isDragging && selected && selectionCount > 1;
   const isBulkSelected = selected && selectionCount > 1;
+  const editActions: RowAction[] = folder.managed
+    ? []
+    : [
+        { icon: Pen, label: t`Rename`, onClick: onRename },
+        { icon: Trash, label: t`Delete`, onClick: onDelete, variant: "destructive" },
+      ];
+  const actions: RowAction[] = [
+    { icon: Download, label: t`Download`, onClick: onDownload },
+    ...(onPaste ? [{ icon: ClipboardPaste, label: t`Paste here`, onClick: onPaste }] : []),
+    ...editActions,
+  ];
   const [isOsDropTarget, setIsOsDropTarget] = useState(false);
   const osDragDepthRef = useRef(0);
 
@@ -150,10 +160,9 @@ export function FolderRow({
             )}
           </div>
         </TableCell>
-        <TableCell />
-        <TableCell />
+        <TableCell className="text-muted-foreground">—</TableCell>
         <TableCell className="text-muted-foreground">{formatDate(folder.updatedAt)}</TableCell>
-        <TableCell />
+        <TableCell className="text-muted-foreground">—</TableCell>
         <TableCell>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -170,35 +179,8 @@ export function FolderRow({
             >
               <MoreVertical />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDownload();
-                }}
-              >
-                <Download />
-                {t`Download`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onRename();
-                }}
-              >
-                <Pen />
-                {t`Rename`}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                variant="destructive"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete();
-                }}
-              >
-                <Trash />
-                {t`Delete`}
-              </DropdownMenuItem>
+            <DropdownMenuContent align="end" className="w-max">
+              <RowActionItems menu="dropdown" actions={actions} />
             </DropdownMenuContent>
           </DropdownMenu>
         </TableCell>
@@ -207,20 +189,7 @@ export function FolderRow({
         {isBulkSelected ? (
           <SelectionActionItems menu="context" actions={selectionActions} />
         ) : (
-          <>
-            <ContextMenuItem onClick={onDownload}>
-              <Download />
-              {t`Download`}
-            </ContextMenuItem>
-            <ContextMenuItem onClick={onRename}>
-              <Pen />
-              {t`Rename`}
-            </ContextMenuItem>
-            <ContextMenuItem variant="destructive" onClick={onDelete}>
-              <Trash />
-              {t`Delete`}
-            </ContextMenuItem>
-          </>
+          <RowActionItems menu="context" actions={actions} />
         )}
       </ContextMenuContent>
     </ContextMenu>

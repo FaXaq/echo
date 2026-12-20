@@ -25,6 +25,7 @@ export async function updateEvent(
     description?: string | null;
     startDate: Date;
     endDate: Date;
+    timeZone: string;
     allDay?: boolean;
     color: EventColor;
     type?: EventType | null;
@@ -48,6 +49,7 @@ export async function updateEvent(
     description: input.description ?? null,
     startDate: input.startDate,
     endDate: input.endDate,
+    timeZone: input.timeZone,
     allDay: input.allDay ?? false,
     color: input.color,
     type: input.type ?? null,

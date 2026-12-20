@@ -10,7 +10,12 @@ import {
   listUpcomingEvents,
   getLastEvent,
 } from "@echo/modules/calendar/app";
-import { EVENT_COLORS, eventTypeSchema, type EventColor } from "@echo/modules/calendar/domain";
+import {
+  EVENT_COLORS,
+  eventTypeSchema,
+  isTimeZone,
+  type EventColor,
+} from "@echo/modules/calendar/domain";
 import {
   insertCalendarEventCommandFactory,
   updateCalendarEventCommandFactory,
@@ -21,10 +26,6 @@ import {
   listUpcomingCalendarEventsQueryFactory,
   findLastCalendarEventQueryFactory,
 } from "@echo/modules/calendar/infrastructure";
-import {
-  findOrphanedFilesForEventQueryFactory,
-  deleteFileByIdCommandFactory,
-} from "@echo/modules/drive/infrastructure";
 
 const colorSchema = z.enum(EVENT_COLORS as [EventColor, ...EventColor[]]);
 
@@ -33,6 +34,7 @@ const eventInput = {
   description: z.string().optional(),
   startDate: z.coerce.date(),
   endDate: z.coerce.date(),
+  timeZone: z.string().refine(isTimeZone),
   allDay: z.boolean().optional(),
   color: colorSchema,
   type: eventTypeSchema.nullable().optional(),
@@ -53,8 +55,6 @@ const deleteCalendarEventCommand = deleteCalendarEventCommandFactory();
 const listCalendarEventsQuery = listCalendarEventsQueryFactory();
 const searchCalendarEventsQuery = searchCalendarEventsQueryFactory();
 const getCalendarEventById = getCalendarEventByIdFactory();
-const findOrphanedFilesForEventQuery = findOrphanedFilesForEventQueryFactory();
-const deleteFileByIdCommand = deleteFileByIdCommandFactory();
 
 const listUpcomingCalendarEventsQuery = listUpcomingCalendarEventsQueryFactory();
 const findLastCalendarEventQuery = findLastCalendarEventQueryFactory();
@@ -154,11 +154,9 @@ export const makeCalendarRouter = () =>
             db: ctx.db,
             userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             deleteCalendarEventCommand,
-            findOrphanedFilesForEventQuery,
-            deleteFileByIdCommand,
             s3Storage: ctx.s3Storage,
           },
-          { id: input.id, scope: ctx.organizationScope },
+          { ...input, scope: ctx.organizationScope },
         );
         for (const failure of failures) {
           ctx.logger.error(

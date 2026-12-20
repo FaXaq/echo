@@ -24,26 +24,26 @@ An Organization's storage usage against the limit its Plan allows: usage summed 
 _Avoid_: reading storage usage off `plan.overview` (removed; would drift from the quota endpoint, which is the one invalidated on file upload/delete)
 
 **Drive**:
-The Organization-wide view of all of an Organization's files, arranged into Folders. Distinct from an Event's or a Song's file list, each of which shows only files attached to that Event/Song regardless of which Folder (if any) they sit in — a file can be attached to an Event, any number of Songs (see Song File Link), and organized into a Folder all at the same time. Only the Event attachment and Song File Links protect a file from deletion: a file is deleted only once none remain, independent of whether it also sits in a Folder. Folder membership is a location, not a protecting attachment — it follows Folder's own (pre-existing, unrelated) deletion behavior.
+The storage provider of an Organization: its Files, arranged into Folders. It knows nothing about Songs, Events or any other domain element; an element that needs files owns a Folder and points to it (see ADR-0016). A File can be in several Folders. A File in none shows at Drive root, which is a normal state and never means it is an orphan. Removing a File from a Folder never destroys it; only deleting the File does, or deleting a Folder when the File is in no other.
 _Avoid_: File browser
 
 **Folder**:
-A named container for organizing an Organization's Drive files, nestable arbitrarily deep under other Folders. Scoped only to the Organization — a Folder has no Event or Song scoping, unlike `file`. The hierarchy root is implicit: a `null` parent (on a Folder) or a `null` folder (on a file) means "at Drive root," the same nullable-FK convention already used for `file.eventId`/`file.songId`.
+A named container for Files and other Folders, nestable arbitrarily deep, scoped only to the Organization. The hierarchy root is implicit: a `null` parent on a Folder, or no Folder at all for a File. Names are unique per parent, ignoring case. A Folder is **managed** when a domain element owns it (a Song's or an Event's Folder, and the "Songs" and "Events" Folders that hold them, created with the Organization): it can't be renamed, moved or deleted through the Drive, but users can add files and subfolders to it.
 _Avoid_: Directory
 
 **Duration**:
 A File's play length in whole seconds, stored on the file itself and populated only for `FileKind: "audio"` and `"video"` (`null` for image/document, and for audio/video files not yet computed — files uploaded before this existed). Captured client-side from the browser's native media decoding at upload time (`<audio>`/`<video>` element per kind) and trusted the same way `mimeType`/`sizeBytes` already are, not re-verified server-side. Distinct from the audio player's own live `durationchange` value, which is read fresh from whatever file is currently loaded into it and was never stored — Duration exists so a file's length is known before it's ever loaded into a player (e.g. in a file list or Song row).
 
 **Song**:
-An Organization-scoped creative work: title (required), and optional artist, BPM, musical key, markdown lyrics, and `'original' | 'cover'` type. Like an Event, a Song has its own file list, built from its Song File Links; a file can be attached to an Event and any number of Songs at the same time (see Drive), and deleting a Song only removes that Song's link — the file itself is deleted only once every link (Event or Song) is gone.
+An Organization-scoped creative work: title (required), and optional artist, BPM, musical key, markdown lyrics, and `'original' | 'cover'` type. Like an Event, a Song owns a managed Folder named after it, and its file list is the Files directly in that Folder. Renaming a Song renames its Folder. Deleting a Song deletes its Folder, and the Files that are in no other Folder.
 _Avoid_: Track
 
 **Song File Link**:
-The relation between a Song and a File (`song`/`file` join row), replacing a single `file.songId` FK now that a File can attach to more than one Song. Carries an optional Role and Version, plus who last changed either and when. Every file on a Song's file list has one, whether it's a plain attachment or also tagged with a Role. A file is attached first (plain, `role: null`) and tagged with a Role afterwards, from its own row's "Define as" menu — there is no upload-time role assignment.
-_Avoid_: uploading directly as demo/final (removed — tagging is a separate action from attaching)
+A demo/final tag on a File of a Song (`song_file` row): its Role and Version, plus who last changed them and when. A File in the Song's Folder without one is a plain attachment. Only Files directly in the Song's Folder can have one, and it disappears when the File leaves that Folder. A file is uploaded first and tagged with a Role afterwards, from its own row's "Define as" menu; dropping an audio file on a Song row does both.
+_Avoid_: attachment (being in the Folder is what attaches a File)
 
 **Role**:
-An optional tag on a Song File Link marking it `"demo"` or `"final"` — one Role per link, not a set. Distinct from `FileKind` (a file's media type — audio/video/image/document): Role is about which take of a Song's audio this is, not what kind of media it is. `null` means a plain attachment, same as any other file. Restricted to `FileKind: "audio"` links. Removable independently of the file itself via "Remove role," which reverts the link to a plain attachment (`role`/`version` both cleared) without deleting the file.
+The tag a Song File Link carries: `"demo"` or `"final"` — one Role per link, not a set. Distinct from `FileKind` (a file's media type — audio/video/image/document): Role is about which take of a Song's audio this is, not what kind of media it is. Restricted to `FileKind: "audio"`. Removable independently of the file itself via "Remove role," which deletes the link and leaves the file in the Song's Folder as a plain attachment.
 
 **Version**:
 A per-`(song, role)` incrementing counter stored on the Song File Link, assigned when a Role is set. Re-tagging a link with the Role it already holds is a no-op — the existing version is kept, not bumped — so repeatedly confirming "Latest final" on the same file doesn't burn version numbers.

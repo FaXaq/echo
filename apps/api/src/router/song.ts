@@ -14,7 +14,7 @@ import {
   getSongDefaultAudio,
   listRecentSongs,
 } from "@echo/modules/song/app";
-import { songTypeSchema } from "@echo/modules/song/domain";
+import { songFileRoleSchema, songTypeSchema } from "@echo/modules/song/domain";
 import {
   insertSongCommandFactory,
   updateSongCommandFactory,
@@ -24,15 +24,11 @@ import {
   getSongByIdQueryFactory,
   searchSongsQueryFactory,
   listRecentSongsQueryFactory,
-} from "@echo/modules/song/infrastructure";
-import {
-  findOrphanedFilesForSongQueryFactory,
-  deleteFileByIdCommandFactory,
-  findFileByIdQueryFactory,
   setSongFileRoleCommandFactory,
   clearSongFileRoleCommandFactory,
   listSongAudioVersionsQueryFactory,
-} from "@echo/modules/drive/infrastructure";
+} from "@echo/modules/song/infrastructure";
+import { findFileByIdQueryFactory } from "@echo/modules/drive/infrastructure";
 
 const songInput = {
   title: z.string().min(1, "Title is required"),
@@ -48,8 +44,6 @@ const updateSongLyricsCommand = updateSongLyricsCommandFactory();
 const deleteSongCommand = deleteSongCommandFactory();
 const listSongsQuery = listSongsQueryFactory();
 const getSongByIdQuery = getSongByIdQueryFactory();
-const findOrphanedFilesForSongQuery = findOrphanedFilesForSongQueryFactory();
-const deleteFileByIdCommand = deleteFileByIdCommandFactory();
 const searchSongsQuery = searchSongsQueryFactory();
 const findFileByIdQuery = findFileByIdQueryFactory();
 const setSongFileRoleCommand = setSongFileRoleCommandFactory();
@@ -130,11 +124,10 @@ export const makeSongRouter = () =>
           {
             db: ctx.db,
             deleteSongCommand,
-            findOrphanedFilesForSongQuery,
-            deleteFileByIdCommand,
+            userHasPermissionInOrganization: ctx.userHasPermissionInOrganization,
             s3Storage: ctx.s3Storage,
           },
-          { id: input.id, scope: ctx.organizationScope },
+          { ...input, scope: ctx.organizationScope },
         );
         for (const failure of failures) {
           ctx.logger.error(
@@ -173,7 +166,7 @@ export const makeSongRouter = () =>
       ),
 
     setAudioVersion: organizationProcedure
-      .input(z.object({ songId: z.string(), fileId: z.string(), role: z.enum(["demo", "final"]) }))
+      .input(z.object({ songId: z.string(), fileId: z.string(), role: songFileRoleSchema }))
       .mutation(({ ctx, input }) =>
         setSongAudioVersion(
           {

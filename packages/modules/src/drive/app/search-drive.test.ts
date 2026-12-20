@@ -36,8 +36,17 @@ describe("searchDrive", () => {
 
   it("returns matched folders and files with their location path", async () => {
     const searchDriveQuery: SearchDriveQueryPort = async () => ({
-      folders: [{ ...makeFakeFolderRecord({ name: "Demos" }), path: ["Songs"] }],
-      files: [{ ...makeFakeFileRecord({ id: "file-1" }), path: ["Songs", "Demos"] }],
+      folders: [
+        { ...makeFakeFolderRecord({ name: "Demos" }), path: ["Albums"], rootManaged: false },
+      ],
+      files: [
+        {
+          ...makeFakeFileRecord({ id: "file-1" }),
+          folderId: "folder-1",
+          path: ["Albums", "Demos"],
+          rootManaged: false,
+        },
+      ],
     });
 
     const result = await searchDrive(
@@ -45,9 +54,9 @@ describe("searchDrive", () => {
       { scope, query: "demo" },
     );
 
-    expect(result.folders).toEqual([expect.objectContaining({ name: "Demos", path: ["Songs"] })]);
+    expect(result.folders).toEqual([expect.objectContaining({ name: "Demos", path: ["Albums"] })]);
     expect(result.files).toEqual([
-      expect.objectContaining({ id: "file-1", path: ["Songs", "Demos"] }),
+      expect.objectContaining({ id: "file-1", path: ["Albums", "Demos"] }),
     ]);
   });
 });

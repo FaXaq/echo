@@ -39,6 +39,8 @@ export interface EventDetailProps {
   onShare: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  deleteSummary?: React.ReactNode;
+  deleteDisabled?: boolean;
   attachments: React.ReactNode;
   playlistsList?: React.ReactNode;
   addPlaylistPicker?: React.ReactNode;
@@ -55,6 +57,8 @@ export function EventDetail({
   onShare,
   onEdit,
   onDelete,
+  deleteSummary,
+  deleteDisabled = false,
   attachments,
   playlistsList,
   addPlaylistPicker,
@@ -234,12 +238,14 @@ export function EventDetail({
           <AlertDialogHeader>
             <AlertDialogTitle>{t`Delete event?`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t`This will permanently delete this event. This action cannot be undone.`}
+              {t`This will permanently delete this event and its folder. This action cannot be undone.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          {deleteSummary}
           <AlertDialogFooter>
             <AlertDialogCancel>{t`Cancel`}</AlertDialogCancel>
             <AlertDialogAction
+              disabled={deleteDisabled}
               onClick={() => {
                 setDeleteConfirmOpen(false);
                 onDelete();

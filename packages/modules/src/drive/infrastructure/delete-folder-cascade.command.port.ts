@@ -1,13 +1,12 @@
 import type { KyselyDB } from "@echo/db";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
+import type { DeletedFile } from "../domain/index.js";
 
 export type DeleteFolderCascadeInput = {
   id: string;
 };
 
-export type DeleteFolderCascadeResult = {
-  deletedFiles: { id: string; s3Key: string; mimeType: string }[];
-};
+export type DeleteFolderCascadeResult = { deletedFiles: DeletedFile[] };
 
 export type DeleteFolderCascadeCommandPort = (
   db: KyselyDB,

@@ -18,6 +18,7 @@ import * as expenseResource from "@/services/resources/expense";
 function makeEvent(): calendarResource.CalendarEvent {
   return {
     id: "event-1",
+    folderId: "folder-1",
     title: "Standup",
     description: null,
     startDate: "2026-08-03T09:00:00",
@@ -57,7 +58,7 @@ describe("SuspendedEventDetail", () => {
       makeEvent(),
     );
     client.setQueryData(
-      driveResource.getEventFilesQueryOptions({ eventId: "event-1", organizationId: "org-1" })
+      driveResource.getFolderFilesQueryOptions({ folderId: "folder-1", organizationId: "org-1" })
         .queryKey,
       [],
     );

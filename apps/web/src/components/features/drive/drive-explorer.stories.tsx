@@ -26,6 +26,7 @@ function makeFolder(overrides: Partial<Folder>): Folder {
     organizationId: "org-1",
     parentFolderId: null,
     name: "Demos",
+    managed: false,
     createdAt: "2026-08-02T09:30:00.000Z",
     updatedAt: "2026-08-02T09:30:00.000Z",
     ...overrides,
@@ -35,9 +36,6 @@ function makeFolder(overrides: Partial<Folder>): Folder {
 function makeFile(overrides: Partial<OrganizationFile>): OrganizationFile {
   return {
     id: Math.random().toString(36),
-    eventId: null,
-    eventTitle: null,
-    folderId: null,
     organizationId: "org-1",
     uploadedBy: "user-1",
     uploadedByName: "Jane Doe",
@@ -116,6 +114,7 @@ export const Root: Story = {
           folders: [
             makeFolder({ id: "folder-1", name: "Demos" }),
             makeFolder({ id: "folder-2", name: "Artwork" }),
+            makeFolder({ id: "folder-3", name: "Songs", managed: true }),
           ],
           files: [
             makeFile({ id: "file-1", filename: "setlist.pdf" }),

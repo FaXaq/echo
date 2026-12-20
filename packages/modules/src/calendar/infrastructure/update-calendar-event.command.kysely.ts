@@ -1,11 +1,21 @@
 import type { UpdateCalendarEventCommandPortFactory } from "./update-calendar-event.command.port.js";
+import { renameManagedFolder } from "@echo/modules/drive/infrastructure";
+import { eventFolderName } from "../domain/index.js";
 import { makeSelectCalendarEventByIdQuery } from "./common.js";
 import { toCalendarEvent } from "./map-calendar-event.js";
 
 export const updateCalendarEventCommandFactory: UpdateCalendarEventCommandPortFactory =
   () => async (db, scope, input) => {
     return db.transaction().execute(async (trx) => {
-      const updated = await trx
+      const event = await trx
+        .selectFrom("calendar_event")
+        .select(["title", "start_date", "folder_id"])
+        .where("id", "=", input.id)
+        .where("organization_id", "=", scope.organizationId)
+        .executeTakeFirst();
+      if (!event) return null;
+
+      await trx
         .updateTable("calendar_event")
         .set({
           title: input.title,
@@ -23,12 +33,16 @@ export const updateCalendarEventCommandFactory: UpdateCalendarEventCommandPortFa
           place_lng: input.place?.lng ?? null,
         })
         .where("id", "=", input.id)
-        .where("organization_id", "=", scope.organizationId)
-        .returning("id")
-        .executeTakeFirst();
-      if (!updated) return null;
+        .execute();
 
-      const row = await makeSelectCalendarEventByIdQuery(trx)(scope, updated.id);
+      if (input.title !== event.title || input.startDate.getTime() !== event.start_date.getTime()) {
+        await renameManagedFolder(trx, scope, {
+          id: event.folder_id,
+          name: eventFolderName(input),
+        });
+      }
+
+      const row = await makeSelectCalendarEventByIdQuery(trx)(scope, input.id);
 
       return toCalendarEvent(row);
     });
