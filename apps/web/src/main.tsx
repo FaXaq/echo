@@ -11,6 +11,8 @@ import { authClient } from "./lib/auth";
 import { queryClient } from "./lib/query-client";
 import { router } from "./router";
 
+window.addEventListener("vite:preloadError", () => window.location.reload());
+
 const rootElement = document.getElementById("root");
 
 if (!rootElement) {
