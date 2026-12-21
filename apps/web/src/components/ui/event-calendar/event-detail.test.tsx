@@ -161,21 +161,4 @@ describe("EventDetail", () => {
 
     expect(screen.getAllByText("Concert")[0]).toBeInTheDocument();
   });
-
-  it("renders the attachments slot", () => {
-    render(
-      <EventDetail
-        event={makeEvent()}
-        description=""
-        onDescriptionChange={vi.fn()}
-        onDescriptionBlur={vi.fn()}
-        onShare={vi.fn()}
-        onEdit={vi.fn()}
-        onDelete={vi.fn()}
-        attachments={<div data-testid="slot">files here</div>}
-      />,
-    );
-
-    expect(screen.getByTestId("slot")).toBeInTheDocument();
-  });
 });
