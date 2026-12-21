@@ -1,14 +1,20 @@
+import { useState } from "react";
+import { useHotkey } from "@tanstack/react-hotkeys";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { selfListOrganizations } from "@/services/resources/organization";
 import { getSessionQueryOptions } from "@/services/resources/session";
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar, SEARCH_HOTKEY } from "@/components/app-sidebar";
 import { AudioPlayerDockContainer } from "@/components/features/audio-player/audio-player-dock-container";
+import { CommandPalette } from "@/components/features/search/command-palette";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { UserMenu } from "@/components/user-menu";
 import { SessionProvider } from "@/hooks/use-session";
 import { DynamicBreadcrumb } from "@/routes/-dynamic-breadcrumb";
+
+const OPEN_DIALOG_SELECTOR =
+  '[data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="sheet-content"]';
 
 export const Route = createFileRoute("/projects/$projectSlug")({
   beforeLoad: async ({ params, context, location }) => {
@@ -27,14 +33,20 @@ export const Route = createFileRoute("/projects/$projectSlug")({
 });
 
 function RouteComponent() {
-  const { session } = Route.useRouteContext();
+  const { session, organizationId } = Route.useRouteContext();
   const { projectSlug } = Route.useParams();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useHotkey(SEARCH_HOTKEY, () => {
+    if (searchOpen) setSearchOpen(false);
+    else if (!document.querySelector(OPEN_DIALOG_SELECTOR)) setSearchOpen(true);
+  });
 
   return (
     <SessionProvider session={session}>
       <div className="h-screen flex flex-col">
         <SidebarProvider className="overflow-x-clip flex-1 min-h-0">
-          <AppSidebar />
+          <AppSidebar onSearch={() => setSearchOpen(true)} />
           <SidebarInset>
             <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
               <SidebarTrigger className="-ml-1" />
@@ -60,6 +72,12 @@ function RouteComponent() {
           </SidebarInset>
         </SidebarProvider>
         <AudioPlayerDockContainer />
+        <CommandPalette
+          open={searchOpen}
+          onOpenChange={setSearchOpen}
+          organizationId={organizationId}
+          projectSlug={projectSlug}
+        />
       </div>
     </SessionProvider>
   );

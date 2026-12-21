@@ -1,5 +1,10 @@
 import * as React from "react";
+import { formatForDisplay } from "@tanstack/react-hotkeys";
+import { Trans } from "@lingui/react/macro";
+import { Search } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { VersionSwitcher } from "@/components/version-switcher";
 import {
   Sidebar,
@@ -17,7 +22,12 @@ import {
 import { useNavigation } from "@/hooks/use-navigation";
 import { Link, useNavigate } from "@tanstack/react-router";
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export const SEARCH_HOTKEY = "Mod+K";
+
+export function AppSidebar({
+  onSearch,
+  ...props
+}: React.ComponentProps<typeof Sidebar> & { onSearch: () => void }) {
   const { orgOptions, activeOrganization, setActiveOrganization, navGroups } = useNavigation();
   const navigate = useNavigate();
   const { setOpenMobile } = useSidebar();
@@ -44,6 +54,23 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           onSelect={handleOrgSelect}
           onCreateNew={() => navigate({ to: "/projects/new" })}
         />
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full justify-start bg-background font-normal text-muted-foreground"
+          onClick={() => {
+            setOpenMobile(false);
+            onSearch();
+          }}
+        >
+          <Search data-icon="inline-start" />
+          <Trans>Search</Trans>
+          <KbdGroup className="ms-auto hidden md:inline-flex">
+            {formatForDisplay(SEARCH_HOTKEY, { parts: true }).map((key) => (
+              <Kbd key={key}>{key}</Kbd>
+            ))}
+          </KbdGroup>
+        </Button>
       </SidebarHeader>
       <SidebarContent>
         {navGroups.map((group) => (

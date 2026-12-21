@@ -36,3 +36,6 @@ export function getActiveMemberRoleQueryOptions(opts: { organizationId: string }
     staleTime: 5 * 60 * 1000,
   });
 }
+
+export const checkRolePermission: typeof authClient.organization.checkRolePermission = (input) =>
+  authClient.organization.checkRolePermission(input);
