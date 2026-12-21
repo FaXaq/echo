@@ -1,3 +1,9 @@
+## [0.38.0](https://github.com/FaXaq/echo/compare/v0.37.0...v0.38.0) (2026-12-21)
+
+### ✨ Features
+
+* add a command palette with global search ([#96](https://github.com/FaXaq/echo/issues/96)) ([f6b50a9](https://github.com/FaXaq/echo/commit/f6b50a96a869e7abdcccf50ff49777e117b783b9))
+
 ## [0.37.0](https://github.com/FaXaq/echo/compare/v0.36.1...v0.37.0) (2026-12-20)
 
 ### ✨ Features
