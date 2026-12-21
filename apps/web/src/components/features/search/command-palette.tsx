@@ -18,7 +18,6 @@ import {
 import {
   Command,
   CommandDialog,
-  CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -110,7 +109,9 @@ function CommandPaletteContent({
       ? t`Search failed`
       : !isSearchReady || !data
         ? t`Searching…`
-        : null;
+        : results.length === 0 && actions.length === 0
+          ? t`No matches`
+          : null;
 
   return (
     <Command shouldFilter={false}>
@@ -121,7 +122,6 @@ function CommandPaletteContent({
         placeholder={t`Search or create…`}
       />
       <CommandList>
-        {!status && <CommandEmpty>{t`No matches`}</CommandEmpty>}
         {actions.length > 0 && (
           <CommandGroup heading={t`Create`}>
             {actions.map((action) => (
@@ -152,12 +152,10 @@ function CommandPaletteContent({
             })}
           </CommandGroup>
         )}
-        {status && (
-          <p role="status" className="m-0 py-6 text-center text-sm">
-            {status}
-          </p>
-        )}
       </CommandList>
+      <p role="status" className={status ? "m-0 py-6 text-center text-sm" : "sr-only"}>
+        {status}
+      </p>
     </Command>
   );
 }

@@ -37,10 +37,14 @@ function RouteComponent() {
   const { projectSlug } = Route.useParams();
   const [searchOpen, setSearchOpen] = useState(false);
 
-  useHotkey(SEARCH_HOTKEY, () => {
-    if (searchOpen) setSearchOpen(false);
-    else if (!document.querySelector(OPEN_DIALOG_SELECTOR)) setSearchOpen(true);
-  });
+  useHotkey(
+    SEARCH_HOTKEY,
+    () => {
+      if (searchOpen) setSearchOpen(false);
+      else if (!document.querySelector(OPEN_DIALOG_SELECTOR)) setSearchOpen(true);
+    },
+    { requireReset: true },
+  );
 
   return (
     <SessionProvider session={session}>
