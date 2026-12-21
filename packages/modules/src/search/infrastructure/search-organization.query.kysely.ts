@@ -2,7 +2,7 @@ import type { KyselyDB } from "@echo/db";
 import { toFileKind, withFolderPath } from "@echo/modules/drive/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 import { sql, type NotNull } from "kysely";
-import type { SearchResult, SearchResultType } from "../domain/index.js";
+import type { SearchDateRange, SearchResult, SearchResultType } from "../domain/index.js";
 import { MATCH_RANK, matchRank } from "./match-rank.js";
 import type {
   SearchOrganizationQueryInput,
@@ -21,32 +21,15 @@ type Search = (
   input: SearchOrganizationQueryInput,
 ) => Promise<RankedResult[]>;
 
-const searchEvents: Search = async (db, scope, { query, dateRange }) => {
-  const rows = await db
+const distanceFromNow = sql`abs(extract(epoch from start_date - now()))`;
+
+const searchEventsByTitle = (db: KyselyDB, scope: OrganizationScope, query: string) =>
+  db
     .selectFrom((qb) =>
       qb
         .selectFrom("calendar_event")
         .select(["id", "title", "start_date", "end_date", "all_day"])
-        .select((eb) => {
-          const titleRank = matchRank(eb.ref("title"), query);
-          if (!dateRange) return titleRank.as("rank");
-
-          return eb
-            .case()
-            .when(
-              eb.and([
-                eb("start_date", "<", dateRange.to),
-                eb.or([
-                  eb("end_date", ">", dateRange.from),
-                  eb("start_date", ">=", dateRange.from),
-                ]),
-              ]),
-            )
-            .then(eb.lit(MATCH_RANK.exact))
-            .else(titleRank)
-            .end()
-            .as("rank");
-        })
+        .select((eb) => matchRank(eb.ref("title"), query).as("rank"))
         .where("organization_id", "=", scope.organizationId)
         .as("ranked"),
     )
@@ -54,11 +37,35 @@ const searchEvents: Search = async (db, scope, { query, dateRange }) => {
     .where("rank", "is not", null)
     .$narrowType<{ rank: NotNull }>()
     .orderBy("rank")
-    .orderBy(sql`abs(extract(epoch from start_date - now()))`)
+    .orderBy(distanceFromNow)
     .limit(RESULTS_PER_TYPE)
     .execute();
 
-  return rows.map((row) => ({
+const searchEventsByDate = (
+  db: KyselyDB,
+  scope: OrganizationScope,
+  { from, to }: SearchDateRange,
+) =>
+  db
+    .selectFrom("calendar_event")
+    .select(["id", "title", "start_date", "end_date", "all_day"])
+    .select((eb) => eb.lit(MATCH_RANK.exact).as("rank"))
+    .where("organization_id", "=", scope.organizationId)
+    .where("start_date", "<", to)
+    .where((eb) => eb.or([eb("end_date", ">", from), eb("start_date", ">=", from)]))
+    .orderBy(distanceFromNow)
+    .limit(RESULTS_PER_TYPE)
+    .execute();
+
+// Limited separately, so a busy month cannot hide an event named after it.
+const searchEvents: Search = async (db, scope, { query, dateRange }) => {
+  const [byDate, byTitle] = await Promise.all([
+    dateRange ? searchEventsByDate(db, scope, dateRange) : [],
+    searchEventsByTitle(db, scope, query),
+  ]);
+  const dateIds = new Set(byDate.map((row) => row.id));
+
+  return [...byDate, ...byTitle.filter((row) => !dateIds.has(row.id))].map((row) => ({
     rank: row.rank,
     result: {
       type: "event",
