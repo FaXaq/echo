@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { selfListOrganizations } from "@/services/resources/organization";
@@ -12,9 +12,6 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/s
 import { UserMenu } from "@/components/user-menu";
 import { SessionProvider } from "@/hooks/use-session";
 import { DynamicBreadcrumb } from "@/routes/-dynamic-breadcrumb";
-
-const OPEN_DIALOG_SELECTOR =
-  '[data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="sheet-content"]';
 
 export const Route = createFileRoute("/projects/$projectSlug")({
   beforeLoad: async ({ params, context, location }) => {
@@ -36,19 +33,22 @@ function RouteComponent() {
   const { session, organizationId } = Route.useRouteContext();
   const { projectSlug } = Route.useParams();
   const [searchOpen, setSearchOpen] = useState(false);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   useHotkey(
     SEARCH_HOTKEY,
     () => {
-      if (searchOpen) setSearchOpen(false);
-      else if (!document.querySelector(OPEN_DIALOG_SELECTOR)) setSearchOpen(true);
+      // Dialogs render outside the page and hold focus while open.
+      const focused = document.activeElement;
+      const isDialogOpen = focused !== document.body && !pageRef.current?.contains(focused);
+      if (searchOpen || !isDialogOpen) setSearchOpen(!searchOpen);
     },
     { requireReset: true },
   );
 
   return (
     <SessionProvider session={session}>
-      <div className="h-screen flex flex-col">
+      <div ref={pageRef} className="h-screen flex flex-col">
         <SidebarProvider className="overflow-x-clip flex-1 min-h-0">
           <AppSidebar onSearch={() => setSearchOpen(true)} />
           <SidebarInset>

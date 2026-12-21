@@ -15,6 +15,7 @@ import {
   Music,
   Plus,
 } from "lucide-react";
+import { match } from "ts-pattern";
 import {
   Command,
   CommandDialog,
@@ -103,15 +104,19 @@ function CommandPaletteContent({
     run();
   };
 
-  const status = !isSearchable
-    ? null
-    : isSearchReady && isError
-      ? t`Search failed`
-      : !isSearchReady || !data
-        ? t`Searching…`
-        : results.length === 0 && actions.length === 0
-          ? t`No matches`
-          : null;
+  const status = match({
+    isSearchable,
+    isSearchReady,
+    isError,
+    isLoaded: data !== undefined,
+    isEmpty: results.length === 0 && actions.length === 0,
+  })
+    .with({ isSearchable: false }, () => null)
+    .with({ isSearchReady: false }, () => t`Searching…`)
+    .with({ isError: true }, () => t`Search failed`)
+    .with({ isLoaded: false }, () => t`Searching…`)
+    .with({ isEmpty: true }, () => t`No matches`)
+    .otherwise(() => null);
 
   return (
     <Command shouldFilter={false}>

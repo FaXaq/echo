@@ -1,28 +1,19 @@
+import { locales } from "@echo/i18n";
 import dayjs from "dayjs";
 
-const MONTHS = [
-  ["janvier", "january"],
-  ["fevrier", "february"],
-  ["mars", "march"],
-  ["avril", "april"],
-  ["mai", "may"],
-  ["juin", "june"],
-  ["juillet", "july"],
-  ["aout", "august"],
-  ["septembre", "september"],
-  ["octobre", "october"],
-  ["novembre", "november"],
-  ["decembre", "december"],
-];
+const MONTHS = Array.from({ length: 12 }, (_, month) =>
+  locales.map((locale) =>
+    foldText(new Date(2026, month).toLocaleDateString(locale, { month: "long" })),
+  ),
+);
 
-const DAY_OFFSETS: Record<string, number> = {
-  "aujourd'hui": 0,
-  today: 0,
-  demain: 1,
-  tomorrow: 1,
-  hier: -1,
-  yesterday: -1,
-};
+// "yesterday", "today" and "tomorrow" in each language.
+const DAY_OFFSETS = new Map(
+  locales.flatMap((locale) => {
+    const relativeDays = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+    return [-1, 0, 1].map((offset) => [foldText(relativeDays.format(offset, "day")), offset]);
+  }),
+);
 
 // Wide enough to always reach a leap year for 29 February.
 const YEARS_AROUND_NOW = [0, -1, 1, -2, 2, -3, 3, -4, 4];
@@ -66,7 +57,7 @@ export function parseSearchDate(text: string, now = new Date()) {
   const query = foldText(text);
   const today = dayjs(now).startOf("day");
 
-  const offset = Object.hasOwn(DAY_OFFSETS, query) ? DAY_OFFSETS[query] : undefined;
+  const offset = DAY_OFFSETS.get(query);
   if (offset !== undefined) {
     const from = today.add(offset, "day");
     return { from: from.toDate(), to: from.add(1, "day").toDate() };
