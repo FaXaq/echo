@@ -1,31 +1,64 @@
-import { locales } from "@echo/i18n";
+import type { Locale } from "@echo/i18n";
+import { en, fr, ParsingComponents } from "chrono-node";
 import dayjs from "dayjs";
+import isoWeek from "dayjs/plugin/isoWeek";
 
-const MONTHS = Array.from({ length: 12 }, (_, month) =>
-  locales.map((locale) =>
-    foldText(new Date(2026, month).toLocaleDateString(locale, { month: "long" })),
-  ),
-);
+dayjs.extend(isoWeek);
 
-// "yesterday", "today" and "tomorrow" in each language.
-const DAY_OFFSETS = new Map(
-  locales.flatMap((locale) => {
-    const relativeDays = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-    return [-1, 0, 1].map((offset) => [foldText(relativeDays.format(offset, "day")), offset]);
-  }),
-);
-
-// Wide enough to always reach a leap year for 29 February.
-const YEARS_AROUND_NOW = [0, -1, 1, -2, 2, -3, 3, -4, 4];
-
-const DATE_FORMATS = [
-  /^(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})$/,
-  /^(?<day>\d{1,2})\/(?<month>\d{1,2})(?:\/(?<year>\d{4}))?$/,
-  /^(?<month>\d{1,2})\/(?<year>\d{4})$/,
-  /^(?<day>\d{1,2})(?:er)? (?<month>[a-z]+)(?: (?<year>\d{4}))?$/,
-  /^(?<month>[a-z]+) (?<day>\d{1,2})(?:,? (?<year>\d{4}))?$/,
-  /^(?<month>[a-z]+)(?: (?<year>\d{4}))?$/,
+const FRENCH_MONTHS = [
+  "janvier",
+  "f[ée]vrier",
+  "mars",
+  "avril",
+  "mai",
+  "juin",
+  "juillet",
+  "ao[ûu]t",
+  "septembre",
+  "octobre",
+  "novembre",
+  "d[ée]cembre",
 ];
+const FRENCH_MONTH = new RegExp(`^\\s*(${FRENCH_MONTHS.join("|")})(?:\\s+(\\d{4}))?\\s*$`, "i");
+
+// Chrono only reads French months after a day: this adds "mars" and "janvier 2027".
+const french = fr.casual.clone();
+french.parsers.push({
+  pattern: () => FRENCH_MONTH,
+  extract: (context, [, name, year]) => {
+    const month = FRENCH_MONTHS.findIndex((month) => new RegExp(month, "i").test(name)) + 1;
+    if (year) return context.createParsingComponents({ month, year: Number(year) }).imply("day", 1);
+
+    const { refDate } = context;
+    const yearsToClosest = Math.round((refDate.getMonth() + 1 - month) / 12);
+    return context
+      .createParsingComponents({ month })
+      .imply("day", 1)
+      .imply("year", refDate.getFullYear() + yearsToClosest);
+  },
+});
+
+// Chrono needs an article, and the accent of "année": this adds "mois prochain" and "annee derniere".
+french.parsers.push({
+  pattern: () =>
+    /^\s*(semaine|mois|ann[ée]e)\s+(prochaine?|suivante?|derni[èe]re?|pass[ée]e?)\s*$/i,
+  extract: ({ refDate }, [, unit, modifier]) => {
+    const [date] = fr.parse(`la ${unit.replace(/annee/i, "année")} ${modifier}`, refDate);
+    return date?.start instanceof ParsingComponents ? date.start : null;
+  },
+});
+
+french.parsers.push({
+  pattern: () => /^\s*(?:cette\s+(semaine|ann[ée]e)|ce\s+(mois))(?:[-\s]ci)?\s*$/i,
+  extract: ({ refDate }, [, weekOrYear, month]) => {
+    const thisYear = { year: refDate.getFullYear() };
+    const thisMonth = { ...thisYear, month: refDate.getMonth() + 1 };
+    if (month) return thisMonth;
+    return /semaine/i.test(weekOrYear) ? { ...thisMonth, day: refDate.getDate() } : thisYear;
+  },
+});
+
+const dateParsers = { en, fr: french };
 
 export function foldText(text: string) {
   return text
@@ -36,46 +69,25 @@ export function foldText(text: string) {
     .replace(/’/g, "'");
 }
 
-function toMonthIndex(month: string) {
-  return /^\d+$/.test(month)
-    ? Number(month) - 1
-    : MONTHS.findIndex((names) => names.includes(month));
-}
+/** The day, week, month or year named in the text, in local time. `to` is exclusive. */
+export function parseSearchDate(text: string, locale: Locale, now = new Date()) {
+  const [date] = dateParsers[locale].parse(text, now);
+  if (!date) return null;
 
-function toRange(year: number, month: number, day: number | null) {
-  const from = new Date(year, month, day ?? 1);
-  if (from.getMonth() !== month) return null;
-  return {
-    from,
-    to: dayjs(from)
-      .add(1, day === null ? "month" : "day")
-      .toDate(),
-  };
-}
+  const { start, end } = date;
 
-/** Local days covered by a French or English date. `to` is exclusive. */
-export function parseSearchDate(text: string, now = new Date()) {
-  const query = foldText(text);
-  const today = dayjs(now).startOf("day");
-
-  const offset = DAY_OFFSETS.get(query);
-  if (offset !== undefined) {
-    const from = today.add(offset, "day");
-    return { from: from.toDate(), to: from.add(1, "day").toDate() };
+  // Chrono reads "next week" as a single day, and "this week" as the Sunday before.
+  if (/semaine|week(?!-?end)/i.test(date.text) && !start.isCertain("weekday")) {
+    const monday = dayjs(start.isCertain("day") ? start.date() : now).startOf("isoWeek");
+    return { from: monday.toDate(), to: monday.add(1, "week").toDate() };
   }
 
-  const groups = DATE_FORMATS.map((format) => format.exec(query)?.groups).find(Boolean);
-  if (!groups?.month) return null;
-
-  const month = toMonthIndex(groups.month);
-  const day = groups.day ? Number(groups.day) : null;
-  if (month < 0 || month > 11) return null;
-  if (groups.year) return toRange(Number(groups.year), month, day);
-
-  const distanceToToday = (date: Date) => Math.abs(today.diff(date));
-  return (
-    YEARS_AROUND_NOW.map((years) => toRange(today.year() + years, month, day))
-      .filter((range) => range !== null)
-      .sort((a, b) => distanceToToday(a.from) - distanceToToday(b.from))[0] ?? null
-  );
+  const unit = (["day", "month", "year"] as const).find((unit) => start.isCertain(unit)) ?? "day";
+  return {
+    from: dayjs(start.date()).startOf(unit).toDate(),
+    to: dayjs((end ?? start).date())
+      .startOf(unit)
+      .add(1, unit)
+      .toDate(),
+  };
 }

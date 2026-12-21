@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
 import { useQueryErrorResetBoundary, useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { toLocale } from "@echo/i18n";
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
   CalendarDays,
@@ -208,13 +209,13 @@ function SearchResults({
   hasActions,
   onClose,
 }: SearchResultsProps) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const describeResult = useDescribeResult(projectSlug);
   const { data: results } = useSuspenseQuery(
     getOrganizationSearchQueryOptions({
       organizationId,
       query,
-      dateRange: parseSearchDate(query) ?? undefined,
+      dateRange: parseSearchDate(query, toLocale(i18n.locale)) ?? undefined,
     }),
   );
 
@@ -304,7 +305,7 @@ type ResultDescription = {
 };
 
 function useDescribeResult(projectSlug: string) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const navigate = useNavigate();
 
   const openFolder = (folderId: string | null) =>
