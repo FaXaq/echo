@@ -1,7 +1,7 @@
 import type { DB, KyselyDB } from "@echo/db";
 import { toFileKind, withFolderPath } from "@echo/modules/drive/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import { sql, type NotNull, type QueryCreator } from "kysely";
+import { expressionBuilder, sql, type NotNull, type QueryCreator } from "kysely";
 import type { SearchResult, SearchResultType } from "../domain/index.js";
 import { MATCH_RANK, matchRank } from "./match-rank.js";
 import type {
@@ -12,8 +12,9 @@ import type {
 const RESULTS_PER_SOURCE = 5;
 
 const distanceFromNow = sql<number | null>`abs(extract(epoch from start_date - now()))`;
-const noDistance = sql<number | null>`null::numeric`;
-const noFolder = sql<string | null>`null::text`;
+const eb = expressionBuilder<DB, never>();
+const noDistance = eb.cast<number | null>(eb.lit(null), "numeric");
+const noFolder = eb.cast<string | null>(eb.lit(null), "text");
 
 const selectCandidates = (
   db: QueryCreator<DB>,
