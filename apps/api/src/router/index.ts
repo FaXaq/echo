@@ -11,6 +11,7 @@ import { makePlaylistRouter } from "./playlist";
 import { makeOutreachRouter } from "./outreach";
 import { makeContactRouter } from "./contact";
 import { makeExpenseRouter } from "./expense";
+import { makeSearchRouter } from "./search";
 import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
 
 export const makeAppRouter = () =>
@@ -28,6 +29,7 @@ export const makeAppRouter = () =>
       outreach: makeOutreachRouter(),
       contact: makeContactRouter(),
       expense: makeExpenseRouter(),
+      search: makeSearchRouter(),
     }),
   );
 
