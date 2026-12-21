@@ -819,6 +819,10 @@ msgstr "Couldn't load playlists"
 msgid "Couldn't load repayments"
 msgstr "Couldn't load repayments"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Couldn't load search"
+msgstr "Couldn't load search"
+
 #: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx
 #: apps/web/src/components/features/song/suspended-song-list.tsx
 msgid "Couldn't load songs"
@@ -2419,6 +2423,7 @@ msgid "Results"
 msgstr "Results"
 
 #: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Retry"
 msgstr "Retry"
@@ -2914,6 +2919,10 @@ msgstr "Total"
 #: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "Total spent"
 msgstr "Total spent"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Try another name, or a date to find an event."
+msgstr "Try another name, or a date to find an event."
 
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 #: apps/web/src/components/ui/song/song-detail.tsx

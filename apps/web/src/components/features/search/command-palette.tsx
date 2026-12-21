@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
+import { useQueryErrorResetBoundary, useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
   CalendarDays,
   CalendarPlus,
@@ -14,8 +15,11 @@ import {
   ListPlus,
   Music,
   Plus,
+  RotateCw,
+  SearchX,
 } from "lucide-react";
 import { match } from "ts-pattern";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandDialog,
@@ -25,6 +29,8 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command";
+import { ListEmptyState } from "@/components/ui/list-empty-state";
+import { Skeleton } from "@/components/ui/skeleton";
 import { folderDisplayName, folderDisplayPath } from "@/lib/drive-folder-name";
 import { formatDriveSearchLocation } from "@/lib/drive-search";
 import { formatEventWhen } from "@/lib/event-format";
@@ -50,6 +56,10 @@ interface CommandPaletteProps {
   projectSlug: string;
 }
 
+type PaletteContentProps = Omit<CommandPaletteProps, "open" | "onOpenChange"> & {
+  onClose: () => void;
+};
+
 export function CommandPalette({ open, onOpenChange, ...props }: CommandPaletteProps) {
   const { t } = useLingui();
 
@@ -61,17 +71,37 @@ export function CommandPalette({ open, onOpenChange, ...props }: CommandPaletteP
       description={t`Search this project or create something`}
       className="sm:max-w-lg"
     >
-      <CommandPaletteContent {...props} onClose={() => onOpenChange(false)} />
+      <SuspendedPaletteContent {...props} onClose={() => onOpenChange(false)} />
     </CommandDialog>
   );
 }
 
-// Plain useQuery instead of Suspense: a search box has nothing to suspend on until text is typed.
-function CommandPaletteContent({
-  organizationId,
-  projectSlug,
-  onClose,
-}: Omit<CommandPaletteProps, "open" | "onOpenChange"> & { onClose: () => void }) {
+function SuspendedPaletteContent(props: PaletteContentProps) {
+  const { reset } = useQueryErrorResetBoundary();
+
+  return (
+    <ErrorBoundary FallbackComponent={PaletteError} onReset={reset}>
+      <Suspense fallback={<Skeleton className="m-2 h-8" />}>
+        <PaletteContent {...props} />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
+
+function PaletteError({ resetErrorBoundary }: FallbackProps) {
+  return (
+    <div role="alert" className="flex flex-col items-center gap-3 p-4">
+      <p className="m-0 text-sm text-destructive">
+        <Trans>Couldn't load search</Trans>
+      </p>
+      <Button size="sm" variant="outline" onClick={resetErrorBoundary}>
+        <Trans>Retry</Trans>
+      </Button>
+    </div>
+  );
+}
+
+function PaletteContent({ organizationId, projectSlug, onClose }: PaletteContentProps) {
   const { t } = useLingui();
   const [text, setText] = useState("");
   const query = text.trim();
@@ -82,45 +112,15 @@ function CommandPaletteContent({
     const timeout = setTimeout(() => setDebouncedQuery(query), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timeout);
   }, [query]);
-  const isSearchReady = isSearchable && debouncedQuery === query;
-
-  const { data, isError } = useQuery({
-    ...getOrganizationSearchQueryOptions({
-      organizationId,
-      query: debouncedQuery,
-      dateRange: parseSearchDate(debouncedQuery) ?? undefined,
-    }),
-    enabled: isSearchReady,
-  });
-  const results = isSearchReady ? (data ?? []) : [];
 
   const actions = useCreateActions({ organizationId, projectSlug }).filter((action) =>
     foldText(action.label).includes(foldText(query)),
   );
-  const describeResult = useDescribeResult(projectSlug);
-
-  const runAndClose = (run: () => void) => {
-    onClose();
-    run();
-  };
-
-  const status = match({
-    isSearchable,
-    isSearchReady,
-    isError,
-    isLoaded: data !== undefined,
-    isEmpty: results.length === 0 && actions.length === 0,
-  })
-    .with({ isSearchable: false }, () => null)
-    .with({ isSearchReady: false }, () => t`Searching…`)
-    .with({ isError: true }, () => t`Search failed`)
-    .with({ isLoaded: false }, () => t`Searching…`)
-    .with({ isEmpty: true }, () => t`No matches`)
-    .otherwise(() => null);
 
   return (
     <Command shouldFilter={false}>
       <CommandInput
+        autoFocus
         value={text}
         onValueChange={setText}
         maxLength={MAX_QUERY_LENGTH}
@@ -133,7 +133,10 @@ function CommandPaletteContent({
               <CommandItem
                 key={action.id}
                 value={`create:${action.id}`}
-                onSelect={() => runAndClose(action.run)}
+                onSelect={() => {
+                  onClose();
+                  action.run();
+                }}
               >
                 {action.icon}
                 {action.label}
@@ -141,27 +144,114 @@ function CommandPaletteContent({
             ))}
           </CommandGroup>
         )}
-        {results.length > 0 && (
-          <CommandGroup heading={t`Results`}>
-            {results.map((result) => {
-              const { id, icon, label, details, open } = describeResult(result);
-              return (
-                <CommandItem key={id} value={id} onSelect={() => runAndClose(open)}>
-                  {icon}
-                  <span className="truncate">{label}</span>
-                  <CommandShortcut className="max-w-1/2 shrink-0 truncate tracking-normal sm:max-w-2/3">
-                    {details.filter(Boolean).join(" · ")}
-                  </CommandShortcut>
-                </CommandItem>
-              );
-            })}
-          </CommandGroup>
-        )}
+        <div aria-live="polite">
+          {isSearchable &&
+            (debouncedQuery === query ? (
+              <SuspendedSearchResults
+                key={query}
+                organizationId={organizationId}
+                projectSlug={projectSlug}
+                query={query}
+                hasActions={actions.length > 0}
+                onClose={onClose}
+              />
+            ) : (
+              <Searching />
+            ))}
+        </div>
       </CommandList>
-      <p role="status" className={status ? "m-0 py-6 text-center text-sm" : "sr-only"}>
-        {status}
-      </p>
     </Command>
+  );
+}
+
+type SearchResultsProps = PaletteContentProps & { query: string; hasActions: boolean };
+
+function SuspendedSearchResults(props: SearchResultsProps) {
+  const { reset } = useQueryErrorResetBoundary();
+
+  return (
+    <ErrorBoundary FallbackComponent={SearchError} onReset={reset}>
+      <Suspense fallback={<Searching />}>
+        <SearchResults {...props} />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
+
+function Searching() {
+  return (
+    <p className="m-0 py-6 text-center text-sm">
+      <Trans>Searching…</Trans>
+    </p>
+  );
+}
+
+// Retry is an item, not a button: Command takes over the Enter key.
+function SearchError({ resetErrorBoundary }: FallbackProps) {
+  return (
+    <CommandGroup>
+      <p role="alert" className="m-0 py-3 text-center text-sm text-destructive">
+        <Trans>Search failed</Trans>
+      </p>
+      <CommandItem value="retry" onSelect={resetErrorBoundary}>
+        <RotateCw />
+        <Trans>Retry</Trans>
+      </CommandItem>
+    </CommandGroup>
+  );
+}
+
+function SearchResults({
+  organizationId,
+  projectSlug,
+  query,
+  hasActions,
+  onClose,
+}: SearchResultsProps) {
+  const { t } = useLingui();
+  const describeResult = useDescribeResult(projectSlug);
+  const { data: results } = useSuspenseQuery(
+    getOrganizationSearchQueryOptions({
+      organizationId,
+      query,
+      dateRange: parseSearchDate(query) ?? undefined,
+    }),
+  );
+
+  if (results.length === 0) {
+    if (hasActions) return null;
+    return (
+      <ListEmptyState
+        className="m-1 py-4"
+        icon={<SearchX />}
+        title={t`No matches`}
+        description={t`Try another name, or a date to find an event.`}
+      />
+    );
+  }
+
+  return (
+    <CommandGroup heading={t`Results`} aria-live="off">
+      {results.map((result) => {
+        const { id, icon, label, details, open } = describeResult(result);
+        return (
+          <CommandItem
+            key={id}
+            value={id}
+            onSelect={() => {
+              onClose();
+              open();
+            }}
+          >
+            {icon}
+            <span className="truncate">{label}</span>
+            <CommandShortcut className="max-w-1/2 shrink-0 truncate tracking-normal sm:max-w-2/3">
+              {details.filter(Boolean).join(" · ")}
+            </CommandShortcut>
+          </CommandItem>
+        );
+      })}
+    </CommandGroup>
   );
 }
 
@@ -174,10 +264,9 @@ function useCreateActions({
 }) {
   const { t } = useLingui();
   const navigate = useNavigate();
-  const { data: member } = useQuery(getActiveMemberRoleQueryOptions({ organizationId }));
-  if (!member) return [];
-
-  const { role } = member;
+  const {
+    data: { role },
+  } = useSuspenseQuery(getActiveMemberRoleQueryOptions({ organizationId }));
   const params = { projectSlug };
   const search = { create: true };
 
@@ -215,7 +304,7 @@ type ResultDescription = {
 };
 
 function useDescribeResult(projectSlug: string) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const navigate = useNavigate();
 
   const openFolder = (folderId: string | null) =>
@@ -226,62 +315,58 @@ function useDescribeResult(projectSlug: string) {
         })
       : navigate({ to: "/projects/$projectSlug/drive", params: { projectSlug } });
 
-  return (result: SearchResult): ResultDescription => {
+  return (result: SearchResult) => {
     const id = `${result.type}:${result.id}`;
 
-    switch (result.type) {
-      case "event":
-        return {
-          id,
-          icon: <CalendarDays />,
-          label: result.title,
-          details: [t`Event`, formatEventWhen(result, i18n.locale)],
-          open: () =>
-            navigate({
-              to: "/projects/$projectSlug/calendar/$eventId",
-              params: { projectSlug, eventId: result.id },
-            }),
-        };
-      case "song":
-        return {
-          id,
-          icon: <Music />,
-          label: result.title,
-          details: [t`Song`, result.artist],
-          open: () =>
-            navigate({
-              to: "/projects/$projectSlug/songs/$songId",
-              params: { projectSlug, songId: result.id },
-            }),
-        };
-      case "playlist":
-        return {
-          id,
-          icon: <ListMusic />,
-          label: result.title,
-          details: [t`Playlist`],
-          open: () =>
-            navigate({
-              to: "/projects/$projectSlug/playlists/$playlistId",
-              params: { projectSlug, playlistId: result.id },
-            }),
-        };
-      case "folder":
-        return {
-          id,
-          icon: <Folder />,
-          label: folderDisplayName(t, result),
-          details: [t`Folder`, formatDriveSearchLocation(folderDisplayPath(t, result))],
-          open: () => openFolder(result.id),
-        };
-      case "file":
-        return {
-          id: `${id}:${result.folderId}`,
-          icon: FILE_ICON[result.kind],
-          label: result.filename,
-          details: [t`File`, formatDriveSearchLocation(folderDisplayPath(t, result))],
-          open: () => openFolder(result.folderId),
-        };
-    }
+    return match(result)
+      .returnType<ResultDescription>()
+      .with({ type: "event" }, (event) => ({
+        id,
+        icon: <CalendarDays />,
+        label: event.title,
+        details: [t`Event`, formatEventWhen(event, i18n.locale)],
+        open: () =>
+          navigate({
+            to: "/projects/$projectSlug/calendar/$eventId",
+            params: { projectSlug, eventId: event.id },
+          }),
+      }))
+      .with({ type: "song" }, (song) => ({
+        id,
+        icon: <Music />,
+        label: song.title,
+        details: [t`Song`, song.artist],
+        open: () =>
+          navigate({
+            to: "/projects/$projectSlug/songs/$songId",
+            params: { projectSlug, songId: song.id },
+          }),
+      }))
+      .with({ type: "playlist" }, (playlist) => ({
+        id,
+        icon: <ListMusic />,
+        label: playlist.title,
+        details: [t`Playlist`],
+        open: () =>
+          navigate({
+            to: "/projects/$projectSlug/playlists/$playlistId",
+            params: { projectSlug, playlistId: playlist.id },
+          }),
+      }))
+      .with({ type: "folder" }, (folder) => ({
+        id,
+        icon: <Folder />,
+        label: folderDisplayName(t, folder),
+        details: [t`Folder`, formatDriveSearchLocation(folderDisplayPath(t, folder))],
+        open: () => openFolder(folder.id),
+      }))
+      .with({ type: "file" }, (file) => ({
+        id: `${id}:${file.folderId}`,
+        icon: FILE_ICON[file.kind],
+        label: file.filename,
+        details: [t`File`, formatDriveSearchLocation(folderDisplayPath(t, file))],
+        open: () => openFolder(file.folderId),
+      }))
+      .exhaustive();
   };
 }

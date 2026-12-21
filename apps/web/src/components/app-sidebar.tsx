@@ -57,14 +57,16 @@ export function AppSidebar({
         <Button
           type="button"
           variant="outline"
-          className="w-full justify-start bg-background font-normal text-muted-foreground"
+          className="w-full justify-start"
           onClick={() => {
             setOpenMobile(false);
             onSearch();
           }}
         >
-          <Search data-icon="inline-start" />
-          <Trans>Search</Trans>
+          <Search data-icon="inline-start" className="text-muted-foreground" />
+          <span className="font-normal text-muted-foreground">
+            <Trans>Search</Trans>
+          </span>
           <KbdGroup className="ms-auto hidden md:inline-flex">
             {formatForDisplay(SEARCH_HOTKEY, { parts: true }).map((key) => (
               <Kbd key={key}>{key}</Kbd>
