@@ -21,6 +21,7 @@ const YEARS_AROUND_NOW = [0, -1, 1, -2, 2, -3, 3, -4, 4];
 const DATE_FORMATS = [
   /^(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})$/,
   /^(?<day>\d{1,2})\/(?<month>\d{1,2})(?:\/(?<year>\d{4}))?$/,
+  /^(?<month>\d{1,2})\/(?<year>\d{4})$/,
   /^(?<day>\d{1,2})(?:er)? (?<month>[a-z]+)(?: (?<year>\d{4}))?$/,
   /^(?<month>[a-z]+) (?<day>\d{1,2})(?:,? (?<year>\d{4}))?$/,
   /^(?<month>[a-z]+)(?: (?<year>\d{4}))?$/,

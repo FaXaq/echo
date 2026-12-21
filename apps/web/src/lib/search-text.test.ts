@@ -31,6 +31,8 @@ describe("parseSearchDate", () => {
     ["décembre", [2026, 12, 1], [2027, 1, 1]],
     ["DECEMBRE", [2026, 12, 1], [2027, 1, 1]],
     ["mars 2025", [2025, 3, 1], [2025, 4, 1]],
+    ["03/2025", [2025, 3, 1], [2025, 4, 1]],
+    ["3/2025", [2025, 3, 1], [2025, 4, 1]],
     ["29/02", [2028, 2, 29], [2028, 3, 1]],
   ])("reads %s", (text, [fromYear, fromMonth, fromDay], [toYear, toMonth, toDay]) => {
     expect(parseSearchDate(text, now)).toEqual({
@@ -39,7 +41,10 @@ describe("parseSearchDate", () => {
     });
   });
 
-  it.each(["31/02", "12", "12/13", "mars attack", ""])("ignores %j", (text) => {
-    expect(parseSearchDate(text, now)).toBeNull();
-  });
+  it.each(["31/02", "12", "12/13", "13/2025", "00/2025", "mars attack", ""])(
+    "ignores %j",
+    (text) => {
+      expect(parseSearchDate(text, now)).toBeNull();
+    },
+  );
 });
