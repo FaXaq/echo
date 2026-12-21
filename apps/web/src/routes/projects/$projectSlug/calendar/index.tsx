@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { usePostHog } from "posthog-js/react";
 
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
+import { useCreateRequest } from "@/hooks/use-create-request";
 import { EventCalendar, calendarViewSchema } from "@/ui/event-calendar";
 import type { CalendarEvent as ViewEvent, CalendarView } from "@/ui/event-calendar";
 import {
@@ -30,16 +30,7 @@ function OrganizationCalendarPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const posthog = usePostHog();
-  const [startCreating] = useState(search.create === true);
-
-  useEffect(() => {
-    if (startCreating)
-      navigate({
-        from: Route.fullPath,
-        search: (prev) => ({ ...prev, create: undefined }),
-        replace: true,
-      });
-  }, [startCreating, navigate]);
+  const createRequest = useCreateRequest(search.create === true);
   const { data: events = [] } = useQuery(getEventsQueryOptions({ organizationId }));
 
   const createEventMutation = useCreateEventMutation();
@@ -50,8 +41,12 @@ function OrganizationCalendarPage() {
   const date = search.date ? (parseCalendarDate(search.date) ?? new Date()) : new Date();
 
   const handleEventCreate = async (event: ViewEvent) => {
-    await createEventMutation.mutateAsync(fromViewEvent(event));
+    const created = await createEventMutation.mutateAsync(fromViewEvent(event));
     posthog.capture("calendar_event_created");
+    navigate({
+      to: "/projects/$projectSlug/calendar/$eventId",
+      params: { projectSlug: created.organization.slug, eventId: created.id },
+    });
   };
 
   const handleEventUpdate = async (event: ViewEvent) => {
@@ -90,6 +85,7 @@ function OrganizationCalendarPage() {
   return (
     <div className="flex h-[calc(100vh-4rem)] flex-col p-6">
       <EventCalendar
+        key={createRequest}
         events={events.map(toViewEvent)}
         view={view}
         onViewChange={handleViewChange}
@@ -100,7 +96,7 @@ function OrganizationCalendarPage() {
         onEventUpdate={handleEventUpdate}
         onEventDelete={handleEventDelete}
         defaultOrganizationId={organizationId}
-        startCreating={startCreating}
+        startCreating={createRequest > 0}
         className="flex-1"
       />
     </div>
