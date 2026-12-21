@@ -4,22 +4,24 @@ import type { CheckOrganizationPermissionPortFactory } from "./user-has-permissi
 
 export const userHasPermissionInOrganizationCheckFactory: CheckOrganizationPermissionPortFactory =
   ({ auth, userId, headers }) => {
-    const memberRoles = new Map<string, Promise<OrganizationRole | null>>();
+    const memberRoles = new Map<string, Promise<OrganizationRole[] | null>>();
 
-    async function loadMemberRole(organizationId: string) {
+    // Null when the user is not a member.
+    async function loadMemberRoles(organizationId: string) {
       try {
         const { role } = await auth.api.getActiveMemberRole({ headers, query: { organizationId } });
-        return organizationRoleSchema.safeParse(role).data ?? null;
+        // better-auth stores several roles as "admin,member".
+        return role.split(",").flatMap((name) => organizationRoleSchema.safeParse(name).data ?? []);
       } catch (error) {
         if (isAPIError(error) && error.status === "FORBIDDEN") return null;
         throw error;
       }
     }
 
-    function getMemberRole(organizationId: string) {
-      const memberRole = memberRoles.get(organizationId) ?? loadMemberRole(organizationId);
-      memberRoles.set(organizationId, memberRole);
-      return memberRole;
+    function getMemberRoles(organizationId: string) {
+      const roles = memberRoles.get(organizationId) ?? loadMemberRoles(organizationId);
+      memberRoles.set(organizationId, roles);
+      return roles;
     }
 
     return async ({ organizationId, permissions }) => {
@@ -27,13 +29,15 @@ export const userHasPermissionInOrganizationCheckFactory: CheckOrganizationPermi
 
       // Not `auth.api.hasPermission`, which reads the session and the member again on every call.
       // Sound while roles are static: no `dynamicAccessControl`.
-      const role = await getMemberRole(organizationId);
-      if (!role) return { success: false, error: null, role: null };
+      const roles = await getMemberRoles(organizationId);
+      if (!roles) return { success: false, error: null, role: null };
 
       // `authorize` denies an empty request, which here only asks for membership.
       const isMembershipCheck = Object.keys(permissions ?? {}).length === 0;
-      const success = isMembershipCheck || organizationRoles[role].authorize(permissions).success;
+      const success =
+        isMembershipCheck ||
+        roles.some((role) => organizationRoles[role].authorize(permissions).success);
 
-      return { success, error: null, role };
+      return { success, error: null, role: roles[0] ?? null };
     };
   };
