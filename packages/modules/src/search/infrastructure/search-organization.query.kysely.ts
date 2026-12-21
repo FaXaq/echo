@@ -1,232 +1,232 @@
-import type { KyselyDB } from "@echo/db";
+import type { DB, KyselyDB } from "@echo/db";
 import { toFileKind, withFolderPath } from "@echo/modules/drive/infrastructure";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
-import { sql, type NotNull } from "kysely";
-import type { SearchDateRange, SearchResult, SearchResultType } from "../domain/index.js";
+import { sql, type NotNull, type QueryCreator } from "kysely";
+import type { SearchResult, SearchResultType } from "../domain/index.js";
 import { MATCH_RANK, matchRank } from "./match-rank.js";
 import type {
   SearchOrganizationQueryInput,
   SearchOrganizationQueryPortFactory,
 } from "./search-organization.query.port.js";
 
-const RESULTS_PER_TYPE = 5;
+const RESULTS_PER_SOURCE = 5;
 
-const TYPE_ORDER: SearchResultType[] = ["event", "song", "playlist", "folder", "file"];
+const distanceFromNow = sql<number | null>`abs(extract(epoch from start_date - now()))`;
+const noDistance = sql<number | null>`null::numeric`;
+const noFolder = sql<string | null>`null::text`;
 
-type RankedResult = { rank: number; result: SearchResult };
-
-type Search = (
-  db: KyselyDB,
-  scope: OrganizationScope,
-  input: SearchOrganizationQueryInput,
-) => Promise<RankedResult[]>;
-
-const distanceFromNow = sql`abs(extract(epoch from start_date - now()))`;
-
-const searchEventsByTitle = (db: KyselyDB, scope: OrganizationScope, query: string) =>
-  db
-    .selectFrom((qb) =>
-      qb
-        .selectFrom("calendar_event")
-        .select(["id", "title", "start_date", "end_date", "all_day"])
-        .select((eb) => matchRank(eb.ref("title"), query).as("rank"))
-        .where("organization_id", "=", scope.organizationId)
-        .as("ranked"),
-    )
-    .selectAll()
-    .where("rank", "is not", null)
-    .$narrowType<{ rank: NotNull }>()
-    .orderBy("rank")
-    .orderBy(distanceFromNow)
-    .limit(RESULTS_PER_TYPE)
-    .execute();
-
-const searchEventsByDate = (
-  db: KyselyDB,
-  scope: OrganizationScope,
-  { from, to }: SearchDateRange,
-) =>
-  db
+const selectCandidates = (
+  db: QueryCreator<DB>,
+  { organizationId }: OrganizationScope,
+  { query, dateRange }: SearchOrganizationQueryInput,
+) => {
+  const eventsByTitle = db
     .selectFrom("calendar_event")
-    .select(["id", "title", "start_date", "end_date", "all_day"])
-    .select((eb) => eb.lit(MATCH_RANK.exact).as("rank"))
-    .where("organization_id", "=", scope.organizationId)
-    .where("start_date", "<", to)
-    .where((eb) => eb.or([eb("end_date", ">", from), eb("start_date", ">=", from)]))
-    .orderBy(distanceFromNow)
-    .limit(RESULTS_PER_TYPE)
-    .execute();
+    .select((eb) => [
+      eb.val<SearchResultType>("event").as("type"),
+      eb.lit<number>(1).as("source"),
+      "id",
+      "title as label",
+      noFolder.as("folder_id"),
+      distanceFromNow.as("distance"),
+      matchRank(eb.ref("title"), query).as("rank"),
+    ])
+    .where("organization_id", "=", organizationId);
 
-// Limited separately, so a busy month cannot hide an event named after it.
-const searchEvents: Search = async (db, scope, { query, dateRange }) => {
-  const [byDate, byTitle] = await Promise.all([
-    dateRange ? searchEventsByDate(db, scope, dateRange) : [],
-    searchEventsByTitle(db, scope, query),
-  ]);
-  const dateIds = new Set(byDate.map((row) => row.id));
+  const songs = db
+    .selectFrom("song")
+    .select((eb) => [
+      eb.val<SearchResultType>("song").as("type"),
+      eb.lit<number>(2).as("source"),
+      "id",
+      "title as label",
+      noFolder.as("folder_id"),
+      noDistance.as("distance"),
+      eb.fn
+        .coalesce(
+          matchRank(eb.ref("title"), query),
+          eb
+            .case()
+            .when(matchRank(eb.ref("artist"), query), "is not", null)
+            .then(eb.lit(MATCH_RANK.contains))
+            .end(),
+        )
+        .as("rank"),
+    ])
+    .where("organization_id", "=", organizationId);
 
-  return [...byDate, ...byTitle.filter((row) => !dateIds.has(row.id))].map((row) => ({
-    rank: row.rank,
-    result: {
-      type: "event",
-      id: row.id,
-      title: row.title,
-      startDate: row.start_date,
-      endDate: row.end_date,
-      allDay: row.all_day ?? false,
-    },
-  }));
+  const playlists = db
+    .selectFrom("playlist")
+    .select((eb) => [
+      eb.val<SearchResultType>("playlist").as("type"),
+      eb.lit<number>(3).as("source"),
+      "id",
+      "title as label",
+      noFolder.as("folder_id"),
+      noDistance.as("distance"),
+      matchRank(eb.ref("title"), query).as("rank"),
+    ])
+    .where("organization_id", "=", organizationId);
+
+  const folders = db
+    .selectFrom("folder")
+    .select((eb) => [
+      eb.val<SearchResultType>("folder").as("type"),
+      eb.lit<number>(4).as("source"),
+      "id",
+      "name as label",
+      "parent_folder_id as folder_id",
+      noDistance.as("distance"),
+      matchRank(eb.ref("name"), query).as("rank"),
+    ])
+    .where("organization_id", "=", organizationId);
+
+  const files = db
+    .selectFrom("file")
+    .leftJoin("folder_file", "folder_file.file_id", "file.id")
+    .select((eb) => [
+      eb.val<SearchResultType>("file").as("type"),
+      eb.lit<number>(5).as("source"),
+      "file.id",
+      "file.filename as label",
+      "folder_file.folder_id",
+      noDistance.as("distance"),
+      matchRank(eb.ref("file.filename"), query).as("rank"),
+    ])
+    .where("file.organization_id", "=", organizationId)
+    .where("file.status", "=", "uploaded");
+
+  const candidates = eventsByTitle
+    .unionAll(songs)
+    .unionAll(playlists)
+    .unionAll(folders)
+    .unionAll(files);
+  if (!dateRange) return candidates;
+
+  // Its own source, limited separately, so a busy month cannot hide an event named after it.
+  const eventsByDate = db
+    .selectFrom("calendar_event")
+    .select((eb) => [
+      eb.val<SearchResultType>("event").as("type"),
+      eb.lit<number>(0).as("source"),
+      "id",
+      "title as label",
+      noFolder.as("folder_id"),
+      distanceFromNow.as("distance"),
+      eb.lit(MATCH_RANK.exact).as("rank"),
+    ])
+    .where("organization_id", "=", organizationId)
+    .where("start_date", "<", dateRange.to)
+    .where((eb) =>
+      eb.or([eb("end_date", ">", dateRange.from), eb("start_date", ">=", dateRange.from)]),
+    );
+
+  return candidates.unionAll(eventsByDate);
 };
 
-const searchSongs: Search = async (db, scope, { query }) => {
-  const rows = await db
-    .selectFrom((qb) =>
+const selectHits = (db: KyselyDB, scope: OrganizationScope, input: SearchOrganizationQueryInput) =>
+  withFolderPath(db, scope)
+    .with("ranked", (qb) =>
       qb
-        .selectFrom("song")
-        .select(["id", "title", "artist"])
+        .selectFrom(selectCandidates(db, scope, input).as("candidate"))
+        .leftJoin("folder_path", "folder_path.id", "candidate.folder_id")
+        .selectAll("candidate")
+        .select(["folder_path.path", "folder_path.root_managed"])
         .select((eb) =>
           eb.fn
-            .coalesce(
-              matchRank(eb.ref("title"), query),
-              eb
-                .case()
-                .when(matchRank(eb.ref("artist"), query), "is not", null)
-                .then(eb.lit(MATCH_RANK.contains))
-                .end(),
+            .agg<number>("row_number")
+            .over((over) =>
+              over
+                .partitionBy("candidate.source")
+                .orderBy("candidate.rank")
+                .orderBy("candidate.distance")
+                .orderBy("candidate.label")
+                .orderBy("folder_path.path"),
             )
-            .as("rank"),
+            .as("position"),
         )
-        .where("organization_id", "=", scope.organizationId)
-        .as("ranked"),
+        .where("candidate.type", "in", input.types)
+        .where("candidate.rank", "is not", null),
     )
-    .selectAll()
-    .where("rank", "is not", null)
-    .$narrowType<{ rank: NotNull }>()
-    .orderBy(["rank", "title"])
-    .limit(RESULTS_PER_TYPE)
+    .selectFrom("ranked")
+    .leftJoin("calendar_event", "calendar_event.id", "ranked.id")
+    .leftJoin("song", "song.id", "ranked.id")
+    .leftJoin("folder", "folder.id", "ranked.id")
+    .leftJoin("file", "file.id", "ranked.id")
+    .select([
+      "ranked.type",
+      "ranked.id",
+      "ranked.label",
+      "ranked.folder_id",
+      "ranked.path",
+      "ranked.root_managed",
+      "calendar_event.start_date",
+      "calendar_event.end_date",
+      "calendar_event.all_day",
+      "song.artist",
+      "folder.managed",
+      "file.kind",
+    ])
+    .where("ranked.position", "<=", RESULTS_PER_SOURCE)
+    .orderBy(["ranked.rank", "ranked.source", "ranked.position"])
+    .$narrowType<
+      | { type: "event"; start_date: NotNull; end_date: NotNull }
+      | { type: "song" }
+      | { type: "playlist" }
+      | { type: "folder"; managed: NotNull }
+      | { type: "file"; kind: NotNull }
+    >()
     .execute();
 
-  return rows.map(({ rank, id, title, artist }) => ({
-    rank,
-    result: { type: "song", id, title, artist },
-  }));
-};
+type Hit = Awaited<ReturnType<typeof selectHits>>[number];
 
-const searchPlaylists: Search = async (db, scope, { query }) => {
-  const rows = await db
-    .selectFrom((qb) =>
-      qb
-        .selectFrom("playlist")
-        .select(["id", "title"])
-        .select((eb) => matchRank(eb.ref("title"), query).as("rank"))
-        .where("organization_id", "=", scope.organizationId)
-        .as("ranked"),
-    )
-    .selectAll()
-    .where("rank", "is not", null)
-    .$narrowType<{ rank: NotNull }>()
-    .orderBy(["rank", "title"])
-    .limit(RESULTS_PER_TYPE)
-    .execute();
+const toSearchResult = (hit: Hit): SearchResult => {
+  const { id, label } = hit;
+  const location = { path: hit.path ?? [], rootManaged: hit.root_managed ?? false };
 
-  return rows.map(({ rank, id, title }) => ({ rank, result: { type: "playlist", id, title } }));
-};
-
-const searchFolders: Search = async (db, scope, { query }) => {
-  const rows = await withFolderPath(db, scope)
-    .selectFrom((qb) =>
-      qb
-        .selectFrom("folder")
-        .leftJoin("folder_path as parent", "parent.id", "folder.parent_folder_id")
-        .select([
-          "folder.id",
-          "folder.name",
-          "folder.managed",
-          "folder.parent_folder_id",
-          "parent.path",
-          "parent.root_managed",
-        ])
-        .select((eb) => matchRank(eb.ref("folder.name"), query).as("rank"))
-        .where("folder.organization_id", "=", scope.organizationId)
-        .as("ranked"),
-    )
-    .selectAll()
-    .where("rank", "is not", null)
-    .$narrowType<{ rank: NotNull }>()
-    .orderBy(["rank", "name"])
-    .limit(RESULTS_PER_TYPE)
-    .execute();
-
-  return rows.map((row) => ({
-    rank: row.rank,
-    result: {
-      type: "folder",
-      id: row.id,
-      name: row.name,
-      managed: row.managed,
-      parentFolderId: row.parent_folder_id,
-      path: row.path ?? [],
-      rootManaged: row.root_managed ?? false,
-    },
-  }));
-};
-
-const searchFiles: Search = async (db, scope, { query }) => {
-  const rows = await withFolderPath(db, scope)
-    .selectFrom((qb) =>
-      qb
-        .selectFrom("file")
-        .leftJoin("folder_file", "folder_file.file_id", "file.id")
-        .leftJoin("folder_path", "folder_path.id", "folder_file.folder_id")
-        .select([
-          "file.id",
-          "file.filename",
-          "file.kind",
-          "folder_file.folder_id",
-          "folder_path.path",
-          "folder_path.root_managed",
-        ])
-        .select((eb) => matchRank(eb.ref("file.filename"), query).as("rank"))
-        .where("file.organization_id", "=", scope.organizationId)
-        .where("file.status", "=", "uploaded")
-        .as("ranked"),
-    )
-    .selectAll()
-    .where("rank", "is not", null)
-    .$narrowType<{ rank: NotNull }>()
-    .orderBy(["rank", "filename", "path"])
-    .limit(RESULTS_PER_TYPE)
-    .execute();
-
-  return rows.map((row) => ({
-    rank: row.rank,
-    result: {
-      type: "file",
-      id: row.id,
-      filename: row.filename,
-      kind: toFileKind(row.kind),
-      folderId: row.folder_id,
-      path: row.path ?? [],
-      rootManaged: row.root_managed ?? false,
-    },
-  }));
-};
-
-const SEARCH_BY_TYPE: Record<SearchResultType, Search> = {
-  event: searchEvents,
-  song: searchSongs,
-  playlist: searchPlaylists,
-  folder: searchFolders,
-  file: searchFiles,
+  switch (hit.type) {
+    case "event":
+      return {
+        type: "event",
+        id,
+        title: label,
+        startDate: hit.start_date,
+        endDate: hit.end_date,
+        allDay: hit.all_day ?? false,
+      };
+    case "song":
+      return { type: "song", id, title: label, artist: hit.artist };
+    case "playlist":
+      return { type: "playlist", id, title: label };
+    case "folder":
+      return {
+        type: "folder",
+        id,
+        name: label,
+        managed: hit.managed,
+        parentFolderId: hit.folder_id,
+        ...location,
+      };
+    case "file":
+      return {
+        type: "file",
+        id,
+        filename: label,
+        kind: toFileKind(hit.kind),
+        folderId: hit.folder_id,
+        ...location,
+      };
+  }
 };
 
 export const searchOrganizationQueryFactory: SearchOrganizationQueryPortFactory =
   () => async (db, scope, input) => {
-    const types = TYPE_ORDER.filter((type) => input.types.includes(type));
-    const ranked = await Promise.all(types.map((type) => SEARCH_BY_TYPE[type](db, scope, input)));
+    const hits = await selectHits(db, scope, input);
 
-    return ranked
-      .flat()
-      .sort((a, b) => a.rank - b.rank)
-      .map(({ result }) => result);
+    // An event matching by both date and title comes back twice.
+    return hits
+      .filter(
+        (hit, index) => hit.type !== "event" || hits.findIndex(({ id }) => id === hit.id) === index,
+      )
+      .map(toSearchResult);
   };
