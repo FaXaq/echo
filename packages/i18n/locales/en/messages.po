@@ -819,6 +819,10 @@ msgstr "Couldn't load playlists"
 msgid "Couldn't load repayments"
 msgstr "Couldn't load repayments"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Couldn't load search"
+msgstr "Couldn't load search"
+
 #: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx
 #: apps/web/src/components/features/song/suspended-song-list.tsx
 msgid "Couldn't load songs"
@@ -901,6 +905,7 @@ msgstr "Couldn't save repayment"
 msgid "Cover"
 msgstr "Cover"
 
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/hooks/use-navigation.ts
 msgid "Create"
 msgstr "Create"
@@ -1274,6 +1279,7 @@ msgstr "Enter your email to receive a reset link"
 msgid "Equally"
 msgstr "Equally"
 
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/event-calendar/event-types.tsx
 #: apps/web/src/components/ui/expense/expense-dialog.tsx
 #: apps/web/src/components/ui/expense/expense-table.tsx
@@ -1425,6 +1431,10 @@ msgstr "Failed to update member role"
 msgid "Failed to update project name"
 msgstr "Failed to update project name"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "File"
+msgstr "File"
+
 #: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "File assigned to the event"
 #~ msgstr "File assigned to the event"
@@ -1463,6 +1473,10 @@ msgstr "Finishing…"
 #: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Focal length"
 msgstr "Focal length"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Folder"
+msgstr "Folder"
 
 #: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Folder deleted"
@@ -1800,6 +1814,7 @@ msgstr "Name"
 msgid "New card"
 msgstr "New card"
 
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/event-calendar/day-events-dialog.tsx
 #: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx
@@ -1826,6 +1841,7 @@ msgstr "New password"
 
 #: apps/web/src/components/features/home/suspended-home-sections.tsx
 #: apps/web/src/components/features/playlist/suspended-playlist-list.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/playlist/playlist-dialog.tsx
 msgid "New playlist"
 msgstr "New playlist"
@@ -1845,6 +1861,7 @@ msgid "New repayment"
 msgstr "New repayment"
 
 #: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/features/song/suspended-song-list.tsx
 #: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "New song"
@@ -1907,6 +1924,7 @@ msgid "No files yet"
 msgstr "No files yet"
 
 #: apps/web/src/components/features/drive/drive-search-combobox.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 msgid "No matches"
 msgstr "No matches"
 
@@ -2204,6 +2222,10 @@ msgstr "Play"
 msgid "Play playlist"
 msgstr "Play playlist"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Playlist"
+msgstr "Playlist"
+
 #: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Playlist actions"
 msgstr "Playlist actions"
@@ -2396,7 +2418,12 @@ msgstr "Reset password"
 msgid "Resolution"
 msgstr "Resolution"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Results"
+msgstr "Results"
+
 #: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Retry"
 msgstr "Retry"
@@ -2455,6 +2482,11 @@ msgstr "Saving..."
 msgid "Saving…"
 msgstr "Saving…"
 
+#: apps/web/src/components/app-sidebar.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search"
+msgstr "Search"
+
 #: apps/web/src/components/features/drive/drive-search-combobox.tsx
 msgid "Search Drive"
 msgstr "Search Drive"
@@ -2462,6 +2494,10 @@ msgstr "Search Drive"
 #: apps/web/src/components/features/event-calendar/event-picker-combobox.tsx
 #~ msgid "Search events…"
 #~ msgstr "Search events…"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search failed"
+msgstr "Search failed"
 
 #: apps/web/src/components/features/drive/add-to-folder-dialog.tsx
 msgid "Search for a folder"
@@ -2471,6 +2507,10 @@ msgstr "Search for a folder"
 msgid "Search for a place"
 msgstr "Search for a place"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search or create…"
+msgstr "Search or create…"
+
 #: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx
 msgid "Search playlists to attach…"
 msgstr "Search playlists to attach…"
@@ -2479,7 +2519,12 @@ msgstr "Search playlists to attach…"
 msgid "Search songs to add…"
 msgstr "Search songs to add…"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search this project or create something"
+msgstr "Search this project or create something"
+
 #: apps/web/src/components/features/drive/drive-search-combobox.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/event-calendar/place-field.tsx
 msgid "Searching…"
 msgstr "Searching…"
@@ -2598,6 +2643,10 @@ msgstr "Some uploaded files could not be deleted"
 #: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Something went wrong"
 msgstr "Something went wrong"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Song"
+msgstr "Song"
 
 #: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Song actions"
@@ -2870,6 +2919,10 @@ msgstr "Total"
 #: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "Total spent"
 msgstr "Total spent"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Try another name, or a date to find an event."
+msgstr "Try another name, or a date to find an event."
 
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 #: apps/web/src/components/ui/song/song-detail.tsx

@@ -183,6 +183,18 @@
     "./expense/app": {
       "types": "./src/expense/app/index.ts",
       "default": "./src/expense/app/index.ts"
+    },
+    "./search/domain": {
+      "types": "./src/search/domain/index.ts",
+      "default": "./src/search/domain/index.ts"
+    },
+    "./search/infrastructure": {
+      "types": "./src/search/infrastructure/index.ts",
+      "default": "./src/search/infrastructure/index.ts"
+    },
+    "./search/app": {
+      "types": "./src/search/app/index.ts",
+      "default": "./src/search/app/index.ts"
     }
   },
   "scripts": {

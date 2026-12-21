@@ -6,7 +6,7 @@ export type FileRow = Selectable<DB["file"]> & {
   uploaded_by_name: string | null;
 };
 
-function toFileKind(value: string): FileKind {
+export function toFileKind(value: string): FileKind {
   if (value === "audio" || value === "video" || value === "image" || value === "document") {
     return value;
   }

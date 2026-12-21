@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
+import { useCreateRequest } from "@/hooks/use-create-request";
 import { SuspendedPlaylistList } from "@/components/features/playlist/suspended-playlist-list";
 
 export const Route = createFileRoute("/projects/$projectSlug/playlists/")({
@@ -13,15 +13,12 @@ function OrganizationPlaylistsPage() {
   const { projectSlug } = Route.useParams();
   const navigate = useNavigate();
   const search = Route.useSearch();
-  const [startCreating] = useState(search.create === true);
-
-  useEffect(() => {
-    if (startCreating) navigate({ from: Route.fullPath, search: {}, replace: true });
-  }, [startCreating, navigate]);
+  const createRequest = useCreateRequest(search.create === true);
 
   return (
     <SuspendedPlaylistList
-      startCreating={startCreating}
+      key={createRequest}
+      startCreating={createRequest > 0}
       organizationId={organizationId}
       projectSlug={projectSlug}
       onPlaylistCreated={(playlist) =>

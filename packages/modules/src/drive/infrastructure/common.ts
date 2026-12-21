@@ -1,5 +1,5 @@
 import type { DB, KyselyDB } from "@echo/db";
-import { sql, type ExpressionBuilder } from "kysely";
+import { sql, type ExpressionBuilder, type QueryCreator } from "kysely";
 import type { OrganizationScope } from "@echo/modules/shared/domain";
 
 export const makeSelectFileByIdQuery = (db: KyselyDB) => (scope: OrganizationScope, id: string) => {
@@ -112,3 +112,28 @@ export const folderPathCte = (scope: OrganizationScope) => sql`
     INNER JOIN folder_path fp ON f.parent_folder_id = fp.id
   )
 `;
+
+type FolderPath = { id: string; path: string[]; root_managed: boolean };
+
+// Same as folderPathCte, for queries written with the query builder.
+export const withFolderPath = (
+  db: KyselyDB,
+  scope: OrganizationScope,
+): QueryCreator<DB & { folder_path: FolderPath }> =>
+  db.withRecursive("folder_path(id, path, root_managed)", (qb) =>
+    qb
+      .selectFrom("folder")
+      .select(["id", sql<string[]>`array[name]`.as("path"), "managed as root_managed"])
+      .where("organization_id", "=", scope.organizationId)
+      .where("parent_folder_id", "is", null)
+      .unionAll((eb) =>
+        eb
+          .selectFrom("folder as f")
+          .innerJoin("folder_path as fp", "f.parent_folder_id", "fp.id")
+          .select((eb) => [
+            "f.id",
+            eb.fn<string[]>("array_append", ["fp.path", "f.name"]).as("path"),
+            "fp.root_managed",
+          ]),
+      ),
+  );

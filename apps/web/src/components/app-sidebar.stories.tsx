@@ -42,6 +42,7 @@ function withSeededQueryClient() {
 const meta = {
   title: "Components/AppSidebar",
   component: AppSidebar,
+  args: { onSearch: () => {} },
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
   decorators: [

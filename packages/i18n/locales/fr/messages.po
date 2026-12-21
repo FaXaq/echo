@@ -819,6 +819,10 @@ msgstr "Impossible de charger les playlists"
 msgid "Couldn't load repayments"
 msgstr "Impossible de charger les remboursements"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Couldn't load search"
+msgstr "Impossible de charger la recherche"
+
 #: apps/web/src/components/features/playlist/suspended-playlist-songs.tsx
 #: apps/web/src/components/features/song/suspended-song-list.tsx
 msgid "Couldn't load songs"
@@ -901,6 +905,7 @@ msgstr "Impossible d'enregistrer le remboursement"
 msgid "Cover"
 msgstr "Reprise"
 
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/hooks/use-navigation.ts
 msgid "Create"
 msgstr "Créer"
@@ -1274,6 +1279,7 @@ msgstr "Entrez votre email pour recevoir un lien de réinitialisation"
 msgid "Equally"
 msgstr "À parts égales"
 
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/event-calendar/event-types.tsx
 #: apps/web/src/components/ui/expense/expense-dialog.tsx
 #: apps/web/src/components/ui/expense/expense-table.tsx
@@ -1425,6 +1431,10 @@ msgstr "Échec de la mise à jour du rôle"
 msgid "Failed to update project name"
 msgstr "Échec de la mise à jour du nom du projet"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "File"
+msgstr "Fichier"
+
 #: apps/web/src/components/features/drive/link-file-to-event-dialog.tsx
 #~ msgid "File assigned to the event"
 #~ msgstr "Fichier associé à l'événement"
@@ -1463,6 +1473,10 @@ msgstr "Finalisation…"
 #: apps/web/src/components/features/drive/file-details-dialog.tsx
 msgid "Focal length"
 msgstr "Focale"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Folder"
+msgstr "Dossier"
 
 #: apps/web/src/components/features/drive/drive-explorer.tsx
 #~ msgid "Folder deleted"
@@ -1800,6 +1814,7 @@ msgstr "Nom"
 msgid "New card"
 msgstr "Nouvelle carte"
 
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/event-calendar/day-events-dialog.tsx
 #: apps/web/src/components/ui/event-calendar/event-calendar.tsx
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx
@@ -1826,6 +1841,7 @@ msgstr "Nouveau mot de passe"
 
 #: apps/web/src/components/features/home/suspended-home-sections.tsx
 #: apps/web/src/components/features/playlist/suspended-playlist-list.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/playlist/playlist-dialog.tsx
 msgid "New playlist"
 msgstr "Nouvelle playlist"
@@ -1845,6 +1861,7 @@ msgid "New repayment"
 msgstr "Nouveau remboursement"
 
 #: apps/web/src/components/features/home/suspended-home-sections.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/features/song/suspended-song-list.tsx
 #: apps/web/src/components/ui/song/song-dialog.tsx
 msgid "New song"
@@ -1907,6 +1924,7 @@ msgid "No files yet"
 msgstr "Aucun fichier pour l'instant"
 
 #: apps/web/src/components/features/drive/drive-search-combobox.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 msgid "No matches"
 msgstr "Aucun résultat"
 
@@ -2204,6 +2222,10 @@ msgstr "Lire"
 msgid "Play playlist"
 msgstr "Lire la playlist"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Playlist"
+msgstr "Playlist"
+
 #: apps/web/src/components/ui/playlist/playlist-detail.tsx
 msgid "Playlist actions"
 msgstr "Actions de la playlist"
@@ -2396,7 +2418,12 @@ msgstr "Réinitialiser le mot de passe"
 msgid "Resolution"
 msgstr "Résolution"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Results"
+msgstr "Résultats"
+
 #: apps/web/src/components/features/drive/upload-progress-dialog.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/audio-player-dock.tsx
 msgid "Retry"
 msgstr "Réessayer"
@@ -2455,6 +2482,11 @@ msgstr "Enregistrement..."
 msgid "Saving…"
 msgstr "Enregistrement…"
 
+#: apps/web/src/components/app-sidebar.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search"
+msgstr "Rechercher"
+
 #: apps/web/src/components/features/drive/drive-search-combobox.tsx
 msgid "Search Drive"
 msgstr "Rechercher dans le Drive"
@@ -2462,6 +2494,10 @@ msgstr "Rechercher dans le Drive"
 #: apps/web/src/components/features/event-calendar/event-picker-combobox.tsx
 #~ msgid "Search events…"
 #~ msgstr "Rechercher des événements…"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search failed"
+msgstr "La recherche a échoué"
 
 #: apps/web/src/components/features/drive/add-to-folder-dialog.tsx
 msgid "Search for a folder"
@@ -2471,6 +2507,10 @@ msgstr "Rechercher un dossier"
 msgid "Search for a place"
 msgstr "Rechercher un lieu"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search or create…"
+msgstr "Rechercher ou créer…"
+
 #: apps/web/src/components/features/playlist/playlist-picker-combobox.tsx
 msgid "Search playlists to attach…"
 msgstr "Rechercher des playlists à associer…"
@@ -2479,7 +2519,12 @@ msgstr "Rechercher des playlists à associer…"
 msgid "Search songs to add…"
 msgstr "Rechercher des chansons à ajouter…"
 
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Search this project or create something"
+msgstr "Rechercher dans ce projet ou créer un élément"
+
 #: apps/web/src/components/features/drive/drive-search-combobox.tsx
+#: apps/web/src/components/features/search/command-palette.tsx
 #: apps/web/src/components/ui/event-calendar/place-field.tsx
 msgid "Searching…"
 msgstr "Recherche…"
@@ -2598,6 +2643,10 @@ msgstr "Certains fichiers envoyés n'ont pas pu être supprimés"
 #: apps/web/src/components/features/song/suspended-song-detail.tsx
 msgid "Something went wrong"
 msgstr "Une erreur est survenue"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Song"
+msgstr "Chanson"
 
 #: apps/web/src/components/ui/song/song-detail.tsx
 msgid "Song actions"
@@ -2870,6 +2919,10 @@ msgstr "Total"
 #: apps/web/src/components/ui/expense/ledger-stats.tsx
 msgid "Total spent"
 msgstr "Total dépensé"
+
+#: apps/web/src/components/features/search/command-palette.tsx
+msgid "Try another name, or a date to find an event."
+msgstr "Essayez un autre nom, ou une date pour trouver un événement."
 
 #: apps/web/src/components/ui/event-calendar/event-dialog.tsx
 #: apps/web/src/components/ui/song/song-detail.tsx

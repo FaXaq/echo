@@ -153,7 +153,8 @@ export type {
 } from "./preview-folder-deletion.query.port.js";
 export { previewFolderDeletionQueryFactory } from "./preview-folder-deletion.query.kysely.js";
 
-export { toFileRecord, type FileRow } from "./map-file.js";
+export { toFileKind, toFileRecord, type FileRow } from "./map-file.js";
+export { withFolderPath } from "./common.js";
 export {
   createManagedFolder,
   createManagedRoots,
