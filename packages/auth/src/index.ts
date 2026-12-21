@@ -20,4 +20,7 @@ export { isAPIError } from "better-auth/api";
 export type { SystemRole } from "./plugins/admin/permissions";
 export type { OrganizationRole } from "./plugins/organization/permissions";
 export { systemRoleSchema, systemRole } from "./plugins/admin/permissions";
-export { organizationRoleSchema } from "./plugins/organization/permissions";
+export {
+  organizationRoleSchema,
+  organizationRoleHasPermission,
+} from "./plugins/organization/permissions";

@@ -82,3 +82,13 @@ export const organizationPluginConfig = {
   ac,
   roles,
 } satisfies OrganizationOptions;
+
+// Mirrors better-auth's hasPermission: a member can hold several comma-separated roles, any of which may authorize.
+export const organizationRoleHasPermission = (
+  role: string,
+  permissions: Parameters<Role["authorize"]>[0],
+) =>
+  role.split(",").some((name) => {
+    const parsed = organizationRoleSchema.safeParse(name);
+    return parsed.success && roles[parsed.data].authorize(permissions).success;
+  });
