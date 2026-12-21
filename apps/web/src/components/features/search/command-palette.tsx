@@ -144,7 +144,7 @@ function CommandPaletteContent({
                 <CommandItem key={id} value={id} onSelect={() => runAndClose(open)}>
                   {icon}
                   <span className="truncate">{label}</span>
-                  <CommandShortcut className="max-w-2/3 shrink-0 truncate tracking-normal">
+                  <CommandShortcut className="max-w-1/2 shrink-0 truncate tracking-normal sm:max-w-2/3">
                     {details.filter(Boolean).join(" · ")}
                   </CommandShortcut>
                 </CommandItem>
