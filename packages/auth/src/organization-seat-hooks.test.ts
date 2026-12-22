@@ -14,13 +14,6 @@ function makeFakeHasSeatAvailable(state: { members: number; pendingInvitationIds
 
 describe("makeOrganizationSeatHooks", () => {
   describe("beforeAcceptInvitation", () => {
-    it("was blocking the last seat before the fix (used counted the invitation being accepted)", async () => {
-      const state = { members: 2, pendingInvitationIds: ["inv-3"] };
-      const usedWithoutExclusion = state.members + state.pendingInvitationIds.length;
-      expect(usedWithoutExclusion).toBe(FREE_PLAN_SEATS);
-      expect(usedWithoutExclusion < FREE_PLAN_SEATS).toBe(false);
-    });
-
     it("accepts the last invitation once it is excluded from its own seat count", async () => {
       const state = { members: 2, pendingInvitationIds: ["inv-3"] };
       const hooks = makeOrganizationSeatHooks(makeFakeHasSeatAvailable(state));

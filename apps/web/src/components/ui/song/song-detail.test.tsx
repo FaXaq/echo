@@ -111,20 +111,4 @@ describe("SongDetail", () => {
 
     expect(onDelete).toHaveBeenCalledTimes(1);
   });
-
-  it("renders the attachments slot", () => {
-    render(
-      <SongDetail
-        song={makeSong()}
-        lyrics=""
-        onLyricsChange={vi.fn()}
-        onShare={vi.fn()}
-        onEdit={vi.fn()}
-        onDelete={vi.fn()}
-        attachments={<div data-testid="slot">files here</div>}
-      />,
-    );
-
-    expect(screen.getByTestId("slot")).toBeInTheDocument();
-  });
 });

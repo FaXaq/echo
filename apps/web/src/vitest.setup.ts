@@ -1,9 +1,14 @@
 import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
 import { i18n } from "@lingui/core";
 import { catalogs } from "@echo/i18n";
+import { afterEach } from "vitest";
 
 i18n.load(catalogs);
 i18n.activate("en");
+
+// Testing Library only self-registers cleanup on first import, which `isolate: false` shares across files.
+afterEach(cleanup);
 
 if (!Element.prototype.hasPointerCapture) {
   Element.prototype.hasPointerCapture = () => false;

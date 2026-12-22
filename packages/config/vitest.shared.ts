@@ -6,6 +6,7 @@ export const sharedVitestConfig = defineConfig({
     reporters: process.env.VITEST_QUIET ? ["dot"] : ["default"],
     passWithNoTests: true,
     testTimeout: 15_000,
+    isolate: false,
     exclude: ["**/node_modules/**", "**/dist/**"],
   },
 });
