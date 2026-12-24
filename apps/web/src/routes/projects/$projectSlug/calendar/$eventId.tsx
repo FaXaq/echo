@@ -26,6 +26,7 @@ function OrganizationEventDetailPage() {
     <FolderUploadProvider>
       <FolderDropZone getDestination={getDestination}>
         <SuspendedEventDetail
+          key={eventId}
           eventId={eventId}
           projectSlug={projectSlug}
           organizationId={organizationId}
